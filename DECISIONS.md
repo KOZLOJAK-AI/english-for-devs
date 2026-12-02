@@ -17,3 +17,8 @@
 - Wybór: cel dzienny liczony w „jednostkach" (jedna powtórzona fiszka lub jedno ćwiczenie), domyślnie 10; dzień liczony w strefie Europe/Warsaw; seria nie ginie, dopóki trwa dzień, w którym cel jeszcze można zaliczyć; zmiana celu nie zmienia historii.
 - Dlaczego: prosta zasada, którą łatwo zrozumieć i która nie karze za późną porę dnia.
 - Kto: kierownik. Da się cofnąć: tak
+
+## 2026-12-02 Zasady tworzenia treści fiszek
+- Wybór: fiszki to głównie zwroty używane w pracy zespołu (nie pojedyncze słówka), z przykładem z życia programisty, polskim znaczeniem i uwagą o typowych błędach Polaków; treści w plikach JSON, sprawdzane testem i recenzją językową.
+- Dlaczego: właściciel chce mówić i pisać w pracy, więc zwroty są cenniejsze niż izolowane słowa; angielszczyzna musi być poprawna, bo uczy się z niej człowiek.
+- Kto: kierownik. Da się cofnąć: tak

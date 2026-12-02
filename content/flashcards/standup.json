@@ -1,0 +1,302 @@
+{
+  "category": "standup",
+  "title_pl": "Standup",
+  "description_pl": "Codzienne statusy i planowanie pracy: co zrobiłeś, nad czym pracujesz i co cię blokuje.",
+  "cards": [
+    {
+      "id": "standup-001",
+      "term": "blocker",
+      "meaning_pl": "przeszkoda, która wstrzymuje pracę (po polsku często „bloker”)",
+      "example": "I have no blockers today, so I can finish the ticket.",
+      "example_pl": "Dziś nie mam żadnych blokerów, więc mogę skończyć zadanie.",
+      "note_pl": "„Blocker” to rzeczownik (przeszkoda), „blocked” to przymiotnik (zablokowany): „I'm blocked” = utknąłem."
+    },
+    {
+      "id": "standup-002",
+      "term": "wrap up",
+      "meaning_pl": "skończyć, domknąć (zadanie lub pracę)",
+      "example": "I wrapped up the login fix yesterday and merged it.",
+      "example_pl": "Wczoraj domknąłem poprawkę logowania i scaliłem ją.",
+      "note_pl": "Czasownik złożony; mówimy „wrap up something” lub „wrap something up”. Na końcu spotkania: „Let's wrap up” = kończmy."
+    },
+    {
+      "id": "standup-003",
+      "term": "pick up a ticket",
+      "meaning_pl": "wziąć zadanie z tablicy i zacząć je robić",
+      "example": "I'm picking up the payment ticket as soon as the standup ends.",
+      "example_pl": "Biorę się za zadanie z płatnościami zaraz po standupie.",
+      "note_pl": "Nie mylić z „pick up” = odebrać kogoś lub coś. Przeciwieństwo: „hand over” (przekazać zadanie)."
+    },
+    {
+      "id": "standup-004",
+      "term": "be blocked on",
+      "meaning_pl": "być zablokowanym, bo czekam na coś (od kogoś)",
+      "example": "I'm blocked on the API keys from the platform team.",
+      "example_pl": "Utknąłem, bo czekam na klucze API od zespołu platformy.",
+      "note_pl": "Zwykle „blocked on” + rzecz, na którą czekasz. Poprawne jest też „blocked by”."
+    },
+    {
+      "id": "standup-005",
+      "term": "ETA",
+      "meaning_pl": "przewidywany termin dostarczenia lub ukończenia",
+      "example": "What's the ETA for the hotfix? The client keeps asking.",
+      "example_pl": "Jaki jest przewidywany termin poprawki? Klient ciągle pyta.",
+      "note_pl": "Skrót od „estimated time of arrival”. Czytamy literami: „i-ti-ej”."
+    },
+    {
+      "id": "standup-006",
+      "term": "carry over",
+      "meaning_pl": "przenieść się na następny sprint (o niedokończonym zadaniu)",
+      "example": "Two tickets carried over from last sprint because the requirements changed.",
+      "example_pl": "Dwa zadania przeszły z zeszłego sprintu, bo zmieniły się wymagania.",
+      "note_pl": "Czasownik złożony: „carry over” (przeszłość „carried over”). Rzeczownik: „carryover”."
+    },
+    {
+      "id": "standup-007",
+      "term": "on track",
+      "meaning_pl": "zgodnie z planem, bez opóźnień",
+      "example": "The release is on track for Friday.",
+      "example_pl": "Piątkowe wydanie idzie zgodnie z planem.",
+      "note_pl": "Przyimek „on”, nie „in”: „on track”. Przeciwieństwo: „off track”."
+    },
+    {
+      "id": "standup-008",
+      "term": "slip",
+      "meaning_pl": "przesunąć się, opóźnić się (o terminie lub zadaniu)",
+      "example": "The deadline slipped by two days because of the outage.",
+      "example_pl": "Termin przesunął się o dwa dni przez awarię.",
+      "note_pl": "„Slip” oznacza opóźnienie, nigdy przyspieszenie. Formy: slip, slipped, slipped."
+    },
+    {
+      "id": "standup-009",
+      "term": "pair with",
+      "meaning_pl": "programować w parze z kimś",
+      "example": "I'm pairing with Anna on the checkout flow this morning.",
+      "example_pl": "Rano programuję w parze z Anną nad procesem finalizacji zakupu (checkout).",
+      "note_pl": "Obok „pair programming” mówi się krócej „pair with someone” albo „a pairing session”."
+    },
+    {
+      "id": "standup-010",
+      "term": "out of the office",
+      "meaning_pl": "nie ma mnie w pracy (urlop, wyjazd); skrót OOO",
+      "example": "I'll be out of the office on Monday, so ask Tom about the deployment.",
+      "example_pl": "W poniedziałek mnie nie będzie, więc w sprawie wdrożenia pytajcie Toma.",
+      "note_pl": "Bez „the” zwykle tylko w skrócie „OOO” i w „out-of-office reply” (autoodpowiedź). Nie mylić z „out of order” (zepsuty)."
+    },
+    {
+      "id": "standup-011",
+      "term": "heads-up",
+      "meaning_pl": "wcześniejsza informacja, ostrzeżenie („uprzedzam”)",
+      "example": "Just a heads-up: the staging server will restart at noon.",
+      "example_pl": "Uprzedzam: serwer testowy zrestartuje się w południe.",
+      "note_pl": "Rzeczownik z łącznikiem. Mówimy „give someone a heads-up” lub „a quick heads-up”."
+    },
+    {
+      "id": "standup-012",
+      "term": "yesterday I worked on",
+      "meaning_pl": "wczoraj pracowałem nad… (początek statusu)",
+      "example": "Yesterday I worked on the search filters and fixed two small bugs.",
+      "example_pl": "Wczoraj pracowałem nad filtrami wyszukiwania i naprawiłem dwa drobne błędy.",
+      "note_pl": "Po „yesterday” zawsze Past Simple („worked”), nie Present Perfect. Błąd Polaków: „Yesterday I have worked”."
+    },
+    {
+      "id": "standup-013",
+      "term": "I'm on it",
+      "meaning_pl": "zajmuję się tym (zaraz)",
+      "example": "I'm on it. I'll have a fix in an hour.",
+      "example_pl": "Zajmuję się tym. Za godzinę będę miał poprawkę.",
+      "note_pl": "Nieformalne zapewnienie, że już się czymś zajmujesz. Nie znaczy, że praca jest skończona."
+    },
+    {
+      "id": "standup-014",
+      "term": "be stuck on",
+      "meaning_pl": "utknąć na (nie wiem, jak to rozwiązać)",
+      "example": "I'm stuck on a weird CSS bug and could use a second pair of eyes.",
+      "example_pl": "Utknąłem na dziwnym błędzie CSS i przydałaby mi się druga para oczu.",
+      "note_pl": "„Stuck” = nie wiem, co dalej; „blocked” = czekam na kogoś lub coś. Po „stuck” używamy „on” lub „with”."
+    },
+    {
+      "id": "standup-015",
+      "term": "look into",
+      "meaning_pl": "zbadać, sprawdzić (przyczynę problemu)",
+      "example": "I'll look into the failing test after lunch.",
+      "example_pl": "Po lunchu sprawdzę, dlaczego ten test nie przechodzi.",
+      "note_pl": "„Look into” = zbadać sprawę; „look at” = spojrzeć na coś."
+    },
+    {
+      "id": "standup-016",
+      "term": "be heads down",
+      "meaning_pl": "pracować skupiony, bez przeszkód",
+      "example": "I'll be heads down on the release today, so ping me only if it's urgent.",
+      "example_pl": "Dziś jestem skupiony na wydaniu, więc piszcie do mnie tylko w pilnych sprawach.",
+      "note_pl": "Nie mylić z „heads-up”. Mówi się też „heads-down time” — czas skupienia bez spotkań."
+    },
+    {
+      "id": "standup-017",
+      "term": "bandwidth",
+      "meaning_pl": "(w przenośni) wolny czas i uwaga na kolejne zadania",
+      "example": "I don't have the bandwidth to take on another ticket this week.",
+      "example_pl": "W tym tygodniu nie mam już głowy ani czasu na kolejne zadanie.",
+      "note_pl": "W pracy to nieformalny żargon, nie chodzi o łącze internetowe. „I don't have the bandwidth” to uprzejmy sposób na „nie dam rady”."
+    },
+    {
+      "id": "standup-018",
+      "term": "work in progress",
+      "meaning_pl": "praca w toku, coś jeszcze niegotowego (WIP)",
+      "example": "The dashboard is still a work in progress, so don't judge the styling yet.",
+      "example_pl": "Dashboard jest jeszcze w toku, więc nie oceniajcie na razie wyglądu.",
+      "note_pl": "W znaczeniu „coś jeszcze niegotowego” mówi się „work in progress” (WIP); „work in process” to termin z produkcji."
+    },
+    {
+      "id": "standup-019",
+      "term": "close a ticket",
+      "meaning_pl": "zamknąć zgłoszenie lub zadanie",
+      "example": "I closed three tickets yesterday, mostly small bugs.",
+      "example_pl": "Wczoraj zamknąłem trzy zgłoszenia, głównie drobne błędy.",
+      "note_pl": "Zgłoszenie „zamykamy” (close), „otwieramy” (open) albo „zakładamy” (create, raise)."
+    },
+    {
+      "id": "standup-020",
+      "term": "on the back burner",
+      "meaning_pl": "odłożone na później, niski priorytet",
+      "example": "The performance work is on the back burner until after the launch.",
+      "example_pl": "Wydajnością zajmiemy się dopiero po premierze.",
+      "note_pl": "Idiom z kuchni: garnek na tylnym palniku. Przeciwieństwo: „on the front burner”."
+    },
+    {
+      "id": "standup-021",
+      "term": "ahead of schedule",
+      "meaning_pl": "przed terminem, szybciej niż planowano",
+      "example": "We're ahead of schedule on the API work, so we can start testing early.",
+      "example_pl": "Z pracą nad API jesteśmy przed czasem, więc możemy zacząć testy wcześniej.",
+      "note_pl": "Przeciwieństwo: „behind schedule”. Podobnie: „ahead of time” = wcześniej, z wyprzedzeniem."
+    },
+    {
+      "id": "standup-022",
+      "term": "run behind",
+      "meaning_pl": "mieć opóźnienie, być w tyle z pracą",
+      "example": "We're running behind on the export feature because the vendor was late.",
+      "example_pl": "Mamy opóźnienie przy funkcji eksportu, bo dostawca się spóźnił.",
+      "note_pl": "Przeciwieństwo: „ahead of schedule”. O człowieku „I'm running behind” znaczy też „spóźniam się”."
+    },
+    {
+      "id": "standup-023",
+      "term": "at risk",
+      "meaning_pl": "zagrożony (np. termin lub cel)",
+      "example": "The deadline is at risk because the tests keep failing.",
+      "example_pl": "Termin jest zagrożony, bo testy ciągle się wywalają.",
+      "note_pl": "Przyimek „at”, nie „in”. Częsta forma: „at risk of + -ing”, np. „at risk of missing the deadline”."
+    },
+    {
+      "id": "standup-024",
+      "term": "wait on",
+      "meaning_pl": "czekać na (czyjś ruch lub odpowiedź)",
+      "example": "I'm waiting on the design files from Kate.",
+      "example_pl": "Czekam na pliki z projektem od Kate.",
+      "note_pl": "W statusach „waiting on” oznacza, że twoja praca zależy od czyjegoś kroku. „Waiting for” też jest poprawne."
+    },
+    {
+      "id": "standup-025",
+      "term": "quick update",
+      "meaning_pl": "krótka informacja o stanie prac",
+      "example": "Quick update: the deployment went fine, and there are no errors so far.",
+      "example_pl": "Krótka informacja: wdrożenie przeszło dobrze i na razie nie ma błędów.",
+      "note_pl": "„Update” to też rzeczownik: „an update”. Nie „an actualization” — to kalka od polskiej „aktualizacji”."
+    },
+    {
+      "id": "standup-026",
+      "term": "ping me",
+      "meaning_pl": "napisz do mnie (krótka wiadomość na czacie)",
+      "example": "Ping me if you need anything while I'm in a meeting.",
+      "example_pl": "Napisz do mnie, jeśli czegoś potrzebujesz, kiedy będę na spotkaniu.",
+      "note_pl": "Nieformalne: „ping” to krótka wiadomość na Slacku lub w komunikatorze. Przeszłość: „pinged”."
+    },
+    {
+      "id": "standup-027",
+      "term": "keep an eye on",
+      "meaning_pl": "mieć na oku, obserwować",
+      "example": "I'll keep an eye on the error rate after the deployment.",
+      "example_pl": "Po wdrożeniu będę obserwować liczbę błędów.",
+      "note_pl": "Stały zwrot z „an eye” w liczbie pojedynczej. Przyimek „on”, nie „at”."
+    },
+    {
+      "id": "standup-028",
+      "term": "take care of",
+      "meaning_pl": "zająć się (czymś), załatwić",
+      "example": "I'll take care of the config changes before the release.",
+      "example_pl": "Zajmę się zmianami w konfiguracji przed wydaniem.",
+      "note_pl": "„Take care of” = zająć się; samo „Take care!” w pożegnaniu znaczy „Trzymaj się!”. Nie „take care about”."
+    },
+    {
+      "id": "standup-029",
+      "term": "rough estimate",
+      "meaning_pl": "przybliżone oszacowanie (np. czasu pracy)",
+      "example": "Can you give me a rough estimate for the export feature?",
+      "example_pl": "Możesz dać mi przybliżone oszacowanie czasu na funkcję eksportu?",
+      "note_pl": "„Rough” czytamy /rʌf/ („raf”). Rzeczownik „estimate” kończy się jak „ət”, a czasownik jak „ejt”."
+    },
+    {
+      "id": "standup-030",
+      "term": "unplanned work",
+      "meaning_pl": "zadania spoza planu sprintu (awarie, nagłe prośby)",
+      "example": "Unplanned work took up half of my day yesterday.",
+      "example_pl": "Wczoraj nagłe zadania pochłonęły mi pół dnia.",
+      "note_pl": "Rzeczownik niepoliczalny: „unplanned work”, bez „a” i bez „s”."
+    },
+    {
+      "id": "standup-031",
+      "term": "PTO",
+      "meaning_pl": "płatny urlop (skrót „paid time off”, głównie USA)",
+      "example": "I'll be on PTO next week, so Maria will cover for me.",
+      "example_pl": "W przyszłym tygodniu mam urlop, więc zastąpi mnie Maria.",
+      "note_pl": "W brytyjskiej angielszczyźnie częściej „annual leave” lub „holiday”. Mówimy „on PTO”, nie „in PTO”."
+    },
+    {
+      "id": "standup-032",
+      "term": "context switching",
+      "meaning_pl": "ciągłe przełączanie się między zadaniami",
+      "example": "Too much context switching slowed me down this week.",
+      "example_pl": "Zbyt częste przełączanie się między zadaniami spowolniło mnie w tym tygodniu."
+    },
+    {
+      "id": "standup-033",
+      "term": "on call",
+      "meaning_pl": "na dyżurze (gotowy reagować na awarie)",
+      "example": "I'm on call this week, so I might miss the afternoon demo.",
+      "example_pl": "W tym tygodniu mam dyżur, więc mogę nie być na popołudniowym demo.",
+      "note_pl": "Jako przymiotnik z łącznikiem: „an on-call engineer”. Nie mylić z „on the call” (na rozmowie)."
+    },
+    {
+      "id": "standup-034",
+      "term": "nothing new on my side",
+      "meaning_pl": "u mnie bez zmian, nic nowego do zgłoszenia",
+      "example": "Nothing new on my side. I'm still waiting for the design.",
+      "example_pl": "U mnie bez zmian. Nadal czekam na projekt.",
+      "note_pl": "Często też: „nothing new on my end”. Można powiedzieć „no updates from my side”."
+    },
+    {
+      "id": "standup-035",
+      "term": "today I'm going to",
+      "meaning_pl": "dziś zamierzam… (plan na dzień)",
+      "example": "Today I'm going to write tests for the new endpoint.",
+      "example_pl": "Dziś napiszę testy do nowego endpointu.",
+      "note_pl": "„Be going to” = zaplanowałem to już wcześniej; „will” pasuje do decyzji podjętej w tej chwili."
+    },
+    {
+      "id": "standup-036",
+      "term": "ready for review",
+      "meaning_pl": "gotowe do recenzji (kod lub zgłoszenie)",
+      "example": "The login ticket is ready for review, so please grab it if you have time.",
+      "example_pl": "Zadanie z logowaniem jest gotowe do recenzji, więc weź je, jeśli masz czas.",
+      "note_pl": "Mówimy „ready for review”, nie „ready to review”. W trakcie recenzji zadanie jest „in review”."
+    },
+    {
+      "id": "standup-037",
+      "term": "hand over",
+      "meaning_pl": "przekazać (zadanie lub obowiązki) komuś innemu",
+      "example": "I'll hand over my tickets to Maria before my vacation.",
+      "example_pl": "Przed urlopem przekażę swoje zadania Marii.",
+      "note_pl": "Rzeczownik „handover” (jedno słowo) to przekazanie obowiązków, np. „a handover document”."
+    }
+  ]
+}
