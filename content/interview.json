@@ -58,9 +58,9 @@
           "why_pl": "Czynność, która trwa od jakiegoś momentu do teraz, wymaga present perfect (continuous). Po „since\" i „for\" nie używamy „am working\"."
         },
         {
-          "wrong": "I am backend developer with six years of experience.",
-          "right": "I'm a backend developer with six years of experience.",
-          "why_pl": "Przed nazwą zawodu potrzebny jest rodzajnik: „a developer\", „an engineer\"."
+          "wrong": "I have 6 years in IT.",
+          "right": "I've worked in IT for six years.",
+          "why_pl": "„I have 6 years\" brzmi jak podawanie wieku. O stażu mów „I've worked in IT for six years\" albo „I have six years of experience\"."
         }
       ]
     },
@@ -115,7 +115,7 @@
       "category": "about-you",
       "question": "What are your greatest strengths?",
       "hint_pl": "Wybierz dwie mocne strony ważne dla tej roli i każdą poprzyj krótkim przykładem. Nie wymieniaj pięciu cech naraz.",
-      "model_answer": "I'd say my main strength is that I break down complex problems into small, manageable steps. When I get a big task, I usually start by writing down what could go wrong and what I don't understand yet, and that helps me avoid surprises later. I'm also a good communicator. I try to explain my decisions clearly, both to other developers and to people who aren't technical. In my last team I often wrote short design notes, and that saved us a lot of back and forth in meetings. I think those two things make me reliable to work with.",
+      "model_answer": "I'd say my main strength is that I break down complex problems into small, manageable steps. When I get a big task, I usually start by writing down what could go wrong and what I don't understand yet, and that helps me avoid surprises later. I'm also a good communicator. I try to explain my decisions clearly, both to other developers and to people who aren't technical. In my last team I often wrote short design notes, and that saved us a lot of back and forth in meetings. I think those two things make me someone people can rely on.",
       "useful_phrases": [
         {
           "phrase": "I'd say my main strength is ...",
@@ -138,8 +138,8 @@
           "meaning_pl": "oszczędziło nam mnóstwo wymiany zdań w tę i z powrotem"
         },
         {
-          "phrase": "reliable to work with",
-          "meaning_pl": "ktoś, na kim można polegać we współpracy"
+          "phrase": "someone people can rely on",
+          "meaning_pl": "ktoś, na kim ludzie mogą polegać"
         }
       ],
       "tips_pl": "Unikaj pustych haseł („hard-working\", „team player\") bez przykładu. Mów konkretnie: co robisz i jaki to ma skutek.",
@@ -191,9 +191,9 @@
       "tips_pl": "Struktura: słabość, jak ją zauważyłeś, co robisz, efekt. Nie mów „nie mam słabości\" ani „za dużo pracuję\" - to brzmi jak wyuczona formułka.",
       "mistakes_pl": [
         {
-          "wrong": "I am perfectionist.",
-          "right": "I'm a perfectionist.",
-          "why_pl": "Rzeczownik opisujący, kim jesteś, wymaga rodzajnika: „a perfectionist\", „a fast learner\"."
+          "wrong": "I have a problem with ask for help.",
+          "right": "I have a problem with asking for help.",
+          "why_pl": "Po przyimku (with, at, of, about) czasownik przyjmuje formę -ing: „with asking\", „good at solving\"."
         }
       ]
     },
@@ -201,8 +201,8 @@
       "id": "about-you-005",
       "category": "about-you",
       "question": "Where do you see yourself in five years?",
-      "hint_pl": "Pokaż ambicję zgodną z rolą i firmą: rozwój umiejętności i większa odpowiedzialność. Nie obiecuj, że zostaniesz na zawsze, i nie mów, że chcesz mieć stanowisko rekrutera.",
-      "model_answer": "I'd like to be a senior engineer who people on the team turn to for technical decisions. In the next couple of years my goal is to get really strong in system design and to take ownership of bigger parts of the product. After that, I'd be happy to grow either as a technical lead or as a specialist, depending on what the company needs and what I enjoy more by then. I'm not trying to jump ahead too fast. I just want to keep learning, build things that matter, and help other people on the team grow too.",
+      "hint_pl": "Pokaż ambicję zgodną z rolą i firmą: rozwój umiejętności i większa odpowiedzialność. Nie obiecuj, że zostaniesz w firmie na zawsze.",
+      "model_answer": "I'd like to be a senior engineer who people on the team turn to for technical decisions. In the next couple of years my goal is to get really strong at system design and to take ownership of bigger parts of the product. After that, I'd be happy to grow either as a technical lead or as a specialist, depending on what the company needs and what I enjoy more by then. I'm not trying to jump ahead too fast. I just want to keep learning, build things that matter, and help other people on the team grow too.",
       "useful_phrases": [
         {
           "phrase": "I'd like to be a ... who ...",
@@ -243,7 +243,7 @@
       "category": "about-you",
       "question": "Why are you leaving your current job?",
       "hint_pl": "Mów pozytywnie: czego szukasz, a nie przed czym uciekasz. Nigdy nie krytykuj obecnego szefa ani firmy.",
-      "model_answer": "I've learned a lot in my current role, and I'm grateful for that. But over the last year I've felt that I'm not growing as fast as I'd like. The product is stable, so there aren't many new technical challenges, and there's little room to move into system design. I'm not leaving because of any conflict. I just feel it's time for a new challenge. When I looked at this role, I saw the kind of work I'm looking for: more responsibility and a chance to work on a bigger scale.",
+      "model_answer": "I've learned a lot in my current role, and I'm grateful for that. But over the last year I've felt that I'm not growing as fast as I'd like. The product is stable, so there aren't many new technical challenges, and there's little room to grow into a lead role. I'm not leaving because of any conflict. I just feel it's time for a new challenge. When I looked at this role, I saw the kind of work I'm looking for: more responsibility and a chance to work on a bigger scale.",
       "useful_phrases": [
         {
           "phrase": "I've learned a lot in my current role",
@@ -289,7 +289,7 @@
       "category": "about-you",
       "question": "What are your salary expectations?",
       "hint_pl": "Nie podawaj kwoty bez przygotowania. Odpowiedz widełkami opartymi na rynku albo dopytaj o budżet na to stanowisko, bez unikania tematu.",
-      "model_answer": "Based on my experience and what I've seen on the market for similar roles, I'd expect a salary in line with the typical range for this level. I'm happy to share a specific range once I understand the full scope of the role. Could you tell me what budget you have in mind for this position? I'm flexible, because salary is only one part of the package. Things like growth opportunities, the team and flexible working hours matter to me too. I'm sure we can find something that works for both sides.",
+      "model_answer": "Based on my experience and what I've seen on the market for similar roles, I'd expect a salary in line with the typical range for this level. If you need a number now, I'm looking at something between X and Y, but I'm happy to refine it once I understand the full scope of the role. Could you tell me what budget you have in mind for this position? I'm flexible, because salary is only one part of the package. Things like growth opportunities, the team and flexible working hours matter to me too. I'm sure we can find something that works for both sides.",
       "useful_phrases": [
         {
           "phrase": "Based on my experience ...",
@@ -298,6 +298,10 @@
         {
           "phrase": "in line with ...",
           "meaning_pl": "zgodne z ..."
+        },
+        {
+          "phrase": "I'm looking at something between ... and ...",
+          "meaning_pl": "Myślę o czymś pomiędzy ... a ..."
         },
         {
           "phrase": "once I understand the full scope of the role",
@@ -316,7 +320,7 @@
           "meaning_pl": "coś, co odpowiada obu stronom"
         }
       ],
-      "tips_pl": "Wcześniej sprawdź widełki (ogłoszenia, raporty płacowe) i ustal swoje minimum. Podaj przedział, nie jedną kwotę, i zapytaj o budżet. Gdy rekruter naciska, odpowiedz konkretnie. Nie kłam o obecnych zarobkach.",
+      "tips_pl": "Wcześniej sprawdź widełki (ogłoszenia, raporty płacowe) i ustal swoje minimum. Podaj przedział, nie jedną kwotę, i zapytaj o budżet. Gdy rekruter naciska, odpowiedz konkretnie: w modelu X i Y to miejsce na Twoje widełki z researchu (celowo bez kwot). Nie kłam o obecnych zarobkach.",
       "mistakes_pl": [
         {
           "wrong": "What is the salary fork for this position?",
@@ -330,7 +334,7 @@
       "category": "about-you",
       "question": "What do you do outside of work?",
       "hint_pl": "To pytanie o dopasowanie do zespołu. Wymień jedno lub dwa hobby, krótko i z odrobiną szczegółów, żebyś brzmiał jak zwykły, sympatyczny człowiek.",
-      "model_answer": "I try to keep a good balance. I'm really into cycling, and on weekends I often go on longer trips with friends, which is a good way to clear my head after a week in front of a screen. I also like board games, especially cooperative ones. Now and then I do a bit of coding for fun, for example small tools that automate boring tasks at home. Recently I've started learning to cook properly, so I try a new recipe every week. Some work better than others, but my friends are still talking to me.",
+      "model_answer": "I try to keep a good balance. I'm really into cycling, and on weekends I often go on longer rides with friends, which is a good way to clear my head after a week in front of a screen. I also like board games, especially cooperative ones. Now and then I do a bit of coding for fun, for example small tools that automate boring tasks at home. Recently I've started learning to cook properly, so I try a new recipe every week. Some work better than others, but my friends are still talking to me.",
       "useful_phrases": [
         {
           "phrase": "I try to keep a good balance",
@@ -357,7 +361,7 @@
           "meaning_pl": "dla przyjemności"
         }
       ],
-      "tips_pl": "Odpowiedz lekko i krótko (do 30 sekund). Unikaj tematów drażliwych (polityka, religia) i odpowiedzi „nic nie robię, tylko pracuję\".",
+      "tips_pl": "Odpowiedz lekko i krótko (ok. 40 sekund). Unikaj tematów drażliwych (polityka, religia) i odpowiedzi „nic nie robię, tylko pracuję\".",
       "mistakes_pl": [
         {
           "wrong": "I spend my free time by reading books.",
@@ -422,7 +426,7 @@
       "category": "projects",
       "question": "Can you describe a project you've worked on recently?",
       "hint_pl": "Użyj prostego schematu: czym był projekt, kim byli użytkownicy, jaka była Twoja rola, główne wyzwanie i wynik. Około 1-2 minut, bez wchodzenia w szczegóły kodu.",
-      "model_answer": "Sure. My most recent project was a payments platform that handles card and bank transfers for online shops. I was part of a team of six, and my part was the service that checks transactions for fraud before they're approved. The main challenge was speed: the check had to finish in under a second, or customers would notice. We solved it by caching data we use often and moving some of the work to the background. In the end, the average response time dropped by more than half, and we caught more suspicious payments than with the old system.",
+      "model_answer": "Sure. My most recent project was a payments platform for online shops that handles card payments and bank transfers. I was part of a team of six, and my part was the service that checks transactions for fraud before they're approved. The main challenge was speed: the check had to finish in under a second, or customers would notice. We solved it by caching data we use often and moving some of the work to the background. In the end, the average response time dropped by more than half, and we caught more suspicious payments than with the old system.",
       "useful_phrases": [
         {
           "phrase": "My most recent project was ...",
@@ -684,12 +688,12 @@
         {
           "wrong": "I make a lot of tests.",
           "right": "I write a lot of tests.",
-          "why_pl": "Testy się pisze: „write tests\". „Make a test\" znaczy raczej „zrobić badanie\"."
+          "why_pl": "Po angielsku testy zwykle się „pisze\" (write tests); „make a lot of tests\" brzmi tu nienaturalnie."
         },
         {
-          "wrong": "I'm taking care about quality.",
-          "right": "I care about quality.",
-          "why_pl": "Mówimy „care about\" albo „take care of\", nie „take care about\"."
+          "wrong": "I assure that all tests pass before merging.",
+          "right": "I make sure that all tests pass before merging.",
+          "why_pl": "„Assure\" znaczy „zapewniać kogoś\" (assure someone of something). „Upewnić się, że\" to „make sure\" albo „ensure\"."
         }
       ]
     },
@@ -698,7 +702,7 @@
       "category": "projects",
       "question": "Have you ever worked with legacy code? How do you approach it?",
       "hint_pl": "Pokaż, że nie boisz się starego kodu: działasz ostrożnie, małymi krokami, z testami i bez wielkich przepisań od zera.",
-      "model_answer": "Yes, quite a lot, actually. In my last job, most of our product was written years ago, and some parts had no tests and no documentation. My approach is to avoid big rewrites. First I try to understand what the code does, usually by reading it and running it with different inputs. Then I add tests around it, so I can change it safely. After that I refactor in small steps, always leaving the code a bit better than I found it. It's not glamorous work, but I find it satisfying, and it's often where you can create the most value for the business.",
+      "model_answer": "Yes, quite a lot, actually. At a previous company, most of our product was written years ago, and some parts had no tests and no documentation. My approach is to avoid big rewrites. First I try to understand what the code does, usually by reading it and running it with different inputs. Then I add tests around it, so I can change it safely. After that I refactor in small steps, always leaving the code a bit better than I found it. It's not glamorous work, but I find it satisfying, and it's often where you can create the most value for the business.",
       "useful_phrases": [
         {
           "phrase": "quite a lot, actually",
@@ -737,8 +741,8 @@
           "why_pl": "W angielskim nie ma podwójnego przeczenia. Po „didn't\" używamy „any\", nie „no\"."
         },
         {
-          "wrong": "In my last work we had a lot of old code.",
-          "right": "In my last job we had a lot of old code.",
+          "wrong": "At my previous work we had a lot of old code.",
+          "right": "At my previous job we had a lot of old code.",
           "why_pl": "„Work\" to praca jako czynność (nieliczalna). Miejsce pracy albo stanowisko to „job\"."
         }
       ]
@@ -748,12 +752,12 @@
       "category": "behavioral",
       "question": "Tell me about a time you had a conflict with a colleague.",
       "hint_pl": "Opisz konkretny konflikt zawodowy (nie osobisty). Pokaż, że wysłuchałeś drugiej strony i szukałeś rozwiązania. Zakończ pozytywnie, bez oceniania kolegi.",
-      "model_answer": "A few years ago, a colleague and I disagreed about how to build a new feature. He wanted to reuse an old module, and I thought it would make the code harder to maintain. We had to decide quickly, because other people were waiting for our work. I suggested a short one-to-one chat and listened to his reasons first. It turned out he was mostly worried about the deadline. We listed the pros and cons of both options and agreed to compare them in a small prototype. In the end we chose a middle path: we reused the old module for now, but hid it behind a clean interface. We shipped on time, and our working relationship got better after that.",
+      "model_answer": "A few years ago, a colleague and I disagreed about how to build a new feature. He wanted to reuse an old module, and I thought it would make the code harder to maintain. We had to decide quickly, because other people were waiting for our work. I suggested a short one-to-one chat and listened to his reasons first. It turned out he was mostly worried about the deadline. We listed the pros and cons of both options and agreed to compare them in a small prototype. In the end we found a middle ground: we reused the old module for now, but hid it behind a clean interface. We shipped on time, and our working relationship got better after that.",
       "star": {
         "situation": "A few years ago, a colleague and I disagreed about how to build a new feature. He wanted to reuse an old module, and I thought it would make the code harder to maintain.",
         "task": "We had to decide quickly, because other people were waiting for our work.",
         "action": "I suggested a short one-to-one chat and listened to his reasons first. It turned out he was mostly worried about the deadline. We listed the pros and cons of both options and agreed to compare them in a small prototype.",
-        "result": "In the end we chose a middle path: we reused the old module for now, but hid it behind a clean interface. We shipped on time, and our working relationship got better after that."
+        "result": "In the end we found a middle ground: we reused the old module for now, but hid it behind a clean interface. We shipped on time, and our working relationship got better after that."
       },
       "useful_phrases": [
         {
@@ -773,8 +777,8 @@
           "meaning_pl": "zalety i wady ..."
         },
         {
-          "phrase": "we chose a middle path",
-          "meaning_pl": "wybraliśmy złoty środek"
+          "phrase": "we found a middle ground",
+          "meaning_pl": "znaleźliśmy kompromis"
         },
         {
           "phrase": "our working relationship got better",
@@ -789,9 +793,9 @@
           "why_pl": "Dyskusję się „ma\" (have a discussion), nie „robi\"."
         },
         {
-          "wrong": "I explained him my idea.",
-          "right": "I explained my idea to him.",
-          "why_pl": "Po „explain\" osobę wprowadza się przez „to\": explain something to someone."
+          "wrong": "In the end we were agree about the solution.",
+          "right": "In the end we agreed on the solution.",
+          "why_pl": "„Agree\" to czasownik, więc nie łączymy go z „be\": „we agreed\", „I agree\". Zgadzamy się „on\" rozwiązaniu, a „with\" osobą."
         }
       ]
     },
@@ -800,10 +804,10 @@
       "category": "behavioral",
       "question": "Tell me about a time you worked under a tight deadline.",
       "hint_pl": "Pokaż ustalanie priorytetów i komunikację, a nie bohaterstwo. Dobra historia: ustalenie, co najważniejsze, zamiast pracy po nocach.",
-      "model_answer": "Last year our team had to release an important feature for a big customer, and two weeks before the date we realized that the scope was bigger than we thought. I was in charge of the backend part, so I had to find a way to deliver the essential functions on time without lowering the quality. I sat down with the product manager and we separated what was essential from what could wait. I split my work into small pieces and shared my progress with the team every day. We delivered the core feature on time, and the remaining parts shipped two weeks later. The customer was happy, and I learned to talk about scope early instead of working overtime.",
+      "model_answer": "Last year our team had to release an important feature for a big customer, and two weeks before the date we realized that the scope was bigger than we thought. I was in charge of the backend part, so I had to find a way to deliver the essential functions on time without compromising on quality. I sat down with the product manager and we separated what was essential from what could wait. I split my work into small pieces and shared my progress with the team every day. We delivered the core feature on time, and the remaining parts shipped two weeks later. The customer was happy, and I learned to talk about scope early instead of working overtime.",
       "star": {
         "situation": "Last year our team had to release an important feature for a big customer, and two weeks before the date we realized that the scope was bigger than we thought.",
-        "task": "I was in charge of the backend part, so I had to find a way to deliver the essential functions on time without lowering the quality.",
+        "task": "I was in charge of the backend part, so I had to find a way to deliver the essential functions on time without compromising on quality.",
         "action": "I sat down with the product manager and we separated what was essential from what could wait. I split my work into small pieces and shared my progress with the team every day.",
         "result": "We delivered the core feature on time, and the remaining parts shipped two weeks later. The customer was happy, and I learned to talk about scope early instead of working overtime."
       },
@@ -813,8 +817,8 @@
           "meaning_pl": "Odpowiadałem za ..."
         },
         {
-          "phrase": "without lowering the quality",
-          "meaning_pl": "bez obniżania jakości"
+          "phrase": "without compromising on quality",
+          "meaning_pl": "bez uszczerbku dla jakości"
         },
         {
           "phrase": "what was essential from what could wait",
@@ -945,9 +949,9 @@
           "why_pl": "„According to me\" jest kalką z polskiego „według mnie\". Po angielsku: „in my opinion\" albo „I think\"."
         },
         {
-          "wrong": "I was not agree with her.",
-          "right": "I didn't agree with her.",
-          "why_pl": "„Agree\" jest czasownikiem, więc nie łączymy go z „be\": „I agree\", „I disagree\"."
+          "wrong": "I discussed about the risks with her.",
+          "right": "I discussed the risks with her.",
+          "why_pl": "„Discuss\" łączy się bezpośrednio z tematem, bez „about\": discuss something (ale: talk about something)."
         }
       ]
     },
@@ -1153,9 +1157,9 @@
           "why_pl": "W pytaniu zależnym zachowujemy szyk zdania oznajmującego: „what this requirement meant\", bez odwracania szyku."
         },
         {
-          "wrong": "I asked him to explain me the idea.",
-          "right": "I asked him to explain the idea to me.",
-          "why_pl": "Po „explain\" osobę wprowadzamy przez „to\"."
+          "wrong": "I made a research with future users.",
+          "right": "I did some research with future users.",
+          "why_pl": "„Research\" jest nieliczalne. Mówimy „do research\" albo „do some research\", nie „make a research\"."
         }
       ]
     },
@@ -1246,9 +1250,9 @@
       "tips_pl": "Używaj słów pokazujących metodę (reproduce, narrow down, hypothesis). Unikaj „po prostu patrzę w kod\". Wspomnij, że prosisz o pomoc, gdy utkniesz.",
       "mistakes_pl": [
         {
-          "wrong": "I search the error in Google.",
-          "right": "I search for the error on Google.",
-          "why_pl": "Mówimy „search for something\". Naturalnie też: „I google the error message\"."
+          "wrong": "I try to find the reason of the problem.",
+          "right": "I try to find the cause of the problem.",
+          "why_pl": "„Reason\" łączy się z „for\" (the reason for the problem), a „cause\" z „of\" (the cause of the problem). Przy błędach w kodzie naturalniejsze jest „cause\"."
         },
         {
           "wrong": "I make a debug of the code.",
@@ -1292,9 +1296,9 @@
       "tips_pl": "Podkreśl życzliwy, konkretny ton. Unikaj narzekania na to, że „ludzie piszą zły kod\". Wspomnij, że rozróżniasz uwagi poważne i kosmetyczne.",
       "mistakes_pl": [
         {
-          "wrong": "I make a code review every day.",
-          "right": "I do a code review every day.",
-          "why_pl": "Z „review\" używamy „do\" (do a review) albo samego czasownika: „I review code every day\"."
+          "wrong": "I make code reviews every day.",
+          "right": "I do code reviews every day.",
+          "why_pl": "Z „code review\" używamy „do\" (albo samego czasownika: „I review code every day\"), nie „make\"."
         },
         {
           "wrong": "Looks good for me.",
@@ -1482,11 +1486,11 @@
       "category": "technical",
       "question": "How do you think about security when you build software?",
       "hint_pl": "Pokaż podstawową świadomość: walidacja danych, sekrety, minimalne uprawnienia, aktualizacje, przegląd bezpieczeństwa. Bez wchodzenia w szczegóły ataków.",
-      "model_answer": "I treat security as part of the normal work, not as something we add at the end. I follow a few basic rules: never trust user input, so I always validate and escape it, and never store secrets in the code or in the repository. I use the principle of least privilege, so each service only gets the access it really needs. I keep dependencies up to date and use tools that warn us about known vulnerabilities. I'm not a security specialist, so for anything sensitive, like authentication or payments, I prefer to use well-tested libraries and ask for a security review.",
+      "model_answer": "I treat security as part of the normal development process, not as something we add at the end. I follow a few basic rules: never trust user input, so I always validate and escape it, and never store secrets in the code or in the repository. I use the principle of least privilege, so each service only gets the access it really needs. I keep dependencies up to date and use tools that warn us about known vulnerabilities. I'm not a security specialist, so for anything sensitive, like authentication or payments, I prefer to use well-tested libraries and ask for a security review.",
       "useful_phrases": [
         {
-          "phrase": "I treat ... as part of the normal work",
-          "meaning_pl": "traktuję ... jako część normalnej pracy"
+          "phrase": "I treat ... as part of the normal development process",
+          "meaning_pl": "traktuję ... jako część normalnego procesu wytwarzania oprogramowania"
         },
         {
           "phrase": "never trust user input",
@@ -1494,7 +1498,7 @@
         },
         {
           "phrase": "validate and escape",
-          "meaning_pl": "waliduję i oczyszczam (escape)"
+          "meaning_pl": "waliduję i escape'uję (zabezpieczam znaki specjalne)"
         },
         {
           "phrase": "only gets the access it really needs",
@@ -1512,9 +1516,9 @@
       "tips_pl": "Przyznaj granice swojej wiedzy - to cenna uczciwość. Unikaj odpowiedzi „bezpieczeństwo to zadanie innego zespołu\".",
       "mistakes_pl": [
         {
-          "wrong": "I'm taking care about security.",
-          "right": "I care about security.",
-          "why_pl": "Mówimy „care about\" albo „take care of\", nie „take care about\"."
+          "wrong": "I care about the safety of user data.",
+          "right": "I care about the security of user data.",
+          "why_pl": "„Safety\" to bezpieczeństwo fizyczne (BHP, wypadki), a bezpieczeństwo systemów i danych to „security\"."
         },
         {
           "wrong": "We don't want that someone steals our data.",
@@ -1558,9 +1562,9 @@
       "tips_pl": "Podaj mały przykład z życia (biuro, restauracja). Nie zaczynaj od definicji i nie traktuj rozmówcy protekcjonalnie.",
       "mistakes_pl": [
         {
-          "wrong": "I explained him why the release is late.",
-          "right": "I explained to him why the release was late.",
-          "why_pl": "Po „explain\" osobę wprowadzamy przez „to\"."
+          "wrong": "I explain it on an example from everyday life.",
+          "right": "I explain it with an example from everyday life.",
+          "why_pl": "Polskie „na przykładzie\" to po angielsku „with an example\" albo „using an example\", nie „on\"."
         },
         {
           "wrong": "I use easy words.",

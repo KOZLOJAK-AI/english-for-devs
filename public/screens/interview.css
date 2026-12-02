@@ -1,5 +1,6 @@
 /* Ekran „Rozmowy rekrutacyjne". Wszystkie klasy mają prefiks iv-, zmienne kolorów pochodzą ze style.css. */
-[hidden] { display: none !important; }
+/* tylko w tym ekranie: plik zostaje podpięty także po wyjściu z niego */
+.iv-view [hidden] { display: none !important; }
 
 .iv-counter { margin: 0 0 .25rem; font-size: 1.1rem; }
 .iv-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }

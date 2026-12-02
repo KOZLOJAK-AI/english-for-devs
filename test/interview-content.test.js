@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { phraseUsed, phraseKeys } from '../public/screens/interview.js';
+import { phraseUsed, normalizeWords } from '../public/screens/interview-match.js';
 
 const file = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'content', 'interview.json');
 const MIN = { 'about-you': 8, projects: 7, behavioral: 9, technical: 8 };
@@ -73,14 +73,14 @@ test('4-7 przydatnych zwrotów na pytanie, każdy z tłumaczeniem; błędy Polak
   }
 });
 
-// REGUŁA DOPASOWANIA (ta sama, której używa ekran do oznaczania użytych zwrotów - phraseUsed w interview.js):
-// ze zwrotu bierzemy słowa kluczowe (bez małych słówek, przyimków i zaimków oraz bez "..."), skracamy je do 4 liter
-// (work = working = worked) i wymagamy, by w model_answer było co najmniej 2/3 z nich. Wielkość liter i interpunkcja
-// nie grają roli. To celowo luźny test: wystarcza dosłowne wystąpienie lub prosta odmiana zwrotu.
-test('każdy zwrot z useful_phrases występuje w model_answer (reguła słów kluczowych)', () => {
+// REGUŁA DOPASOWANIA (ta sama, której używa ekran do oznaczania użytych zwrotów - phraseUsed w interview-match.js):
+// zwrot dzielimy na fragmenty w miejscach "...", a każdy fragment musi wystąpić w model_answer jako kolejne słowa
+// (w tej samej kolejności). Wielkość liter i interpunkcja nie grają roli, a proste odmiany (-s/-ed/-ing, skróty,
+// formy be/have) są wyrównywane, więc wystarcza dosłowne wystąpienie zwrotu lub jego prosta odmiana.
+test('każdy zwrot z useful_phrases występuje w model_answer (fragmenty między "..." jako kolejne słowa)', () => {
   for (const q of j.questions) {
     for (const { phrase } of q.useful_phrases) {
-      assert.ok(phraseKeys(phrase).length > 0, `${q.id}: zwrot "${phrase}" nie ma słów kluczowych`);
+      assert.ok(normalizeWords(phrase).length > 0, `${q.id}: zwrot "${phrase}" jest pusty`);
       assert.ok(phraseUsed(phrase, q.model_answer), `${q.id}: zwrot "${phrase}" nie występuje w model_answer`);
     }
   }

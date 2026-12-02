@@ -1,6 +1,8 @@
 // Ekran „Rozmowy rekrutacyjne": lista pytań -> odpowiedź po angielsku -> porównanie ze wzorcem.
 // Stan (lista / pytanie) trzyma sam ekran, bo router nie obsługuje podścieżek.
 
+import { phraseUsed } from './interview-match.js'; // reguła dopasowania opisana w tamtym pliku
+
 const STAR_LABELS = [
   ['situation', 'S - Sytuacja'],
   ['task', 'T - Zadanie'],
@@ -8,29 +10,6 @@ const STAR_LABELS = [
   ['result', 'R - Rezultat'],
 ];
 const CSS_HREF = '/screens/interview.css';
-
-// --- Dopasowanie zwrotów (czysta funkcja, używa jej też test treści) ---
-// Reguła: z zwrotu bierzemy słowa kluczowe (bez małych słówek, przyimków i zaimków, bez znaków "...").
-// Każde słowo skracamy do pierwszych 4 liter (work = working = worked). Zwrot uznajemy za użyty,
-// gdy w tekście jest co najmniej 2/3 jego słów kluczowych. Wielkość liter i interpunkcja nie mają znaczenia.
-const STOP = new Set(('a an the to of in on at for with and or but if is are was were be been being am i my me we our us you your it its '
-  + 'that this these those as by from up so do does did have has had would will can could about into than then too also just not no').split(' '));
-const norm = (w) => w.replace(/n't$|'(s|re|ve|ll|d|m)$/, '');
-const words = (s) => s.toLowerCase().replace(/[‘’]/g, "'").replace(/[^a-z0-9'\s]/g, ' ').split(/\s+/).filter(Boolean).map(norm).filter(Boolean);
-const stem = (w) => w.slice(0, 4);
-
-export function phraseKeys(phrase) {
-  const all = words(phrase);
-  const keys = all.filter((w) => !STOP.has(w));
-  return [...new Set((keys.length ? keys : all).map(stem))];
-}
-
-export function phraseUsed(phrase, text) {
-  const keys = phraseKeys(phrase);
-  if (!keys.length) return false;
-  const have = new Set(words(text).map(stem));
-  return keys.filter((k) => have.has(k)).length >= Math.ceil((keys.length * 2) / 3);
-}
 
 export const countWords = (s) => s.trim().split(/\s+/).filter(Boolean).length;
 
@@ -85,6 +64,7 @@ export default async function render(container, { api }) {
   await loadCss();
   if (canSpeak) addEventListener('hashchange', () => speechSynthesis.cancel(), { once: true });
   let category = 'all';
+  let nav = 0; // jak token w app.js: spóźniona odpowiedź serwera nie nadpisze nowszego widoku
 
   const speakBtn = (what, text) => canSpeak && el('button', {
     type: 'button', class: 'secondary iv-speak', 'aria-label': `Odsłuchaj: ${what}`, onclick: () => speak(text),
@@ -93,7 +73,9 @@ export default async function render(container, { api }) {
   // ---------- Lista ----------
   async function showList() {
     if (canSpeak) speechSynthesis.cancel();
+    const mine = ++nav;
     const { categories, questions } = await api('GET', '/api/interview/questions');
+    if (mine !== nav) return;
     const answered = questions.filter((q) => q.answered).length;
     if (category !== 'all' && !categories.some((c) => c.id === category)) category = 'all';
     const visible = () => questions.filter((q) => category === 'all' || q.category === category);
@@ -127,7 +109,7 @@ export default async function render(container, { api }) {
         ? el('p', { class: 'muted' }, 'Brak pytań')
         : el('div', {},
           el('p', { class: 'iv-counter', role: 'status' }, el('b', {}, `${answered} / ${questions.length}`), ' pytań przećwiczonych'),
-          el('p', { class: 'muted' }, 'Odpowiadaj po angielsku, a potem porównaj się ze wzorcem. Losowe pytanie wybiera najpierw te, których jeszcze nie ćwiczyłeś.'),
+          el('p', { class: 'muted' }, 'Odpowiadaj po angielsku, a potem porównaj się ze wzorcem. Losowe pytanie wybiera najpierw te, których jeszcze nie ćwiczyłeś. Wzorce to przykłady, a nie jedna biografia - podstaw własne doświadczenia.'),
           chips,
           el('button', { type: 'button', class: 'iv-random', onclick: randomQ }, '🎲 Losowe pytanie'),
           list),
@@ -138,9 +120,11 @@ export default async function render(container, { api }) {
   // ---------- Pytanie ----------
   async function openQuestion(q, items) {
     if (canSpeak) speechSynthesis.cancel();
+    const mine = ++nav;
     const KEY = `efd-iv-draft-${q.id}`;
     let saved = null;
     try { saved = (await api('GET', `/api/interview/answers/${encodeURIComponent(q.id)}`)).answer; } catch { /* brak odpowiedzi (404) albo sieć */ }
+    if (mine !== nav) return;
     const draft = store.get(KEY);
     let counted = false; // jednostka do celu dziennego tylko raz na wejście w pytanie
 
