@@ -79,3 +79,13 @@ Plik `content/flashcards/<kategoria>.json` na kategorię (docelowe: `standup`, `
 - `public/` - frontend (czysty HTML/CSS/JS), `screens/` - ekrany, `sw.js` - service worker, `icons/` - ikony
 - `scripts/make-icons.js` - generuje ikony PNG (`npm run icons`)
 - `DECISIONS.md` - zapis ważnych decyzji
+
+## Postęp i serie
+
+Cel dzienny liczony w „jednostkach nauki" (jedna powtórzona fiszka albo jedno ukończone ćwiczenie/pytanie), domyślnie 10. Dzień liczony w strefie `TZ` (domyślnie `Europe/Warsaw`), jako `YYYY-MM-DD`. Kod: `src/modules/progress.js`.
+
+- `POST /api/activity` - body `{kind: 'flashcard'|'interview'|'work'|'cv', units: 1..100}` dopisuje jednostki do dzisiejszego dnia. Zwraca `{today:{day,units,goal,reached}, streak}`. Błędne dane = 400 z komunikatem po polsku.
+- `GET /api/progress` - zwraca `{today, streak, best, last7:[{day,units,reached}], byKind:{flashcard,interview,work,cv}, total}`. `last7` to 7 dni od najstarszego do dziś, `byKind` dotyczy dzisiaj, `total` to wszystkie jednostki od początku.
+- `PUT /api/settings/goal` - body `{goal: 1..200}` zapisuje cel dzienny. Zmiana celu nie zmienia historii (każdy dzień ma swoją migawkę celu).
+
+Dzień jest „zaliczony", gdy suma jednostek ≥ cel z tego dnia. `streak` to liczba kolejnych zaliczonych dni do dziś (a jeśli dziś jeszcze nie zaliczony - do wczoraj), `best` to rekord.
