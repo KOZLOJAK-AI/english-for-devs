@@ -1,0 +1,2251 @@
+{
+  "sections": [
+    {
+      "id": "summary",
+      "title_pl": "Podsumowanie zawodowe",
+      "description_pl": "Krótki akapit na górze CV (3-4 zdania): kim jesteś, ile masz doświadczenia i czego szukasz. Wybierz wzór najbliższy Twojej sytuacji i uzupełnij pola."
+    },
+    {
+      "id": "experience",
+      "title_pl": "Opisy doświadczenia",
+      "description_pl": "Wzory punktów („bullets”) pod każdym stanowiskiem. Każdy zaczyna się od czasownika akcji i - jeśli to możliwe - zawiera liczbę lub efekt."
+    },
+    {
+      "id": "skills",
+      "title_pl": "Umiejętności i edukacja",
+      "description_pl": "Sekcja umiejętności, projekty własne, open source, edukacja z certyfikatami oraz opis poziomu angielskiego."
+    },
+    {
+      "id": "linkedin",
+      "title_pl": "LinkedIn",
+      "description_pl": "Nagłówki (headline), teksty „About”, prośba o rekomendację i krótka wiadomość do zaproszenia do kontaktów. Tu zaimek „I” jest naturalny (poza nagłówkami)."
+    },
+    {
+      "id": "recruiter",
+      "title_pl": "Wiadomości do rekrutera",
+      "description_pl": "Gotowe wiadomości na typowe sytuacje: odpowiedź na ofertę, pierwszy kontakt, przypomnienie, widełki, termin rozmowy, podziękowanie, odrzucenie i negocjacje."
+    }
+  ],
+  "templates": [
+    {
+      "id": "summary-001",
+      "section": "summary",
+      "title_pl": "Backend, mid-level",
+      "use_pl": "Gdy aplikujesz na stanowisko backendowe i masz kilka lat doświadczenia.",
+      "text": "Backend engineer with {{years}} years of experience building {{what}} in {{tech}}. Skilled in designing reliable APIs, optimizing database performance and keeping services observable in production. Works closely with product and frontend teams to deliver features end to end. Looking for a backend role focused on {{focus}}.",
+      "fields": [
+        {
+          "key": "years",
+          "label_pl": "Lata doświadczenia",
+          "example": "5"
+        },
+        {
+          "key": "what",
+          "label_pl": "Co budujesz (rzeczownik w liczbie mnogiej)",
+          "example": "high-traffic REST APIs"
+        },
+        {
+          "key": "tech",
+          "label_pl": "Główne technologie",
+          "example": "Java and PostgreSQL"
+        },
+        {
+          "key": "focus",
+          "label_pl": "Obszar, który Cię interesuje",
+          "example": "scalable, event-driven systems"
+        }
+      ],
+      "tips_pl": "W podsumowaniu CV pomijamy zaimek „I” - zdania zaczynają się od rzeczownika lub czasownika w formie bezosobowej. Zmieścisz się w 3-4 zdaniach.",
+      "phrases": [
+        {
+          "phrase": "Skilled in",
+          "meaning_pl": "biegły w..., dobrze radzący sobie z..."
+        },
+        {
+          "phrase": "Works closely with",
+          "meaning_pl": "ściśle współpracuje z..."
+        },
+        {
+          "phrase": "deliver features end to end",
+          "meaning_pl": "dostarczać funkcje od początku do końca (od projektu po wdrożenie)"
+        }
+      ]
+    },
+    {
+      "id": "summary-002",
+      "section": "summary",
+      "title_pl": "Frontend, mid-level",
+      "use_pl": "Gdy aplikujesz na stanowisko frontendowe i chcesz pokazać nacisk na jakość interfejsu.",
+      "text": "Frontend developer with {{years}} years of experience creating fast, accessible web applications with {{tech}}. Strong focus on performance, clean component architecture and user experience. Experienced in working with designers and backend engineers to turn requirements into polished interfaces. Looking for opportunities in {{focus}}.",
+      "fields": [
+        {
+          "key": "years",
+          "label_pl": "Lata doświadczenia",
+          "example": "5"
+        },
+        {
+          "key": "tech",
+          "label_pl": "Główne technologie",
+          "example": "React and TypeScript"
+        },
+        {
+          "key": "focus",
+          "label_pl": "Obszar, który Cię interesuje",
+          "example": "design systems and web performance"
+        }
+      ],
+      "tips_pl": "Słowo „accessible” oznacza tu „dostępne” (dla osób z niepełnosprawnościami), a nie „łatwo dostępne”. Rekruterzy chętnie widzą to hasło przy frontendzie.",
+      "phrases": [
+        {
+          "phrase": "accessible web applications",
+          "meaning_pl": "dostępne aplikacje webowe (zgodne z zasadami dostępności)"
+        },
+        {
+          "phrase": "Strong focus on",
+          "meaning_pl": "duży nacisk na..."
+        },
+        {
+          "phrase": "turn requirements into",
+          "meaning_pl": "zamieniać wymagania w..."
+        }
+      ]
+    },
+    {
+      "id": "summary-003",
+      "section": "summary",
+      "title_pl": "Full-stack, senior",
+      "use_pl": "Gdy masz kilka lat doświadczenia i chcesz pokazać odpowiedzialność za całość oraz mentoring.",
+      "text": "Senior full-stack engineer with {{years}} years of experience delivering {{what}} from architecture to production. Deep expertise in {{tech}}, with a track record of improving system reliability and mentoring engineers. Comfortable leading technical decisions, running code reviews and aligning engineering work with business goals.",
+      "fields": [
+        {
+          "key": "years",
+          "label_pl": "Lata doświadczenia",
+          "example": "5"
+        },
+        {
+          "key": "what",
+          "label_pl": "Co dostarczasz",
+          "example": "customer-facing SaaS products"
+        },
+        {
+          "key": "tech",
+          "label_pl": "Główne technologie",
+          "example": "TypeScript, Node.js and AWS"
+        }
+      ],
+      "tips_pl": "„Track record” to sprawdzona historia osiągnięć - po tym zwrocie warto podać coś mierzalnego w opisach doświadczenia.",
+      "phrases": [
+        {
+          "phrase": "Deep expertise in",
+          "meaning_pl": "dogłębna wiedza z..."
+        },
+        {
+          "phrase": "track record of",
+          "meaning_pl": "udokumentowane osiągnięcia w..."
+        },
+        {
+          "phrase": "aligning engineering work with business goals",
+          "meaning_pl": "dopasowywanie pracy inżynierskiej do celów biznesowych"
+        }
+      ]
+    },
+    {
+      "id": "summary-004",
+      "section": "summary",
+      "title_pl": "DevOps / SRE, mid-level",
+      "use_pl": "Gdy aplikujesz na stanowisko DevOps lub SRE i pracujesz przy infrastrukturze i wdrożeniach.",
+      "text": "DevOps engineer with {{years}} years of experience automating infrastructure and delivery pipelines on {{platform}}. Hands-on with {{tech}}, focused on reducing deployment time, improving monitoring and keeping systems secure and resilient. Passionate about making releases repeatable, reliable and uneventful.",
+      "fields": [
+        {
+          "key": "years",
+          "label_pl": "Lata doświadczenia",
+          "example": "5"
+        },
+        {
+          "key": "platform",
+          "label_pl": "Platforma chmurowa lub środowisko",
+          "example": "AWS and Kubernetes"
+        },
+        {
+          "key": "tech",
+          "label_pl": "Narzędzia",
+          "example": "Terraform, GitHub Actions and Prometheus"
+        }
+      ],
+      "tips_pl": "„Hands-on” znaczy „praktyczne doświadczenie” - mówi, że naprawdę pracowałeś z narzędziem, a nie tylko o nim czytałeś.",
+      "phrases": [
+        {
+          "phrase": "Hands-on with",
+          "meaning_pl": "praktyczne doświadczenie z..."
+        },
+        {
+          "phrase": "delivery pipelines",
+          "meaning_pl": "potoki dostarczania oprogramowania (CI/CD)"
+        },
+        {
+          "phrase": "Passionate about",
+          "meaning_pl": "z pasją podchodzący do..."
+        }
+      ]
+    },
+    {
+      "id": "summary-005",
+      "section": "summary",
+      "title_pl": "Junior developer",
+      "use_pl": "Gdy zaczynasz karierę (studia, staż, projekty własne) i szukasz pierwszej lub drugiej pracy.",
+      "text": "Junior software developer with hands-on experience in {{tech}}, gained through {{projects}}. Background in {{background}}. Solid understanding of version control, testing and clean code principles. Quick learner who works well in a team and is eager to grow in a supportive engineering environment.",
+      "fields": [
+        {
+          "key": "tech",
+          "label_pl": "Technologie, które znasz",
+          "example": "Python and Django"
+        },
+        {
+          "key": "projects",
+          "label_pl": "Skąd masz doświadczenie",
+          "example": "a six-month internship and two personal projects"
+        },
+        {
+          "key": "background",
+          "label_pl": "Twoje wykształcenie lub poprzednia praca",
+          "example": "mathematics and data analysis"
+        }
+      ],
+      "tips_pl": "Junior nie ma „lat doświadczenia”, więc pokaż praktykę: staż, projekty, open source. Unikaj pustych przymiotników bez dowodu - dowodem są projekty z linkami.",
+      "phrases": [
+        {
+          "phrase": "gained through",
+          "meaning_pl": "zdobyte dzięki..."
+        },
+        {
+          "phrase": "Solid understanding of",
+          "meaning_pl": "solidne zrozumienie..."
+        },
+        {
+          "phrase": "Quick learner",
+          "meaning_pl": "osoba, która szybko się uczy"
+        },
+        {
+          "phrase": "eager to grow",
+          "meaning_pl": "chętny do rozwoju"
+        }
+      ]
+    },
+    {
+      "id": "summary-006",
+      "section": "summary",
+      "title_pl": "Zmiana branży na programowanie",
+      "use_pl": "Gdy przechodzisz do IT z innej dziedziny (po kursie, bootcampie lub samodzielnej nauce).",
+      "text": "Software developer transitioning from {{previous_field}} after completing {{training}} and building {{projects}}. Brings transferable skills, including {{transferable}}, developed over {{years}} years in {{previous_field}}. Ready to contribute from day one.",
+      "fields": [
+        {
+          "key": "previous_field",
+          "label_pl": "Poprzednia branża",
+          "example": "logistics"
+        },
+        {
+          "key": "training",
+          "label_pl": "Kurs lub nauka (z przedimkiem)",
+          "example": "an intensive full-stack bootcamp"
+        },
+        {
+          "key": "projects",
+          "label_pl": "Co zbudowałeś",
+          "example": "three production-style web applications"
+        },
+        {
+          "key": "transferable",
+          "label_pl": "Umiejętności z poprzedniej pracy",
+          "example": "problem-solving and stakeholder communication"
+        },
+        {
+          "key": "years",
+          "label_pl": "Lata w poprzedniej branży",
+          "example": "6"
+        }
+      ],
+      "tips_pl": "Poprzednia praca to atut: pokaż, co z niej wynosisz (komunikacja, organizacja, znajomość branży). Wymień konkretne projekty, bo to one dowodzą umiejętności.",
+      "phrases": [
+        {
+          "phrase": "transitioning from",
+          "meaning_pl": "przechodzący z..."
+        },
+        {
+          "phrase": "transferable skills",
+          "meaning_pl": "umiejętności przenoszalne (przydatne w nowej pracy)"
+        },
+        {
+          "phrase": "from day one",
+          "meaning_pl": "od pierwszego dnia"
+        }
+      ]
+    },
+    {
+      "id": "experience-001",
+      "section": "experience",
+      "title_pl": "Wynik z liczbą (metryka)",
+      "use_pl": "Gdy zmieniłeś coś w liczbach: czas odpowiedzi, koszty, liczbę błędów.",
+      "text": "Reduced {{metric}} by {{percent}}% by {{action}}, resulting in {{impact}}.",
+      "fields": [
+        {
+          "key": "metric",
+          "label_pl": "Co zmniejszyłeś",
+          "example": "average API response time"
+        },
+        {
+          "key": "percent",
+          "label_pl": "O ile procent",
+          "example": "40"
+        },
+        {
+          "key": "action",
+          "label_pl": "Jak (czasownik w formie -ing)",
+          "example": "introducing a Redis caching layer"
+        },
+        {
+          "key": "impact",
+          "label_pl": "Efekt dla firmy lub użytkowników",
+          "example": "a noticeably smoother checkout experience"
+        }
+      ],
+      "tips_pl": "Schemat: czasownik akcji + co + liczba + jak + efekt. Jeśli nie znasz dokładnej liczby, podaj uczciwe przybliżenie („about 40%”).",
+      "phrases": [
+        {
+          "phrase": "Reduced",
+          "meaning_pl": "zmniejszyłem (czasownik do metryk)"
+        },
+        {
+          "phrase": "resulting in",
+          "meaning_pl": "co skutkowało / czego efektem było"
+        }
+      ]
+    },
+    {
+      "id": "experience-002",
+      "section": "experience",
+      "title_pl": "Wdrożenie produktu lub funkcji",
+      "use_pl": "Gdy poprowadziłeś start produktu albo dużej funkcji.",
+      "text": "Led the launch of {{product}} used by {{users}}, coordinating work across {{teams}} to deliver on time and within scope.",
+      "fields": [
+        {
+          "key": "product",
+          "label_pl": "Produkt lub funkcja",
+          "example": "a self-service billing portal"
+        },
+        {
+          "key": "users",
+          "label_pl": "Kto z tego korzysta",
+          "example": "over 20,000 customers"
+        },
+        {
+          "key": "teams",
+          "label_pl": "Zespoły (z „the”)",
+          "example": "the backend, design and QA teams"
+        }
+      ],
+      "tips_pl": "„Led” używaj tylko wtedy, gdy naprawdę prowadziłeś (koordynowałeś, podejmowałeś decyzje). Przy udziale w zespole lepsze jest „Contributed to”.",
+      "phrases": [
+        {
+          "phrase": "Led the launch of",
+          "meaning_pl": "poprowadziłem wdrożenie / start..."
+        },
+        {
+          "phrase": "on time and within scope",
+          "meaning_pl": "na czas i w zakresie (bez rozrostu wymagań)"
+        }
+      ]
+    },
+    {
+      "id": "experience-003",
+      "section": "experience",
+      "title_pl": "Optymalizacja wydajności",
+      "use_pl": "Gdy przyspieszyłeś zapytania, stronę lub proces.",
+      "text": "Optimized {{what}} by {{how}}, cutting {{cost}} by {{percent}}%.",
+      "fields": [
+        {
+          "key": "what",
+          "label_pl": "Co zoptymalizowałeś",
+          "example": "slow PostgreSQL queries in the reporting module"
+        },
+        {
+          "key": "how",
+          "label_pl": "Jak (forma -ing)",
+          "example": "adding indexes and rewriting joins"
+        },
+        {
+          "key": "cost",
+          "label_pl": "Co się skróciło lub zmniejszyło",
+          "example": "report generation time"
+        },
+        {
+          "key": "percent",
+          "label_pl": "O ile procent",
+          "example": "70"
+        }
+      ],
+      "tips_pl": "Pisownia: w USA „optimized”, w UK „optimised” - wybierz jedną i trzymaj się jej w całym CV.",
+      "phrases": [
+        {
+          "phrase": "Optimized",
+          "meaning_pl": "zoptymalizowałem"
+        },
+        {
+          "phrase": "cutting",
+          "meaning_pl": "skracając / obcinając (np. czas, koszty)"
+        }
+      ]
+    },
+    {
+      "id": "experience-004",
+      "section": "experience",
+      "title_pl": "Praca zespołowa",
+      "use_pl": "Gdy chcesz pokazać współpracę z osobami spoza programistów.",
+      "text": "Collaborated with {{partners}} to {{goal}}, ensuring that {{outcome}}.",
+      "fields": [
+        {
+          "key": "partners",
+          "label_pl": "Z kim",
+          "example": "product managers and designers"
+        },
+        {
+          "key": "goal",
+          "label_pl": "Cel (czasownik bez „to”)",
+          "example": "define requirements for a new onboarding flow"
+        },
+        {
+          "key": "outcome",
+          "label_pl": "Efekt (pełne zdanie)",
+          "example": "the first release matched user needs"
+        }
+      ],
+      "tips_pl": "Samo „team player” nic nie mówi - lepiej pokazać konkretny przykład współpracy i jej wynik.",
+      "phrases": [
+        {
+          "phrase": "Collaborated with",
+          "meaning_pl": "współpracowałem z..."
+        },
+        {
+          "phrase": "ensuring that",
+          "meaning_pl": "dbając o to, żeby..."
+        }
+      ]
+    },
+    {
+      "id": "experience-005",
+      "section": "experience",
+      "title_pl": "Mentoring",
+      "use_pl": "Gdy wprowadzałeś do pracy młodszych kolegów lub prowadziłeś szkolenia.",
+      "text": "Mentored {{number}} junior developers through {{how}}, helping them {{outcome}}.",
+      "fields": [
+        {
+          "key": "number",
+          "label_pl": "Ilu osobom",
+          "example": "three"
+        },
+        {
+          "key": "how",
+          "label_pl": "W jaki sposób",
+          "example": "weekly pairing sessions and detailed code reviews"
+        },
+        {
+          "key": "outcome",
+          "label_pl": "Co im się udało (czasownik bez „to”)",
+          "example": "ship their first features within a month"
+        }
+      ],
+      "tips_pl": "Mentoring to ważny sygnał dojrzałości. Pokaż efekt u mentee, nie tylko samo „uczyłem”.",
+      "phrases": [
+        {
+          "phrase": "Mentored",
+          "meaning_pl": "byłem mentorem dla..."
+        },
+        {
+          "phrase": "helping them",
+          "meaning_pl": "pomagając im..."
+        }
+      ]
+    },
+    {
+      "id": "experience-006",
+      "section": "experience",
+      "title_pl": "Migracja systemu",
+      "use_pl": "Gdy przenosiłeś aplikację lub dane na nową technologię albo infrastrukturę.",
+      "text": "Migrated {{what}} from {{source}} to {{target}} with zero downtime, enabling {{benefit}}.",
+      "fields": [
+        {
+          "key": "what",
+          "label_pl": "Co przeniosłeś",
+          "example": "the order-processing service"
+        },
+        {
+          "key": "source",
+          "label_pl": "Skąd",
+          "example": "a monolith"
+        },
+        {
+          "key": "target",
+          "label_pl": "Dokąd",
+          "example": "microservices on Kubernetes"
+        },
+        {
+          "key": "benefit",
+          "label_pl": "Co to umożliwiło",
+          "example": "independent releases for three teams"
+        }
+      ],
+      "tips_pl": "Jeśli były krótkie przestoje, usuń „with zero downtime” albo napisz „with minimal downtime”. Nie przesadzaj - to łatwo sprawdzić na rozmowie.",
+      "phrases": [
+        {
+          "phrase": "with zero downtime",
+          "meaning_pl": "bez żadnej przerwy w działaniu"
+        },
+        {
+          "phrase": "enabling",
+          "meaning_pl": "umożliwiając..."
+        }
+      ]
+    },
+    {
+      "id": "experience-007",
+      "section": "experience",
+      "title_pl": "Incydent produkcyjny",
+      "use_pl": "Gdy naprawiałeś awarię na produkcji i wyciągnąłeś z niej wnioski.",
+      "text": "Led the response to {{incident}}, restoring service within {{time}}, then wrote a blameless post-mortem and introduced {{improvement}} to prevent a recurrence.",
+      "fields": [
+        {
+          "key": "incident",
+          "label_pl": "Jaki incydent (z przedimkiem)",
+          "example": "a database outage during peak traffic"
+        },
+        {
+          "key": "time",
+          "label_pl": "W jakim czasie",
+          "example": "30 minutes"
+        },
+        {
+          "key": "improvement",
+          "label_pl": "Co wprowadziłeś na przyszłość",
+          "example": "automated failover tests and a runbook"
+        }
+      ],
+      "tips_pl": "„Blameless post-mortem” to analiza po awarii, która szuka przyczyn w procesie, a nie winnych. Ten zwrot jest standardem w firmach IT.",
+      "phrases": [
+        {
+          "phrase": "restoring service",
+          "meaning_pl": "przywracając działanie usługi"
+        },
+        {
+          "phrase": "blameless post-mortem",
+          "meaning_pl": "analiza po awarii bez szukania winnych"
+        },
+        {
+          "phrase": "prevent a recurrence",
+          "meaning_pl": "zapobiec powtórzeniu się (problemu)"
+        }
+      ]
+    },
+    {
+      "id": "experience-008",
+      "section": "experience",
+      "title_pl": "Automatyzacja",
+      "use_pl": "Gdy zautomatyzowałeś ręczną, powtarzalną pracę.",
+      "text": "Automated {{process}} using {{tool}}, saving the team about {{hours}} hours per {{period}}.",
+      "fields": [
+        {
+          "key": "process",
+          "label_pl": "Co zautomatyzowałeś (z „the”)",
+          "example": "the release process"
+        },
+        {
+          "key": "tool",
+          "label_pl": "Narzędzia",
+          "example": "GitHub Actions and Terraform"
+        },
+        {
+          "key": "hours",
+          "label_pl": "Ile godzin",
+          "example": "10"
+        },
+        {
+          "key": "period",
+          "label_pl": "Na jaki okres (week / month)",
+          "example": "week"
+        }
+      ],
+      "tips_pl": "Oszczędność czasu to metryka, którą rozumie każdy rekruter. Policz ją uczciwie: ile razy w tygodniu i ile minut zajmowała ręczna wersja.",
+      "phrases": [
+        {
+          "phrase": "Automated",
+          "meaning_pl": "zautomatyzowałem"
+        },
+        {
+          "phrase": "saving the team",
+          "meaning_pl": "oszczędzając zespołowi..."
+        }
+      ]
+    },
+    {
+      "id": "experience-009",
+      "section": "experience",
+      "title_pl": "Projekt i budowa usługi",
+      "use_pl": "Gdy sam zaprojektowałeś i zbudowałeś ważny element systemu.",
+      "text": "Designed and implemented {{what}} handling {{scale}}, using {{tech}}.",
+      "fields": [
+        {
+          "key": "what",
+          "label_pl": "Co zbudowałeś (z przedimkiem)",
+          "example": "a notification service"
+        },
+        {
+          "key": "scale",
+          "label_pl": "Skala",
+          "example": "2 million events per day"
+        },
+        {
+          "key": "tech",
+          "label_pl": "Technologie",
+          "example": "Kafka and Go"
+        }
+      ],
+      "tips_pl": "Skala (liczba użytkowników, zapytań, danych) mówi o złożoności zadania lepiej niż przymiotniki.",
+      "phrases": [
+        {
+          "phrase": "Designed and implemented",
+          "meaning_pl": "zaprojektowałem i wdrożyłem"
+        },
+        {
+          "phrase": "handling",
+          "meaning_pl": "obsługując..."
+        }
+      ]
+    },
+    {
+      "id": "experience-010",
+      "section": "experience",
+      "title_pl": "Obecna praca (czas teraźniejszy)",
+      "use_pl": "Gdy opisujesz zadania z obecnego stanowiska - tu używamy czasu teraźniejszego.",
+      "text": "Maintain {{what}} serving {{users}} and own {{area}} from design to deployment.",
+      "fields": [
+        {
+          "key": "what",
+          "label_pl": "Co utrzymujesz",
+          "example": "the payments API"
+        },
+        {
+          "key": "users",
+          "label_pl": "Kogo obsługuje",
+          "example": "about 50,000 daily users"
+        },
+        {
+          "key": "area",
+          "label_pl": "Za co odpowiadasz (z „the”)",
+          "example": "the checkout service"
+        }
+      ],
+      "tips_pl": "W obecnej pracy czasowniki stoją w czasie teraźniejszym (Maintain, Build, Lead), a w poprzednich - w przeszłym (Maintained, Built, Led). Nie dodawaj „s” - to zdania bez podmiotu.",
+      "phrases": [
+        {
+          "phrase": "serving",
+          "meaning_pl": "obsługując..."
+        },
+        {
+          "phrase": "from design to deployment",
+          "meaning_pl": "od projektu po wdrożenie"
+        }
+      ]
+    },
+    {
+      "id": "skills-001",
+      "section": "skills",
+      "title_pl": "Sekcja umiejętności technicznych",
+      "use_pl": "Gdy układasz listę technologii pogrupowaną według kategorii.",
+      "text": "Languages: {{languages}}\nBackend: {{backend}}\nDatabases: {{databases}}\nCloud & DevOps: {{devops}}",
+      "fields": [
+        {
+          "key": "languages",
+          "label_pl": "Języki programowania",
+          "example": "Python, TypeScript, SQL"
+        },
+        {
+          "key": "backend",
+          "label_pl": "Frameworki i biblioteki",
+          "example": "FastAPI, Node.js, Express"
+        },
+        {
+          "key": "databases",
+          "label_pl": "Bazy danych",
+          "example": "PostgreSQL, Redis, MongoDB"
+        },
+        {
+          "key": "devops",
+          "label_pl": "Chmura i narzędzia",
+          "example": "AWS, Docker, Kubernetes, GitHub Actions"
+        }
+      ],
+      "tips_pl": "Wypisuj tylko to, co potrafisz opowiedzieć na rozmowie. Pilnuj pisowni nazw: JavaScript, PostgreSQL, GitHub, Node.js. Najważniejsze technologie daj na początku.",
+      "phrases": [
+        {
+          "phrase": "Languages",
+          "meaning_pl": "języki programowania (nie „języki obce”)"
+        },
+        {
+          "phrase": "Databases",
+          "meaning_pl": "bazy danych"
+        },
+        {
+          "phrase": "Cloud & DevOps",
+          "meaning_pl": "chmura i praktyki DevOps"
+        }
+      ]
+    },
+    {
+      "id": "skills-002",
+      "section": "skills",
+      "title_pl": "Projekt własny (side project)",
+      "use_pl": "Gdy chcesz pokazać praktykę poza pracą, szczególnie jako junior.",
+      "text": "{{project}} | {{tech}}\nBuilt {{what}} that {{impact}}. Source code: {{link}}",
+      "fields": [
+        {
+          "key": "project",
+          "label_pl": "Nazwa projektu",
+          "example": "Personal expense tracker"
+        },
+        {
+          "key": "tech",
+          "label_pl": "Technologie",
+          "example": "React, Node.js, PostgreSQL"
+        },
+        {
+          "key": "what",
+          "label_pl": "Co zbudowałeś (z przedimkiem)",
+          "example": "a web application"
+        },
+        {
+          "key": "impact",
+          "label_pl": "Co robi lub kto z tego korzysta (czasownik w 3. os.)",
+          "example": "helps small groups split shared costs"
+        },
+        {
+          "key": "link",
+          "label_pl": "Link do kodu",
+          "example": "github.com/your-username/expense-tracker"
+        }
+      ],
+      "tips_pl": "Dobry projekt ma działający link i krótki opis problemu, który rozwiązuje. Jeśli jest wdrożony (demo), dodaj też link do demo.",
+      "phrases": [
+        {
+          "phrase": "Built",
+          "meaning_pl": "zbudowałem"
+        },
+        {
+          "phrase": "Source code",
+          "meaning_pl": "kod źródłowy"
+        }
+      ]
+    },
+    {
+      "id": "skills-003",
+      "section": "skills",
+      "title_pl": "Wkład w open source",
+      "use_pl": "Gdy masz zaakceptowane zmiany w cudzym projekcie otwartoźródłowym.",
+      "text": "Open-source contributor to {{project}}: {{contribution}}. {{count}} pull requests merged.",
+      "fields": [
+        {
+          "key": "project",
+          "label_pl": "Nazwa projektu (z przedimkiem)",
+          "example": "a popular open-source testing library"
+        },
+        {
+          "key": "contribution",
+          "label_pl": "Co zrobiłeś (czasownik w przeszłości)",
+          "example": "fixed a memory leak in the parser and improved the documentation"
+        },
+        {
+          "key": "count",
+          "label_pl": "Liczba zaakceptowanych PR",
+          "example": "4"
+        }
+      ],
+      "tips_pl": "Liczą się zmiany zaakceptowane przez opiekunów („merged”), nie same zgłoszenia. Daj link do swojego profilu na GitHubie.",
+      "phrases": [
+        {
+          "phrase": "Open-source contributor",
+          "meaning_pl": "współtwórca projektu open source"
+        },
+        {
+          "phrase": "pull requests merged",
+          "meaning_pl": "zaakceptowane (scalone) pull requesty"
+        }
+      ]
+    },
+    {
+      "id": "skills-004",
+      "section": "skills",
+      "title_pl": "Edukacja i certyfikaty",
+      "use_pl": "Gdy opisujesz studia i certyfikaty w sekcji „Education”.",
+      "text": "{{degree}} in {{field}}\n{{school}}, {{year}}\nRelevant coursework: {{coursework}}\nCertifications: {{certs}}",
+      "fields": [
+        {
+          "key": "degree",
+          "label_pl": "Tytuł (skrót)",
+          "example": "BSc"
+        },
+        {
+          "key": "field",
+          "label_pl": "Kierunek",
+          "example": "Computer Science"
+        },
+        {
+          "key": "school",
+          "label_pl": "Uczelnia",
+          "example": "University of Technology"
+        },
+        {
+          "key": "year",
+          "label_pl": "Rok ukończenia",
+          "example": "2019"
+        },
+        {
+          "key": "coursework",
+          "label_pl": "Ważne przedmioty",
+          "example": "algorithms, databases, distributed systems"
+        },
+        {
+          "key": "certs",
+          "label_pl": "Certyfikaty (nazwa i rok)",
+          "example": "AWS Certified Developer - Associate (2023)"
+        }
+      ],
+      "tips_pl": "Polskie „inżynier” to w CV zwykle BEng lub BSc, a „magister” to MSc. Nazwę uczelni zostaw w oryginale, a przy mało znanej dodaj miasto. Osoby z dłuższym stażem przenoszą edukację na koniec CV.",
+      "phrases": [
+        {
+          "phrase": "Relevant coursework",
+          "meaning_pl": "przedmioty istotne dla stanowiska"
+        },
+        {
+          "phrase": "Certifications",
+          "meaning_pl": "certyfikaty"
+        }
+      ]
+    },
+    {
+      "id": "skills-005",
+      "section": "skills",
+      "title_pl": "Poziom języka angielskiego",
+      "use_pl": "Gdy opisujesz znajomość języków w CV lub na LinkedIn.",
+      "text": "Polish - Native\nEnglish - Professional working proficiency ({{cefr}}), {{evidence}}",
+      "fields": [
+        {
+          "key": "cefr",
+          "label_pl": "Poziom w skali CEFR",
+          "example": "B2"
+        },
+        {
+          "key": "evidence",
+          "label_pl": "Dowód użycia",
+          "example": "used daily in code reviews and stand-ups"
+        }
+      ],
+      "tips_pl": "„Professional working proficiency” to poziom „zawodowy roboczy” (ok. B2-C1). Nie zawyżaj poziomu: rozmowa rekrutacyjna to szybko zweryfikuje. Dowód użycia jest wart więcej niż sama etykieta.",
+      "phrases": [
+        {
+          "phrase": "Professional working proficiency",
+          "meaning_pl": "znajomość języka na poziomie zawodowym"
+        },
+        {
+          "phrase": "Native",
+          "meaning_pl": "język ojczysty"
+        }
+      ]
+    },
+    {
+      "id": "linkedin-001",
+      "section": "linkedin",
+      "title_pl": "Headline: rola, technologie, wartość",
+      "use_pl": "Podstawowy nagłówek: kim jesteś, w czym pracujesz i co dajesz.",
+      "max_chars": 220,
+      "text": "{{role}} | Specializing in {{tech}} | Building {{what}} for {{audience}}",
+      "fields": [
+        {
+          "key": "role",
+          "label_pl": "Stanowisko",
+          "example": "Backend Engineer"
+        },
+        {
+          "key": "tech",
+          "label_pl": "Technologie",
+          "example": "Python, PostgreSQL and AWS"
+        },
+        {
+          "key": "what",
+          "label_pl": "Co budujesz",
+          "example": "scalable APIs"
+        },
+        {
+          "key": "audience",
+          "label_pl": "Dla kogo lub w jakiej branży",
+          "example": "fintech"
+        }
+      ],
+      "tips_pl": "Nagłówek to pierwsze, co widzi rekruter w wynikach wyszukiwania. Wpisz słowa kluczowe: nazwę roli i główne technologie. Limit to 220 znaków.",
+      "phrases": [
+        {
+          "phrase": "Specializing in",
+          "meaning_pl": "specjalizujący się w..."
+        },
+        {
+          "phrase": "Building",
+          "meaning_pl": "budując... (forma -ing opisuje, co robisz)"
+        }
+      ]
+    },
+    {
+      "id": "linkedin-002",
+      "section": "linkedin",
+      "title_pl": "Headline: rola w firmie i pomoc",
+      "use_pl": "Gdy chcesz pokazać obecne miejsce pracy i korzyść, jaką dajesz zespołom.",
+      "max_chars": 220,
+      "text": "{{role}} at {{company}} | Helping {{audience}} {{outcome}} | Passionate about {{passion}}",
+      "fields": [
+        {
+          "key": "role",
+          "label_pl": "Stanowisko",
+          "example": "Senior Backend Engineer"
+        },
+        {
+          "key": "company",
+          "label_pl": "Firma",
+          "example": "Company Name"
+        },
+        {
+          "key": "audience",
+          "label_pl": "Komu pomagasz",
+          "example": "teams"
+        },
+        {
+          "key": "outcome",
+          "label_pl": "Co im ułatwiasz (czasownik bez „to”)",
+          "example": "ship reliable software faster"
+        },
+        {
+          "key": "passion",
+          "label_pl": "Co Cię pasjonuje",
+          "example": "clean architecture"
+        }
+      ],
+      "tips_pl": "Konstrukcja „Helping X do Y” jest popularna i naturalna. Po „helping” czasownik stoi bez „to”: „helping teams ship”.",
+      "phrases": [
+        {
+          "phrase": "Helping",
+          "meaning_pl": "pomagając..."
+        },
+        {
+          "phrase": "Passionate about",
+          "meaning_pl": "z pasją podchodzący do..."
+        }
+      ]
+    },
+    {
+      "id": "linkedin-003",
+      "section": "linkedin",
+      "title_pl": "Headline: otwarty na propozycje",
+      "use_pl": "Gdy szukasz pracy i chcesz, aby rekruterzy to widzieli.",
+      "max_chars": 220,
+      "text": "{{role}} | {{tech}} | Open to new opportunities in {{location}} | Available from {{start}}",
+      "fields": [
+        {
+          "key": "role",
+          "label_pl": "Stanowisko",
+          "example": "Full-Stack Developer"
+        },
+        {
+          "key": "tech",
+          "label_pl": "Technologie",
+          "example": "TypeScript, React, Node.js"
+        },
+        {
+          "key": "location",
+          "label_pl": "Gdzie szukasz (kraj lub „remote”)",
+          "example": "Europe (remote)"
+        },
+        {
+          "key": "start",
+          "label_pl": "Od kiedy możesz zacząć",
+          "example": "January"
+        }
+      ],
+      "tips_pl": "Oprócz tekstu włącz na LinkedIn przełącznik „Open to work” (widoczny tylko dla rekruterów, jeśli tak wybierzesz). Nie dopisuj błagalnych haseł typu „please hire me”.",
+      "phrases": [
+        {
+          "phrase": "Open to new opportunities",
+          "meaning_pl": "otwarty na nowe propozycje"
+        },
+        {
+          "phrase": "Available from",
+          "meaning_pl": "dostępny od..."
+        }
+      ]
+    },
+    {
+      "id": "linkedin-004",
+      "section": "linkedin",
+      "title_pl": "Headline: zmiana branży",
+      "use_pl": "Gdy zmieniasz branżę i chcesz zamienić to w atut.",
+      "max_chars": 220,
+      "text": "{{role}} | {{tech}} | Career changer from {{previous_field}}, building {{what}}",
+      "fields": [
+        {
+          "key": "role",
+          "label_pl": "Stanowisko",
+          "example": "Junior Frontend Developer"
+        },
+        {
+          "key": "tech",
+          "label_pl": "Technologie",
+          "example": "React, TypeScript"
+        },
+        {
+          "key": "previous_field",
+          "label_pl": "Poprzednia branża",
+          "example": "teaching"
+        },
+        {
+          "key": "what",
+          "label_pl": "Co budujesz",
+          "example": "accessible web apps"
+        }
+      ],
+      "tips_pl": "„Career changer” to osoba zmieniająca ścieżkę zawodową. Z tym określeniem nie ma się czego wstydzić - pokazuje motywację i doświadczenie spoza IT.",
+      "phrases": [
+        {
+          "phrase": "Career changer",
+          "meaning_pl": "osoba zmieniająca branżę"
+        },
+        {
+          "phrase": "building",
+          "meaning_pl": "budując / tworząc"
+        }
+      ]
+    },
+    {
+      "id": "linkedin-005",
+      "section": "linkedin",
+      "title_pl": "Headline: senior z dorobkiem",
+      "use_pl": "Gdy masz duże doświadczenie i chcesz pokazać specjalizację oraz rolę w społeczności.",
+      "max_chars": 220,
+      "text": "{{role}} | Focused on {{specialty}} | Mentoring engineers and contributing to {{extra}}",
+      "fields": [
+        {
+          "key": "role",
+          "label_pl": "Stanowisko",
+          "example": "Staff Software Engineer"
+        },
+        {
+          "key": "specialty",
+          "label_pl": "Specjalizacja",
+          "example": "distributed systems and reliability"
+        },
+        {
+          "key": "extra",
+          "label_pl": "Czym się jeszcze zajmujesz",
+          "example": "open-source projects"
+        }
+      ],
+      "tips_pl": "Starsi inżynierowie wyróżniają się specjalizacją i wpływem na innych (mentoring, wystąpienia, open source), a nie samą listą technologii.",
+      "phrases": [
+        {
+          "phrase": "Focused on",
+          "meaning_pl": "skupiony na..."
+        },
+        {
+          "phrase": "Mentoring",
+          "meaning_pl": "mentorując..."
+        },
+        {
+          "phrase": "contributing to",
+          "meaning_pl": "wnosząc wkład w..."
+        }
+      ]
+    },
+    {
+      "id": "linkedin-006",
+      "section": "linkedin",
+      "title_pl": "About: doświadczony programista",
+      "use_pl": "Gdy piszesz sekcję „About” (O mnie) i masz kilka lat doświadczenia.",
+      "text": "I'm a software engineer with {{years}} years of experience in {{area}}. I enjoy {{enjoy}}, and I care about writing code that other people can read and maintain.\n\nRight now, I work at {{company}}, where I {{current}}. Before that, I {{previous}}.\n\nMain technologies: {{tech}}.\n\nI'm always happy to talk about {{topics}}, so feel free to get in touch.",
+      "fields": [
+        {
+          "key": "years",
+          "label_pl": "Lata doświadczenia",
+          "example": "5"
+        },
+        {
+          "key": "area",
+          "label_pl": "Obszar",
+          "example": "backend development and cloud infrastructure"
+        },
+        {
+          "key": "enjoy",
+          "label_pl": "Co lubisz (forma -ing)",
+          "example": "solving hard performance problems"
+        },
+        {
+          "key": "company",
+          "label_pl": "Nazwa firmy",
+          "example": "Company Name"
+        },
+        {
+          "key": "current",
+          "label_pl": "Co robisz teraz (czasownik w 1. os.)",
+          "example": "build and maintain payment APIs used by thousands of customers"
+        },
+        {
+          "key": "previous",
+          "label_pl": "Co robiłeś wcześniej (czas przeszły)",
+          "example": "worked on a logistics platform and helped migrate it to the cloud"
+        },
+        {
+          "key": "tech",
+          "label_pl": "Technologie",
+          "example": "Python, Go, PostgreSQL, AWS"
+        },
+        {
+          "key": "topics",
+          "label_pl": "Tematy rozmów",
+          "example": "backend architecture and developer tooling"
+        }
+      ],
+      "tips_pl": "W sekcji „About” na LinkedIn zaimek „I” jest naturalny (to nie jest CV). Pierwsze 2-3 zdania są widoczne przed „see more”, więc najważniejsze daj na początku.",
+      "phrases": [
+        {
+          "phrase": "I care about",
+          "meaning_pl": "zależy mi na..."
+        },
+        {
+          "phrase": "Before that",
+          "meaning_pl": "wcześniej"
+        },
+        {
+          "phrase": "feel free to get in touch",
+          "meaning_pl": "śmiało się ze mną skontaktuj"
+        }
+      ]
+    },
+    {
+      "id": "linkedin-007",
+      "section": "linkedin",
+      "title_pl": "About: zmiana branży",
+      "use_pl": "Gdy przeszedłeś do IT z innej dziedziny i szukasz pierwszej roli.",
+      "text": "Before I wrote my first line of code, I spent {{years}} years in {{previous_field}}. That experience taught me {{lesson}}, and I bring it to every project I work on.\n\nI switched to software development because {{reason}}. Since then, I have completed {{training}} and built {{projects}}.\n\nI'm currently looking for {{looking_for}}. If you know of a team that {{team_type}}, I'd love to hear from you.",
+      "fields": [
+        {
+          "key": "years",
+          "label_pl": "Lata w poprzedniej branży",
+          "example": "5"
+        },
+        {
+          "key": "previous_field",
+          "label_pl": "Poprzednia branża",
+          "example": "logistics"
+        },
+        {
+          "key": "lesson",
+          "label_pl": "Czego Cię nauczyła (z „to”)",
+          "example": "to stay calm under pressure and communicate clearly"
+        },
+        {
+          "key": "reason",
+          "label_pl": "Dlaczego zmieniłeś branżę (pełne zdanie)",
+          "example": "I enjoy solving problems and building things that people actually use"
+        },
+        {
+          "key": "training",
+          "label_pl": "Kurs lub nauka (z przedimkiem)",
+          "example": "a full-stack bootcamp"
+        },
+        {
+          "key": "projects",
+          "label_pl": "Projekty",
+          "example": "three web applications with React and Node.js"
+        },
+        {
+          "key": "looking_for",
+          "label_pl": "Czego szukasz",
+          "example": "my first full-time role as a junior developer"
+        },
+        {
+          "key": "team_type",
+          "label_pl": "Jaki zespół (czasownik w 3. os.)",
+          "example": "values learning and mentoring"
+        }
+      ],
+      "tips_pl": "Opowiedz krótką historię: skąd, dlaczego, co zbudowałeś, czego szukasz. Szczerość i konkretne projekty działają lepiej niż ogólniki o „pasji”.",
+      "phrases": [
+        {
+          "phrase": "I switched to",
+          "meaning_pl": "zmieniłem kierunek na..."
+        },
+        {
+          "phrase": "Since then",
+          "meaning_pl": "od tamtej pory"
+        },
+        {
+          "phrase": "I'd love to hear from you",
+          "meaning_pl": "chętnie się z Tobą skontaktuję / wysłucham"
+        }
+      ]
+    },
+    {
+      "id": "linkedin-008",
+      "section": "linkedin",
+      "title_pl": "About: senior / lider",
+      "use_pl": "Gdy masz wieloletnie doświadczenie i chcesz pokazać swój styl pracy.",
+      "text": "I help engineering teams {{help}}. Over the past {{years}} years, I have worked on {{worked_on}}, and these days I focus on {{focus}}.\n\nWhat I do best: designing systems that are simple to operate, mentoring engineers and explaining complex technical topics to non-technical colleagues.\n\nI'm passionate about {{passion}}. Outside of work, I {{outside}}.",
+      "fields": [
+        {
+          "key": "help",
+          "label_pl": "W czym pomagasz (czasownik bez „to”)",
+          "example": "build reliable, scalable backend systems"
+        },
+        {
+          "key": "years",
+          "label_pl": "Lata",
+          "example": "10"
+        },
+        {
+          "key": "worked_on",
+          "label_pl": "Nad czym pracowałeś",
+          "example": "payment systems, data pipelines and internal developer platforms"
+        },
+        {
+          "key": "focus",
+          "label_pl": "Na czym skupiasz się teraz",
+          "example": "architecture, mentoring and technical strategy"
+        },
+        {
+          "key": "passion",
+          "label_pl": "Co Cię pasjonuje",
+          "example": "engineering culture, clear documentation and sustainable on-call practices"
+        },
+        {
+          "key": "outside",
+          "label_pl": "Co robisz poza pracą (czas teraźniejszy)",
+          "example": "write about software design and contribute to open-source tools"
+        }
+      ],
+      "tips_pl": "„Over the past X years” brzmi naturalniej niż „since X years”. Pokaż, w czym jesteś najlepszy, a nie tylko, gdzie pracowałeś.",
+      "phrases": [
+        {
+          "phrase": "these days",
+          "meaning_pl": "obecnie, w ostatnim czasie"
+        },
+        {
+          "phrase": "What I do best",
+          "meaning_pl": "w czym jestem najlepszy"
+        },
+        {
+          "phrase": "I'm passionate about",
+          "meaning_pl": "pasjonuje mnie..."
+        },
+        {
+          "phrase": "Outside of work",
+          "meaning_pl": "poza pracą"
+        }
+      ]
+    },
+    {
+      "id": "linkedin-009",
+      "section": "linkedin",
+      "title_pl": "Prośba o rekomendację",
+      "use_pl": "Gdy prosisz byłego współpracownika lub szefa o rekomendację na LinkedIn.",
+      "text": "Hi {{name}},\n\nI hope you're doing well! I'm updating my LinkedIn profile and would really appreciate a short recommendation from you. We worked together on {{project}} at {{company}}, and I think you could speak best about {{topic}}.\n\nIf it helps, I'm happy to draft a few bullet points about {{points}}. No pressure at all, and I'd be glad to write one for you in return.\n\nThank you in advance!\n{{your_name}}",
+      "fields": [
+        {
+          "key": "name",
+          "label_pl": "Imię osoby, do której piszesz",
+          "example": "First Name"
+        },
+        {
+          "key": "project",
+          "label_pl": "Wspólny projekt (z „the”)",
+          "example": "the payments migration"
+        },
+        {
+          "key": "company",
+          "label_pl": "Nazwa firmy",
+          "example": "Company Name"
+        },
+        {
+          "key": "topic",
+          "label_pl": "W czym może Cię ocenić",
+          "example": "our collaboration on the API design"
+        },
+        {
+          "key": "points",
+          "label_pl": "O czym mogłyby być punkty",
+          "example": "the migration and what we delivered together"
+        },
+        {
+          "key": "your_name",
+          "label_pl": "Twoje imię i nazwisko",
+          "example": "Your Name"
+        }
+      ],
+      "tips_pl": "Pisz do osoby, która dobrze zna Twoją pracę, i ułatw jej zadanie propozycją tematów. „No pressure” daje swobodę odmowy i jest uprzejme.",
+      "phrases": [
+        {
+          "phrase": "would really appreciate",
+          "meaning_pl": "byłbym naprawdę wdzięczny za..."
+        },
+        {
+          "phrase": "No pressure at all",
+          "meaning_pl": "zero presji, bez zobowiązań"
+        },
+        {
+          "phrase": "in return",
+          "meaning_pl": "w zamian"
+        },
+        {
+          "phrase": "Thank you in advance",
+          "meaning_pl": "z góry dziękuję"
+        }
+      ]
+    },
+    {
+      "id": "linkedin-010",
+      "section": "linkedin",
+      "title_pl": "Zaproszenie do kontaktów (do 300 znaków)",
+      "use_pl": "Gdy zapraszasz nieznaną osobę do kontaktów i dodajesz krótką wiadomość.",
+      "max_chars": 300,
+      "text": "Hi {{name}}, I came across your post on {{topic}} and found it really useful. I work in {{field}} and would be glad to connect and exchange ideas.",
+      "fields": [
+        {
+          "key": "name",
+          "label_pl": "Imię osoby, do której piszesz",
+          "example": "First Name"
+        },
+        {
+          "key": "topic",
+          "label_pl": "Temat wpisu lub wystąpienia",
+          "example": "event-driven architecture"
+        },
+        {
+          "key": "field",
+          "label_pl": "Twoja dziedzina",
+          "example": "backend development"
+        }
+      ],
+      "tips_pl": "Wiadomość do zaproszenia ma limit 300 znaków (na darmowym koncie często niższy, ok. 200 - sprawdź w oknie zaproszenia). Napisz, dlaczego się łączysz, i nie proś od razu o pracę.",
+      "phrases": [
+        {
+          "phrase": "I came across",
+          "meaning_pl": "natknąłem się na..."
+        },
+        {
+          "phrase": "would be glad to connect",
+          "meaning_pl": "chętnie nawiążę kontakt"
+        },
+        {
+          "phrase": "exchange ideas",
+          "meaning_pl": "wymieniać się pomysłami"
+        }
+      ]
+    },
+    {
+      "id": "recruiter-001",
+      "section": "recruiter",
+      "title_pl": "Odpowiedź: jestem zainteresowany",
+      "use_pl": "Gdy rekruter pisze pierwszy i oferta Cię interesuje.",
+      "text": "Hi {{name}},\n\nThank you for reaching out. The {{role}} position sounds interesting. I have {{years}} years of experience in {{tech}}, so it looks like a good match.\n\nCould you tell me a bit more about {{details}}? I'm available for a call on {{availability}}.\n\nBest regards,\n{{your_name}}",
+      "fields": [
+        {
+          "key": "name",
+          "label_pl": "Imię osoby, do której piszesz",
+          "example": "First Name"
+        },
+        {
+          "key": "role",
+          "label_pl": "Nazwa stanowiska",
+          "example": "Backend Engineer"
+        },
+        {
+          "key": "years",
+          "label_pl": "Lata doświadczenia",
+          "example": "5"
+        },
+        {
+          "key": "tech",
+          "label_pl": "Technologie z ogłoszenia",
+          "example": "Java and Spring Boot"
+        },
+        {
+          "key": "details",
+          "label_pl": "O co dopytujesz",
+          "example": "the team and the tech stack"
+        },
+        {
+          "key": "availability",
+          "label_pl": "Kiedy możesz rozmawiać",
+          "example": "Tuesday or Thursday afternoon"
+        },
+        {
+          "key": "your_name",
+          "label_pl": "Twoje imię i nazwisko",
+          "example": "Your Name"
+        }
+      ],
+      "tips_pl": "Odpowiedz w ciągu 1-2 dni. Napisz krótko, dlaczego pasujesz, i zaproponuj konkretne terminy zamiast „kiedy Państwu pasuje”.",
+      "phrases": [
+        {
+          "phrase": "Thank you for reaching out",
+          "meaning_pl": "dziękuję za kontakt"
+        },
+        {
+          "phrase": "sounds interesting",
+          "meaning_pl": "brzmi interesująco"
+        },
+        {
+          "phrase": "a good match",
+          "meaning_pl": "dobre dopasowanie"
+        },
+        {
+          "phrase": "I'm available for a call",
+          "meaning_pl": "jestem dostępny na rozmowę"
+        }
+      ]
+    },
+    {
+      "id": "recruiter-002",
+      "section": "recruiter",
+      "title_pl": "Odpowiedź: nie jestem zainteresowany",
+      "use_pl": "Gdy chcesz grzecznie odmówić, ale zostawić otwartą furtkę.",
+      "text": "Hi {{name}},\n\nThank you for thinking of me for the {{role}} role at {{company}}. At the moment, I'm not looking for a change, as {{reason}}.\n\nI'd be happy to stay in touch, and please feel free to contact me again if you have a role that involves {{interest}}.\n\nBest regards,\n{{your_name}}",
+      "fields": [
+        {
+          "key": "name",
+          "label_pl": "Imię osoby, do której piszesz",
+          "example": "First Name"
+        },
+        {
+          "key": "role",
+          "label_pl": "Nazwa stanowiska",
+          "example": "Backend Engineer"
+        },
+        {
+          "key": "company",
+          "label_pl": "Nazwa firmy",
+          "example": "Company Name"
+        },
+        {
+          "key": "reason",
+          "label_pl": "Powód (pełne zdanie)",
+          "example": "I'm very happy in my current position"
+        },
+        {
+          "key": "interest",
+          "label_pl": "Co Cię interesuje",
+          "example": "distributed systems"
+        },
+        {
+          "key": "your_name",
+          "label_pl": "Twoje imię i nazwisko",
+          "example": "Your Name"
+        }
+      ],
+      "tips_pl": "Odmowa nie musi zamykać drzwi: rekruterzy pamiętają uprzejme osoby. Nie musisz tłumaczyć się szczegółowo - jedno krótkie zdanie wystarczy.",
+      "phrases": [
+        {
+          "phrase": "Thank you for thinking of me",
+          "meaning_pl": "dziękuję, że o mnie pomyślałeś/aś"
+        },
+        {
+          "phrase": "I'm not looking for a change",
+          "meaning_pl": "nie szukam zmiany"
+        },
+        {
+          "phrase": "stay in touch",
+          "meaning_pl": "pozostać w kontakcie"
+        },
+        {
+          "phrase": "feel free to contact me",
+          "meaning_pl": "śmiało się ze mną skontaktuj"
+        }
+      ]
+    },
+    {
+      "id": "recruiter-003",
+      "section": "recruiter",
+      "title_pl": "Pierwszy kontakt z własnej inicjatywy",
+      "use_pl": "Gdy sam piszesz do rekrutera lub firmy w sprawie otwartej oferty.",
+      "text": "Hi {{name}},\n\nI came across the {{role}} opening at {{company}} and I'd like to apply. I have {{years}} years of experience in {{tech}}, most recently {{recent}}, which seems to match what you're looking for.\n\nI've attached my CV. Would it be possible to have a short call to discuss the role?\n\nThank you for your time.\n\nBest regards,\n{{your_name}}",
+      "fields": [
+        {
+          "key": "name",
+          "label_pl": "Imię osoby, do której piszesz",
+          "example": "First Name"
+        },
+        {
+          "key": "role",
+          "label_pl": "Nazwa stanowiska",
+          "example": "Backend Engineer"
+        },
+        {
+          "key": "company",
+          "label_pl": "Nazwa firmy",
+          "example": "Company Name"
+        },
+        {
+          "key": "years",
+          "label_pl": "Lata doświadczenia",
+          "example": "5"
+        },
+        {
+          "key": "tech",
+          "label_pl": "Technologie z ogłoszenia",
+          "example": "Python and AWS"
+        },
+        {
+          "key": "recent",
+          "label_pl": "Ostatnie doświadczenie (forma -ing)",
+          "example": "building payment APIs at scale"
+        },
+        {
+          "key": "your_name",
+          "label_pl": "Twoje imię i nazwisko",
+          "example": "Your Name"
+        }
+      ],
+      "tips_pl": "Pierwsza wiadomość: krótko (kilka zdań), z konkretnym powodem kontaktu, dopasowaniem do oferty i załączonym CV. Nie wklejaj całego życiorysu.",
+      "phrases": [
+        {
+          "phrase": "I came across",
+          "meaning_pl": "natrafiłem na..."
+        },
+        {
+          "phrase": "I'd like to apply",
+          "meaning_pl": "chciałbym aplikować"
+        },
+        {
+          "phrase": "match what you're looking for",
+          "meaning_pl": "pasować do tego, czego szukacie"
+        },
+        {
+          "phrase": "I've attached my CV",
+          "meaning_pl": "załączam moje CV"
+        }
+      ]
+    },
+    {
+      "id": "recruiter-004",
+      "section": "recruiter",
+      "title_pl": "Follow-up po braku odpowiedzi",
+      "use_pl": "Gdy minęło kilka dni od wysłania aplikacji lub wiadomości i nikt nie odpowiedział.",
+      "text": "Hi {{name}},\n\nI'm following up on my message from {{date}} about the {{role}} role. I understand you're probably busy, so I just wanted to check whether the position is still open.\n\nI'm still very interested and happy to share more details about my experience if that would help.\n\nBest regards,\n{{your_name}}",
+      "fields": [
+        {
+          "key": "name",
+          "label_pl": "Imię osoby, do której piszesz",
+          "example": "First Name"
+        },
+        {
+          "key": "date",
+          "label_pl": "Kiedy pisałeś (np. „last Tuesday”)",
+          "example": "last Tuesday"
+        },
+        {
+          "key": "role",
+          "label_pl": "Nazwa stanowiska",
+          "example": "Backend Engineer"
+        },
+        {
+          "key": "your_name",
+          "label_pl": "Twoje imię i nazwisko",
+          "example": "Your Name"
+        }
+      ],
+      "tips_pl": "Odczekaj 5-7 dni roboczych i wyślij tylko jedno przypomnienie. Ton ma być uprzejmy i lekki, bez wyrzutu w stylu „nie odpowiedzieliście”.",
+      "phrases": [
+        {
+          "phrase": "I'm following up on",
+          "meaning_pl": "wracam do sprawy..."
+        },
+        {
+          "phrase": "just wanted to check whether",
+          "meaning_pl": "chciałem tylko sprawdzić, czy..."
+        },
+        {
+          "phrase": "still open",
+          "meaning_pl": "wciąż otwarta (oferta)"
+        },
+        {
+          "phrase": "if that would help",
+          "meaning_pl": "jeśli to pomoże"
+        }
+      ]
+    },
+    {
+      "id": "recruiter-005",
+      "section": "recruiter",
+      "title_pl": "Oczekiwania finansowe (bez podawania kwoty)",
+      "use_pl": "Gdy rekruter pyta o oczekiwania finansowe, a Ty wolisz najpierw poznać widełki firmy.",
+      "text": "Hi {{name}},\n\nThank you for asking about my salary expectations. I'd prefer to learn more about the role and responsibilities before naming a figure, since the scope can vary a lot between companies. Could you share the salary range budgeted for this position?\n\nFor context, my expectations depend on the total package, including {{package}}. Once I know the range, I'll be happy to confirm whether it works for me.\n\nBest regards,\n{{your_name}}",
+      "fields": [
+        {
+          "key": "name",
+          "label_pl": "Imię osoby, do której piszesz",
+          "example": "First Name"
+        },
+        {
+          "key": "package",
+          "label_pl": "Co jeszcze się liczy",
+          "example": "benefits, remote work options and a development budget"
+        },
+        {
+          "key": "your_name",
+          "label_pl": "Twoje imię i nazwisko",
+          "example": "Your Name"
+        }
+      ],
+      "tips_pl": "Prośba o widełki jest dziś zupełnie normalna (w UE firmy mają coraz większy obowiązek ich ujawniania). Własną kwotę podaj dopiero po poznaniu zakresu.",
+      "phrases": [
+        {
+          "phrase": "salary expectations",
+          "meaning_pl": "oczekiwania finansowe"
+        },
+        {
+          "phrase": "naming a figure",
+          "meaning_pl": "podanie kwoty"
+        },
+        {
+          "phrase": "salary range",
+          "meaning_pl": "widełki wynagrodzenia"
+        },
+        {
+          "phrase": "total package",
+          "meaning_pl": "pełny pakiet (wynagrodzenie i benefity)"
+        }
+      ]
+    },
+    {
+      "id": "recruiter-006",
+      "section": "recruiter",
+      "title_pl": "Dopytanie o szczegóły oferty",
+      "use_pl": "Gdy przed rozmową chcesz wyjaśnić tryb pracy, proces rekrutacji lub zespół.",
+      "text": "Hi {{name}},\n\nThank you for the details about the {{role}} position. Before we move forward, could you clarify a few points?\n\n- {{q1}}\n- {{q2}}\n- {{q3}}\n\nThis will help me prepare for the next step. Thank you in advance for your help!\n\nBest regards,\n{{your_name}}",
+      "fields": [
+        {
+          "key": "name",
+          "label_pl": "Imię osoby, do której piszesz",
+          "example": "First Name"
+        },
+        {
+          "key": "role",
+          "label_pl": "Nazwa stanowiska",
+          "example": "Backend Engineer"
+        },
+        {
+          "key": "q1",
+          "label_pl": "Pytanie 1 (pełne)",
+          "example": "What does the interview process look like, and how long does it usually take?"
+        },
+        {
+          "key": "q2",
+          "label_pl": "Pytanie 2 (pełne)",
+          "example": "Is the role remote, hybrid or on-site?"
+        },
+        {
+          "key": "q3",
+          "label_pl": "Pytanie 3 (pełne)",
+          "example": "How big is the team, and who would I report to?"
+        },
+        {
+          "key": "your_name",
+          "label_pl": "Twoje imię i nazwisko",
+          "example": "Your Name"
+        }
+      ],
+      "tips_pl": "Zadaj 2-3 konkretne pytania zamiast długiej listy. Dobre tematy: proces rekrutacji, tryb pracy, zespół, stos technologiczny, forma zatrudnienia.",
+      "phrases": [
+        {
+          "phrase": "move forward",
+          "meaning_pl": "iść dalej (w procesie)"
+        },
+        {
+          "phrase": "clarify a few points",
+          "meaning_pl": "wyjaśnić kilka kwestii"
+        },
+        {
+          "phrase": "the next step",
+          "meaning_pl": "następny krok"
+        },
+        {
+          "phrase": "Thank you in advance",
+          "meaning_pl": "z góry dziękuję"
+        }
+      ]
+    },
+    {
+      "id": "recruiter-007",
+      "section": "recruiter",
+      "title_pl": "Umówienie terminu rozmowy",
+      "use_pl": "Gdy dostałeś zaproszenie na rozmowę i potwierdzasz termin.",
+      "text": "Hi {{name}},\n\nThank you for the invitation to interview for the {{role}} position. I'd be happy to schedule a conversation.\n\nI'm available on {{slots}}. Please let me know which time suits you best, or suggest another time if none of these work. My time zone is {{timezone}}.\n\nCould you also tell me who I will be speaking with and how long the interview will take?\n\nLooking forward to it.\n\nBest regards,\n{{your_name}}",
+      "fields": [
+        {
+          "key": "name",
+          "label_pl": "Imię osoby, do której piszesz",
+          "example": "First Name"
+        },
+        {
+          "key": "role",
+          "label_pl": "Nazwa stanowiska",
+          "example": "Backend Engineer"
+        },
+        {
+          "key": "slots",
+          "label_pl": "Twoje terminy",
+          "example": "Wednesday between 10:00 and 14:00, or Friday after 15:00"
+        },
+        {
+          "key": "timezone",
+          "label_pl": "Twoja strefa czasowa",
+          "example": "Central European Time (CET)"
+        },
+        {
+          "key": "your_name",
+          "label_pl": "Twoje imię i nazwisko",
+          "example": "Your Name"
+        }
+      ],
+      "tips_pl": "Podaj kilka konkretnych terminów i strefę czasową - przy firmach z innych krajów to oszczędza kilka wiadomości. Dopytaj o format i rozmówców.",
+      "phrases": [
+        {
+          "phrase": "I'd be happy to schedule",
+          "meaning_pl": "chętnie się umówię na..."
+        },
+        {
+          "phrase": "suits you best",
+          "meaning_pl": "najbardziej Ci odpowiada"
+        },
+        {
+          "phrase": "time zone",
+          "meaning_pl": "strefa czasowa"
+        },
+        {
+          "phrase": "Looking forward to",
+          "meaning_pl": "czekam na..."
+        }
+      ]
+    },
+    {
+      "id": "recruiter-008",
+      "section": "recruiter",
+      "title_pl": "Podziękowanie po rozmowie",
+      "use_pl": "Gdy wysyłasz krótkie podziękowanie w ciągu doby po rozmowie.",
+      "text": "Hi {{name}},\n\nThank you for taking the time to speak with me about the {{role}} position. I really enjoyed learning about {{topic}} and meeting {{people}}.\n\nOur conversation made me even more interested in the role, especially {{reason}}. I believe my experience with {{skill}} would allow me to contribute from the start.\n\nPlease let me know if you need anything else from me. I look forward to hearing about the next steps.\n\nBest regards,\n{{your_name}}",
+      "fields": [
+        {
+          "key": "name",
+          "label_pl": "Imię osoby, do której piszesz",
+          "example": "First Name"
+        },
+        {
+          "key": "role",
+          "label_pl": "Nazwa stanowiska",
+          "example": "Backend Engineer"
+        },
+        {
+          "key": "topic",
+          "label_pl": "Czego się dowiedziałeś",
+          "example": "your approach to code quality"
+        },
+        {
+          "key": "people",
+          "label_pl": "Kogo poznałeś (z „the”)",
+          "example": "the team"
+        },
+        {
+          "key": "reason",
+          "label_pl": "Co Cię szczególnie zainteresowało",
+          "example": "the focus on mentoring and knowledge sharing"
+        },
+        {
+          "key": "skill",
+          "label_pl": "Twoja mocna strona",
+          "example": "designing scalable APIs"
+        },
+        {
+          "key": "your_name",
+          "label_pl": "Twoje imię i nazwisko",
+          "example": "Your Name"
+        }
+      ],
+      "tips_pl": "Wyślij w ciągu 24 godzin. Nawiąż do konkretu z rozmowy - dzięki temu wiadomość nie jest szablonowa. Nie wracaj do swoich błędów z rozmowy.",
+      "phrases": [
+        {
+          "phrase": "Thank you for taking the time",
+          "meaning_pl": "dziękuję za poświęcony czas"
+        },
+        {
+          "phrase": "I really enjoyed",
+          "meaning_pl": "bardzo mi się podobało..."
+        },
+        {
+          "phrase": "contribute from the start",
+          "meaning_pl": "wnosić wkład od początku"
+        },
+        {
+          "phrase": "I look forward to hearing",
+          "meaning_pl": "czekam na wiadomość"
+        }
+      ]
+    },
+    {
+      "id": "recruiter-009",
+      "section": "recruiter",
+      "title_pl": "Odpowiedź na odrzucenie z prośbą o feedback",
+      "use_pl": "Gdy dostałeś odmowę i chcesz zostawić dobre wrażenie oraz dowiedzieć się, co poprawić.",
+      "text": "Hi {{name}},\n\nThank you for letting me know, and for the time you and your team invested in the process for the {{role}} position. I'm disappointed, but I appreciate the update. I enjoyed learning about {{topic}}, and I hope our paths cross again.\n\nIf you have a moment, I'd be grateful for any feedback on my interviews or technical task. It would help me improve for future opportunities.\n\nI'd also be glad to stay in touch in case a similar role opens up.\n\nBest regards,\n{{your_name}}",
+      "fields": [
+        {
+          "key": "name",
+          "label_pl": "Imię osoby, do której piszesz",
+          "example": "First Name"
+        },
+        {
+          "key": "role",
+          "label_pl": "Nazwa stanowiska",
+          "example": "Backend Engineer"
+        },
+        {
+          "key": "topic",
+          "label_pl": "Co Ci się podobało",
+          "example": "your engineering culture"
+        },
+        {
+          "key": "your_name",
+          "label_pl": "Twoje imię i nazwisko",
+          "example": "Your Name"
+        }
+      ],
+      "tips_pl": "Odpowiadaj spokojnie i krótko, nawet gdy jest Ci przykro - w branży IT ludzie się znają. Prośba o feedback często zostaje bez odpowiedzi, ale warto zapytać.",
+      "phrases": [
+        {
+          "phrase": "Thank you for letting me know",
+          "meaning_pl": "dziękuję za informację"
+        },
+        {
+          "phrase": "I'd be grateful for",
+          "meaning_pl": "byłbym wdzięczny za..."
+        },
+        {
+          "phrase": "feedback on",
+          "meaning_pl": "informacja zwrotna na temat..."
+        },
+        {
+          "phrase": "stay in touch",
+          "meaning_pl": "pozostać w kontakcie"
+        },
+        {
+          "phrase": "in case a similar role opens up",
+          "meaning_pl": "gdyby pojawiła się podobna rola"
+        }
+      ]
+    },
+    {
+      "id": "recruiter-010",
+      "section": "recruiter",
+      "title_pl": "Negocjacja oferty",
+      "use_pl": "Gdy dostałeś ofertę i chcesz uprzejmie negocjować warunki.",
+      "text": "Hi {{name}},\n\nThank you very much for the offer for the {{role}} position. I'm excited about the opportunity to join {{company}}, and I appreciate the time the team has invested in the process.\n\nAfter reviewing the offer, I'd like to discuss the compensation. Based on the responsibilities of the role and my experience with {{skill}}, I was hoping for a package closer to {{target}}. I'm also flexible on the structure, for example {{flex}}.\n\nWould you be open to discussing this? I'm confident we can find something that works for both of us.\n\nBest regards,\n{{your_name}}",
+      "fields": [
+        {
+          "key": "name",
+          "label_pl": "Imię osoby, do której piszesz",
+          "example": "First Name"
+        },
+        {
+          "key": "role",
+          "label_pl": "Nazwa stanowiska",
+          "example": "Backend Engineer"
+        },
+        {
+          "key": "company",
+          "label_pl": "Nazwa firmy",
+          "example": "Company Name"
+        },
+        {
+          "key": "skill",
+          "label_pl": "Twoje atuty",
+          "example": "system design"
+        },
+        {
+          "key": "target",
+          "label_pl": "Do czego dążysz (bez kwoty)",
+          "example": "the upper end of the range we discussed"
+        },
+        {
+          "key": "flex",
+          "label_pl": "Elastyczność",
+          "example": "the balance between base salary, bonus and additional vacation days"
+        },
+        {
+          "key": "your_name",
+          "label_pl": "Twoje imię i nazwisko",
+          "example": "Your Name"
+        }
+      ],
+      "tips_pl": "Zacznij od wdzięczności, potem podaj uzasadnienie (doświadczenie), a dopiero potem prośbę. Konkretną kwotę wpisz sam, jeśli chcesz - szablon celowo jej nie zawiera.",
+      "phrases": [
+        {
+          "phrase": "I'm excited about the opportunity",
+          "meaning_pl": "cieszę się z tej szansy"
+        },
+        {
+          "phrase": "Would you be open to",
+          "meaning_pl": "czy byliby Państwo otwarci na..."
+        },
+        {
+          "phrase": "closer to",
+          "meaning_pl": "bliżej..."
+        },
+        {
+          "phrase": "works for both of us",
+          "meaning_pl": "odpowiada nam obojgu"
+        }
+      ]
+    },
+    {
+      "id": "recruiter-011",
+      "section": "recruiter",
+      "title_pl": "Zmiana terminu rozmowy",
+      "use_pl": "Gdy musisz przełożyć już umówioną rozmowę.",
+      "text": "Hi {{name}},\n\nI'm sorry to ask, but I need to reschedule our interview scheduled for {{old_time}} because of {{reason}}. I apologize for the inconvenience.\n\nWould {{new_time}} be possible instead? If not, I'm happy to adapt to any other time that suits you.\n\nThank you for your understanding.\n\nBest regards,\n{{your_name}}",
+      "fields": [
+        {
+          "key": "name",
+          "label_pl": "Imię osoby, do której piszesz",
+          "example": "First Name"
+        },
+        {
+          "key": "old_time",
+          "label_pl": "Dotychczasowy termin",
+          "example": "Thursday at 11:00"
+        },
+        {
+          "key": "reason",
+          "label_pl": "Powód (z „of”, rzeczownik)",
+          "example": "an urgent matter at work"
+        },
+        {
+          "key": "new_time",
+          "label_pl": "Nowa propozycja",
+          "example": "Friday at 11:00 or Monday morning"
+        },
+        {
+          "key": "your_name",
+          "label_pl": "Twoje imię i nazwisko",
+          "example": "Your Name"
+        }
+      ],
+      "tips_pl": "Napisz możliwie wcześnie i od razu zaproponuj nowe terminy. Powód podaj krótko i prawdziwie - nie trzeba wchodzić w szczegóły.",
+      "phrases": [
+        {
+          "phrase": "reschedule",
+          "meaning_pl": "przełożyć na inny termin"
+        },
+        {
+          "phrase": "apologize for the inconvenience",
+          "meaning_pl": "przepraszać za niedogodność"
+        },
+        {
+          "phrase": "suits you",
+          "meaning_pl": "Ci odpowiada"
+        },
+        {
+          "phrase": "Thank you for your understanding",
+          "meaning_pl": "dziękuję za zrozumienie"
+        }
+      ]
+    }
+  ],
+  "action_verbs": [
+    {
+      "verb": "designed",
+      "meaning_pl": "zaprojektowałem",
+      "example": "Designed a caching layer that reduced API latency by 40%."
+    },
+    {
+      "verb": "implemented",
+      "meaning_pl": "wdrożyłem, zaimplementowałem",
+      "example": "Implemented role-based access control for an internal admin panel used by 200 employees."
+    },
+    {
+      "verb": "built",
+      "meaning_pl": "zbudowałem",
+      "example": "Built a data pipeline that processes 5 million events per day."
+    },
+    {
+      "verb": "led",
+      "meaning_pl": "poprowadziłem, kierowałem",
+      "example": "Led a team of four engineers through a six-month platform rewrite."
+    },
+    {
+      "verb": "optimized",
+      "meaning_pl": "zoptymalizowałem",
+      "example": "Optimized slow SQL queries, cutting page load time from 4 seconds to 1.2 seconds."
+    },
+    {
+      "verb": "reduced",
+      "meaning_pl": "zmniejszyłem, obniżyłem",
+      "example": "Reduced cloud costs by 30% by rightsizing instances and removing unused resources."
+    },
+    {
+      "verb": "automated",
+      "meaning_pl": "zautomatyzowałem",
+      "example": "Automated regression testing with Playwright, saving about 15 hours of manual work per week."
+    },
+    {
+      "verb": "migrated",
+      "meaning_pl": "zmigrowałem, przeniosłem",
+      "example": "Migrated a legacy PHP application to Node.js without any customer-facing downtime."
+    },
+    {
+      "verb": "delivered",
+      "meaning_pl": "dostarczyłem",
+      "example": "Delivered a customer-facing dashboard two weeks ahead of schedule."
+    },
+    {
+      "verb": "launched",
+      "meaning_pl": "uruchomiłem (produkt, funkcję)",
+      "example": "Launched a public REST API that attracted over 300 integrations in its first year."
+    },
+    {
+      "verb": "improved",
+      "meaning_pl": "poprawiłem, ulepszyłem",
+      "example": "Improved test coverage from 45% to 85% across the core services."
+    },
+    {
+      "verb": "refactored",
+      "meaning_pl": "przepisałem (uporządkowałem) kod",
+      "example": "Refactored a 5,000-line module into small, testable components."
+    },
+    {
+      "verb": "resolved",
+      "meaning_pl": "rozwiązałem, naprawiłem",
+      "example": "Resolved a critical memory leak that had caused weekly production crashes."
+    },
+    {
+      "verb": "collaborated",
+      "meaning_pl": "współpracowałem",
+      "example": "Collaborated with designers and product managers to ship a redesigned checkout flow."
+    },
+    {
+      "verb": "mentored",
+      "meaning_pl": "byłem mentorem",
+      "example": "Mentored three junior developers, two of whom were promoted within a year."
+    },
+    {
+      "verb": "coordinated",
+      "meaning_pl": "koordynowałem",
+      "example": "Coordinated a release process across four teams in three time zones."
+    },
+    {
+      "verb": "streamlined",
+      "meaning_pl": "usprawniłem, uprościłem proces",
+      "example": "Streamlined the onboarding process, reducing setup time for new developers from two days to two hours."
+    },
+    {
+      "verb": "integrated",
+      "meaning_pl": "zintegrowałem",
+      "example": "Integrated a third-party payment provider that now handles over 10,000 transactions per day."
+    },
+    {
+      "verb": "deployed",
+      "meaning_pl": "wdrożyłem na środowisko",
+      "example": "Deployed microservices to Kubernetes using a fully automated CI/CD pipeline."
+    },
+    {
+      "verb": "maintained",
+      "meaning_pl": "utrzymywałem",
+      "example": "Maintained a payments service with 99.95% uptime over two years."
+    },
+    {
+      "verb": "analyzed",
+      "meaning_pl": "przeanalizowałem",
+      "example": "Analyzed production logs to identify the root cause of intermittent timeouts."
+    },
+    {
+      "verb": "developed",
+      "meaning_pl": "opracowałem, stworzyłem",
+      "example": "Developed a React component library adopted by five product teams."
+    },
+    {
+      "verb": "established",
+      "meaning_pl": "ustanowiłem, wprowadziłem na stałe",
+      "example": "Established a code review process that reduced production defects by 20%."
+    },
+    {
+      "verb": "introduced",
+      "meaning_pl": "wprowadziłem (nowe rozwiązanie)",
+      "example": "Introduced feature flags, allowing the team to release changes safely several times a day."
+    },
+    {
+      "verb": "owned",
+      "meaning_pl": "byłem odpowiedzialny za całość",
+      "example": "Owned the full lifecycle of the search service, from design to on-call support."
+    },
+    {
+      "verb": "increased",
+      "meaning_pl": "zwiększyłem",
+      "example": "Increased signup conversion by 12% through A/B testing and performance fixes."
+    },
+    {
+      "verb": "scaled",
+      "meaning_pl": "przeskalowałem",
+      "example": "Scaled the backend to handle ten times more traffic during peak sales events."
+    },
+    {
+      "verb": "monitored",
+      "meaning_pl": "monitorowałem",
+      "example": "Monitored service health with Grafana dashboards and alerts, reducing mean time to detection."
+    },
+    {
+      "verb": "tested",
+      "meaning_pl": "przetestowałem",
+      "example": "Tested a new API version with more than 500 automated test cases before the public release."
+    },
+    {
+      "verb": "documented",
+      "meaning_pl": "udokumentowałem",
+      "example": "Documented the architecture and runbooks, helping new engineers become productive faster."
+    }
+  ],
+  "bullet_upgrades": [
+    {
+      "weak": "Responsible for fixing bugs.",
+      "strong": "Resolved 30+ production bugs per quarter, cutting the support backlog by 25%.",
+      "why_pl": "„Responsible for” opisuje obowiązki, a nie efekt. Mocna wersja zaczyna się od czasownika akcji i pokazuje liczby."
+    },
+    {
+      "weak": "Worked on the backend of the app.",
+      "strong": "Built REST APIs in Node.js for a mobile app with 50,000 monthly users.",
+      "why_pl": "„Worked on” jest zbyt ogólne. Napisz, co dokładnie zrobiłeś, w jakiej technologii i dla jakiej skali."
+    },
+    {
+      "weak": "Helped with deployments.",
+      "strong": "Automated deployments with GitHub Actions, reducing release time from 2 hours to 15 minutes.",
+      "why_pl": "„Helped with” ukrywa Twój wkład. Nazwij konkretne działanie i jego wynik."
+    },
+    {
+      "weak": "Wrote tests.",
+      "strong": "Increased unit test coverage from 40% to 85%, catching regressions before they reached production.",
+      "why_pl": "Sama czynność („wrote tests”) nie mówi, po co. Dodaj liczbę i korzyść dla zespołu."
+    },
+    {
+      "weak": "Did code reviews.",
+      "strong": "Reviewed 15+ pull requests per week, improving code quality and sharing best practices with the team.",
+      "why_pl": "„Did” to słaby czasownik. „Reviewed” jest konkretne, a liczba pokazuje skalę."
+    },
+    {
+      "weak": "I was in charge of the database.",
+      "strong": "Managed a PostgreSQL database with 2 TB of data, tuning queries to cut report generation time by 60%.",
+      "why_pl": "W CV nie piszemy „I”. „In charge of” jest mgliste - lepiej opisać zakres i efekt strojenia."
+    },
+    {
+      "weak": "Participated in meetings with the client.",
+      "strong": "Presented technical solutions to clients in weekly meetings, helping to secure a contract extension.",
+      "why_pl": "„Participated in” oznacza bierną obecność. Pokaż swoją rolę: prezentowałeś, doradzałeś, negocjowałeś."
+    },
+    {
+      "weak": "Improved performance.",
+      "strong": "Improved page load time by 35% by lazy-loading images and splitting the JavaScript bundle.",
+      "why_pl": "Brakuje „czego” i „o ile”. Dodaj metrykę i sposób, w jaki to osiągnąłeś."
+    },
+    {
+      "weak": "Team player with good communication skills.",
+      "strong": "Collaborated with designers, QA and product managers in a team of eight to ship biweekly releases.",
+      "why_pl": "Przymiotniki o sobie nic nie dowodzą. Pokaż sytuację, w której współpraca przyniosła wynik."
+    },
+    {
+      "weak": "Used Docker and Kubernetes.",
+      "strong": "Containerized 12 services with Docker and deployed them to Kubernetes, enabling zero-downtime releases.",
+      "why_pl": "Samo „używałem” mówi tylko, że technologia istnieje w Twoim CV. Pokaż, co dzięki niej osiągnąłeś."
+    },
+    {
+      "weak": "Was responsible for the migration.",
+      "strong": "Led the migration of 8 services from a monolith to microservices with no downtime.",
+      "why_pl": "„Was responsible for” to opis roli. „Led” z liczbą usług pokazuje, że naprawdę poprowadziłeś proces."
+    },
+    {
+      "weak": "Took care of the CI/CD pipeline.",
+      "strong": "Maintained the CI/CD pipeline used by 40 developers, keeping the average build under 8 minutes.",
+      "why_pl": "„Took care of” brzmi potocznie. „Maintained” plus skala i jakość to rzeczowy opis."
+    },
+    {
+      "weak": "Fixed a slow query.",
+      "strong": "Rewrote a slow SQL query and added an index, reducing response time from 8 seconds to 200 ms.",
+      "why_pl": "Dodaj, jak naprawiłeś problem i jaka była różnica „przed i po” - to najlepszy dowód skuteczności."
+    },
+    {
+      "weak": "Taught new employees.",
+      "strong": "Mentored 4 new engineers through onboarding, helping each ship a first production change within two weeks.",
+      "why_pl": "„Taught” jest zbyt ogólne. „Mentored” jest standardem w CV, a rezultat pokazuje wartość mentoringu."
+    },
+    {
+      "weak": "Participated in the development of a new feature.",
+      "strong": "Developed a recommendation feature in Python that increased average order value by 8%.",
+      "why_pl": "„Participated in” ukrywa Twoją rolę. Nazwij, co zbudowałeś, czym i jaki miało to efekt."
+    }
+  ],
+  "cv_mistakes_pl": [
+    {
+      "mistake_pl": "Zdjęcie, data urodzenia i stan cywilny w CV",
+      "fix_pl": "W USA, Wielkiej Brytanii i wielu firmach międzynarodowych tych danych się nie podaje (chodzi o równe traktowanie kandydatów, a część firm wręcz odradza takie dane). Zostaw imię, nazwisko i kontakt. Zdjęcie dodawaj tylko, gdy wyraźnie wymaga tego ogłoszenie."
+    },
+    {
+      "mistake_pl": "Klauzula zgody na przetwarzanie danych (RODO) wklejona do każdego CV",
+      "fix_pl": "Zagraniczne firmy zwykle jej nie oczekują, więc w CV po angielsku możesz ją pominąć. Dodaj ją tylko wtedy, gdy ogłoszenie lub rekruter o to prosi, i wtedy użyj dokładnie podanego brzmienia."
+    },
+    {
+      "mistake_pl": "Pełny adres, PESEL i inne dane osobowe",
+      "fix_pl": "Wystarczą: imię i nazwisko, miasto i kraj, e-mail, telefon oraz linki do LinkedIn i GitHuba. Pełny adres, PESEL czy numer dowodu to niepotrzebne ryzyko (ktoś może ich użyć niezgodnie z prawem)."
+    },
+    {
+      "mistake_pl": "Nagłówek „Curriculum Vitae” na górze",
+      "fix_pl": "Wszyscy wiedzą, że to CV. Na górze wpisz swoje imię i nazwisko oraz tytuł zawodowy (np. Backend Engineer). Zyskasz miejsce na treść."
+    },
+    {
+      "mistake_pl": "CV dłuższe niż 2 strony",
+      "fix_pl": "Junior zmieści się na 1 stronie, doświadczona osoba na 1-2. W USA standardem jest 1 strona. Wybieraj osiągnięcia istotne dla stanowiska, a starsze lub mniej ważne role skracaj do jednej linii."
+    },
+    {
+      "mistake_pl": "Mieszanie czasów: przeszły dla obecnej pracy lub teraźniejszy dla starych",
+      "fix_pl": "Obecna praca: czas teraźniejszy (Maintain, Build, Lead). Poprzednie prace: czas przeszły (Maintained, Built, Led). Trzymaj ten schemat w całym CV."
+    },
+    {
+      "mistake_pl": "Brak liczb i metryk",
+      "fix_pl": "Rekruter szuka dowodu wpływu. Dodaj liczby: procenty, czas, skalę, liczbę osób (np. „reduced latency by 40%”). Jeśli nie znasz dokładnej wartości, podaj uczciwe przybliżenie."
+    },
+    {
+      "mistake_pl": "„Responsible for” i „Duties included” na początku punktów",
+      "fix_pl": "To opis obowiązków, nie osiągnięć. Zacznij od czasownika akcji (Built, Reduced, Led) i dokończ efektem. Sprawdź zakładkę „Słabo → mocno”."
+    },
+    {
+      "mistake_pl": "Zaimek „I” i pełne zdania w punktach („I developed...”)",
+      "fix_pl": "W CV pomijamy zaimki „I” i „my”. Punkt zaczyna się od czasownika: „Developed an API...”, a nie „I developed an API...”. Zaimek „I” jest za to naturalny w sekcji „About” na LinkedIn i w wiadomościach."
+    },
+    {
+      "mistake_pl": "Niespójne formaty dat (03/04/2022, „od marca”, „do teraz”)",
+      "fix_pl": "Używaj nazw miesięcy i jednego formatu: „Mar 2022 - Present”. Format 03/04/2022 czyta się inaczej w USA (marzec, 4. dzień) i w Europie (3 kwietnia). Zamiast „do teraz” pisz „Present”."
+    },
+    {
+      "mistake_pl": "Tłumaczenie nazw stanowisk 1:1 z polskiego",
+      "fix_pl": "„Starszy programista” lub „specjalista ds. IT” brzmi nienaturalnie. Użyj stanowiska używanego w branży (Senior Software Engineer, IT Support Specialist). Jeśli oficjalna nazwa w umowie jest inna, dopisz w nawiasie odpowiednik."
+    },
+    {
+      "mistake_pl": "Źle zapisane nazwy technologii (Javascript, postgres sql, github, nodejs)",
+      "fix_pl": "Pisz tak, jak robią to twórcy: JavaScript, TypeScript, PostgreSQL, GitHub, Node.js, MongoDB, macOS, CI/CD, REST API. Rekruter technologiczny od razu zauważy błąd."
+    }
+  ]
+}
