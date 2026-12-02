@@ -56,3 +56,14 @@ test('zwroty: fragmenty w kolejności; brak lub pusty tekst = nie użyty', () =>
   assert.ok(!usedPhrase("I'm blocked on...", ''));
   assert.ok(!usedPhrase('', 'anything'));
 });
+
+test('zwroty: liczba mnoga/pojedyncza i czasy (słowa na -e, -ss, -y), „timed out” = „times out”', () => {
+  const yes = [['passes on my machine', 'The tests pass on my machine'], ['pass', 'it passes'], ['times out', 'the tests time out on CI'],
+    ['times out', 'it timed out on CI'], ['any update on', 'any updates on'], ['No new dependencies', 'no new dependency'],
+    ['dependency', 'dependencies'], ['no functional changes', 'no functional change'], ['change', 'changes'],
+    ['My current estimate...', 'My current estimates are'], ['estimate', 'estimates'], ['time', 'times'], ['update', 'updates'],
+    ['have been getting', 'they have been getting']];
+  for (const [phrase, text] of yes) assert.ok(usedPhrase(phrase, text), `„${phrase}” powinno pasować do „${text}”`);
+  assert.ok(!usedPhrase('is', 'I am here')); // krótkie słowa nie sklejają się po obcięciu końcówki
+  assert.ok(!usedPhrase('pass', 'a bypass'));
+});
