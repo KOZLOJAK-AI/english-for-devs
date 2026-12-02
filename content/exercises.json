@@ -110,9 +110,9 @@
         { "phrase": "would be great too", "meaning_pl": "też byłoby świetnie (miła prośba o dodatek)" }
       ],
       "mistakes_pl": [
-        { "wrong": "You must fix this, it will crash.", "right": "Could we handle this case? It will crash otherwise.", "why_pl": "„You must fix” brzmi jak rozkaz. W code review proponujemy („Could we...?”, „What do you think about...?”) i mówimy „we”, bo kod jest wspólny.", "pattern": "\\byou (?:must|have to) (?:fix|change|handle)\\b|(?<!\\bif )\\byou need to (?:fix|change|handle)\\b", "kind": "style", "ok": ["If you need to change the schema, please let me know.", "We have to handle the empty case.", "Could you fix this before we merge?"] },
+        { "wrong": "You must fix this, it will crash.", "right": "Could we handle this case? It will crash otherwise.", "why_pl": "„You must fix” brzmi jak rozkaz. W code review proponujemy („Could we...?”, „What do you think about...?”) i mówimy „we”, bo kod jest wspólny.", "kind": "style" },
         { "wrong": "It throws exception for empty list.", "right": "It throws an exception for an empty list.", "why_pl": "Polski nie ma przedimków, więc łatwo je pominąć. „Exception” i „list” są tu policzalne, więc potrzebują „an” lub „the”.", "pattern": "\\bthrows exception (?:for|when|if|on|because)\\b", "ok": ["The parser throws Exception here.", "It throws exceptions when the list is empty."] },
-        { "wrong": "Please add test for this case.", "right": "Please add a test for this case.", "why_pl": "Przed policzalnym rzeczownikiem w liczbie pojedynczej potrzebny jest przedimek: „a test”.", "pattern": "\\badd test(?=\\s+(?:for|to|that|in|here|there|before|after)\\b|\\s*[.,!?;:]|\\s*$)", "ok": ["Please add test scenarios for the empty cart.", "Please add test users to the seed script.", "We should add test coverage here."] }
+        { "wrong": "Please add test for this case.", "right": "Please add a test for this case.", "why_pl": "Przed policzalnym rzeczownikiem w liczbie pojedynczej potrzebny jest przedimek: „a test”." }
       ]
     },
     {
@@ -245,7 +245,7 @@
       "mistakes_pl": [
         { "wrong": "Title: Refactoring of order validation", "right": "Title: Extract order validation into OrderValidator", "why_pl": "Tytuł PR zaczynamy od czasownika w trybie rozkazującym („Extract”, „Move”, „Simplify”) i mówimy, co konkretnie zrobiono, a nie tylko „refactoring”.", "pattern": "\\btitle:\\s*(refactored|refactoring)\\b", "kind": "style", "ok": ["Title: Extract order validation into OrderValidator"] },
         { "wrong": "I tested the coupon path by hands.", "right": "I tested the coupon path manually.", "why_pl": "Po polsku „ręcznie”, po angielsku „manually” albo „by hand” (liczba pojedyncza).", "pattern": "\\bby hands\\b", "ok": ["I tested the coupon path by hand.", "I tested the coupon path manually."] },
-        { "wrong": "Users can see other error message.", "right": "Users may see a different error message.", "why_pl": "Polskie „inny” to „a different”. „Other” wymaga zwykle „the other” albo liczby mnogiej („other messages”).", "pattern": "\\b(?:see|get|receive|show) other (?:error )?message\\b", "ok": ["Users may see a generic or other error message.", "Users will not see any other error message.", "Users see the other message first."] }
+        { "wrong": "Users can see other error message.", "right": "Users may see a different error message.", "why_pl": "Polskie „inny” to „a different”. „Other” wymaga zwykle „the other” albo liczby mnogiej („other messages”)." }
       ]
     },
     {
@@ -312,7 +312,7 @@
       "mistakes_pl": [
         { "wrong": "I look forward to hear from you.", "right": "I look forward to hearing from you.", "why_pl": "W „look forward to” słowo „to” jest przyimkiem, więc po nim idzie forma -ing, a nie bezokolicznik.", "pattern": "\\blook(?:ing)? forward to (hear|see|meet|get|have|talk|speak)\\b", "ok": ["I look forward to hearing from you.", "I'd love to hear from you."] },
         { "wrong": "I'm writing in the matter of my application.", "right": "I'm writing about my application.", "why_pl": "Polskie „w sprawie” nie tłumaczy się przez „in the matter of” (to język prawniczy). W mailu użyj „about” albo „regarding”.", "pattern": "\\bwriting in the (?:matter|case) of\\b", "kind": "style", "ok": ["In the case of an error, restart the job.", "I'm writing regarding my application."] },
-        { "wrong": "The interview was very sympathetic.", "right": "The interview was very pleasant.", "why_pl": "„Sympathetic” znaczy „współczujący, okazujący zrozumienie”, a nie „sympatyczny”. Sympatyczny to „nice”, „friendly” albo „pleasant”.", "pattern": "\\b(?:interview|conversation|chat|meeting|talk|team|atmosphere)\\b[^.]{0,25}\\bvery sympathetic\\b", "ok": ["She was very sympathetic to my situation.", "She was sympathetic to our concerns."] }
+        { "wrong": "The interview was very sympathetic.", "right": "The interview was very pleasant.", "why_pl": "„Sympathetic” znaczy „współczujący, okazujący zrozumienie”, a nie „sympatyczny”. Sympatyczny to „nice”, „friendly” albo „pleasant”." }
       ]
     },
     {
@@ -423,7 +423,7 @@
       ],
       "mistakes_pl": [
         { "wrong": "10 doesn't fit me, I have a meeting.", "right": "10 doesn't work for me, I have a meeting.", "why_pl": "Polskie „nie pasuje mi” nie tłumaczy się przez „fit me”. Termin „works for me”, a „fit me” mówimy o ubraniach i rozmiarach.", "pattern": "\\b(?:\\d{1,2}(?::\\d\\d)?(?: ?[ap]m)?|that time|this time|that day|tomorrow) (?:doesn'?t|does not) fit me\\b", "ok": ["This jacket doesn't fit me.", "That slot doesn't fit my schedule."] },
-        { "wrong": "Let's make a meeting at 3 pm.", "right": "Let's schedule a quick call at 3 pm.", "why_pl": "Polskie „zrobić spotkanie” to po angielsku „schedule / set up a meeting” (albo „have a meeting”), nie „make”.", "pattern": "\\b(?:let's|lets|let us|i will|i'll|we should|we can|we could) make (?:a )?meeting\\b", "ok": ["I can't make a meeting at 10.", "Sorry, I can't make the meeting at 10."] },
+        { "wrong": "Let's make a meeting at 3 pm.", "right": "Let's schedule a quick call at 3 pm.", "why_pl": "Polskie „zrobić spotkanie” to po angielsku „schedule / set up a meeting” (albo „have a meeting”), nie „make”." },
         { "wrong": "I have sprint planning to 11.", "right": "I have sprint planning until 11.", "why_pl": "Polskie „do 11” w znaczeniu „aż do 11” to „until 11” (albo „till 11”). „To” zostawiamy dla zakresu „from 10 to 11”.", "pattern": "\\b(?:sprint planning|meeting|call|standup|workshop) to \\d{1,2}\\b", "ok": ["I have sprint planning until 11.", "I have a meeting from 10 to 11."] }
       ]
     },

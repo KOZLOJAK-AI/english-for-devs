@@ -76,7 +76,7 @@ test('2-4 mistakes_pl; kind to error|style (brak = error)', () => {
 test('pattern: pasuje do wrong; nie pasuje do right, ok ani model_answer; ok to 1-3 zdań', () => {
   for (const x of exercises) {
     for (const m of x.mistakes_pl) {
-      if (m.pattern === undefined) continue;
+      if (m.pattern === undefined) { assert.equal(m.ok, undefined, `${x.id}: ok bez pattern nie ma sensu`); continue; }
       const re = new RegExp(m.pattern, 'i'); // kompiluje się
       assert.ok(Array.isArray(m.ok) && m.ok.length >= 1 && m.ok.length <= 3 && m.ok.every(filled), `${x.id}: pattern ${m.pattern} wymaga ok (1-3 zdania)`);
       assert.ok(re.test(m.wrong), `${x.id}: pattern ${m.pattern} nie pasuje do wrong „${m.wrong}”`);
