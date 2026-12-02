@@ -8,6 +8,11 @@
 - Dlaczego: tak zdecydował właściciel w prośbie; repo jest publiczne, więc w repo nie mogą się znaleźć żadne dane osobiste ani klucze.
 - Kto: właściciel. Da się cofnąć: tak
 
+## 2026-12-02 Algorytm powtórek fiszek
+- Wybór: własna, uproszczona wersja SM-2 (cztery oceny, odstępy w dniach, max 10 nowych kart dziennie), odsłuch przez głos przeglądarki.
+- Dlaczego: sprawdzona metoda powtórek rozłożonych w czasie, bez zewnętrznych usług i bibliotek; limit nowych kart chroni przed zalewem powtórek.
+- Kto: kierownik. Da się cofnąć: tak (stan kart w jednej tabeli)
+
 ## 2026-12-02 Zasady licznika dni z rzędu
 - Wybór: cel dzienny liczony w „jednostkach" (jedna powtórzona fiszka lub jedno ćwiczenie), domyślnie 10; dzień liczony w strefie Europe/Warsaw; seria nie ginie, dopóki trwa dzień, w którym cel jeszcze można zaliczyć; zmiana celu nie zmienia historii.
 - Dlaczego: prosta zasada, którą łatwo zrozumieć i która nie karze za późną porę dnia.

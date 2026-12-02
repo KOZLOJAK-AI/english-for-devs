@@ -57,6 +57,43 @@ button.secondary { background: var(--surface); color: var(--text); border: 1px s
   #nav a[aria-current="page"] { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 }
 
+/* Fiszki */
+button:disabled { opacity: .55; cursor: not-allowed; }
+.fc-grid { display: grid; gap: .75rem; }
+.fc-grid > .fc-tile.card { margin-top: 0; } /* nadpisuje ".card + .card" z ekranu Start */
+.fc-tile h2 { margin: 0 0 .25rem; font-size: 1.2rem; }
+.fc-tile p { margin: 0 0 .75rem; }
+.fc-tile button { width: 100%; }
+.fc-counts { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .95rem; color: var(--muted); }
+.fc-counts b { color: var(--text); }
+/* Ekran nauki mieści się w oknie (bez przewijania): wysokość = okno minus paddingi main i pasek nawigacji */
+.study { display: flex; flex-direction: column; gap: .6rem; min-height: 22rem; height: calc(100dvh - var(--nav-h) - 2.5rem - env(safe-area-inset-bottom)); }
+@media (min-width: 48rem) { .study { height: calc(100dvh - 4rem); } }
+.fc-head { display: flex; align-items: center; gap: .5rem; }
+.fc-head button { min-height: 2.75rem; padding: .4rem .9rem; }
+.fc-counter { margin-left: auto; font-weight: 700; font-variant-numeric: tabular-nums; }
+.fc-progress { height: .5rem; flex: none; border-radius: 99px; background: var(--border); overflow: hidden; }
+.fc-progress > div { height: 100%; width: 0; background: var(--accent); transition: width .2s; }
+.fc-hint { margin: 0; font-size: .9rem; }
+.fc-card { flex: 1; min-height: 0; overflow-y: auto; display: flex; text-align: center; cursor: pointer; }
+.fc-body { margin: auto; width: 100%; display: flex; flex-direction: column; align-items: center; gap: .75rem; }
+.fc-term { margin: 0; font-size: 2rem; overflow-wrap: anywhere; }
+.fc-answer { width: 100%; display: flex; flex-direction: column; align-items: center; gap: .5rem; }
+.fc-answer p { margin: 0; }
+.fc-meaning { font-size: 1.25rem; font-weight: 700; }
+.fc-example { display: flex; align-items: center; justify-content: center; gap: .5rem; font-style: italic; }
+.fc-note { font-size: .95rem; padding: .5rem .75rem; border-radius: .6rem; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.fc-speak { min-width: 3rem; padding: .4rem .7rem; }
+.fc-error { margin: 0; color: #dc2626; font-weight: 600; }
+.fc-error:empty { display: none; }
+.fc-actions { flex: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: .5rem; }
+.fc-reveal { grid-column: 1 / -1; min-height: 3.5rem; }
+.fc-grade { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .1rem; min-height: 3.75rem; padding: .4rem .2rem; color: #fff; }
+.fc-grade span { font-size: .9rem; }
+.fc-grade small { font-size: .8rem; font-weight: 500; opacity: .9; }
+.fc-again { background: #b91c1c; } .fc-hard { background: #b45309; } .fc-good { background: #1d4ed8; } .fc-easy { background: #15803d; }
+.fc-summary p { margin: .25rem 0; font-size: 1.15rem; }
+
 /* Ekran Start */
 h2 { font-size: 1.15rem; margin: 1.25rem 0 .5rem; }
 .card h2 { margin-top: 0; }

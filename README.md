@@ -12,6 +12,7 @@ npm start
 
 - `PORT` - port serwera (domyślnie 3000), np. `PORT=4100 npm start`
 - `DATA_DIR` - katalog na bazę `app.db` (domyślnie `./data`, tworzy się sam; jest w `.gitignore`)
+- `CONTENT_DIR` - katalog z treściami (domyślnie `./content`); fiszki czyta z `<CONTENT_DIR>/flashcards/`
 
 Aplikacja nasłuchuje na `0.0.0.0`, a dostęp ma być tylko przez Tailscale (brak logowania - nie wystawiaj jej publicznie).
 
@@ -39,10 +40,39 @@ export default function register({ route, db }) {
 - `db` to `DatabaseSync` z `node:sqlite`. Zmiany w tabelach dopisuj jako nowy element na końcu tablicy `migrations` w `src/db.js` (numer wersji = pozycja w tablicy; starych nie zmieniaj).
 - Nowy ekran to plik `public/screens/<nazwa>.js` z `export default async function render(container, { api })`, a `api(method, path, body)` zwraca JSON. Dopisz nazwę do `ROUTES` w `public/app.js` i link w `public/index.html`.
 
+## Fiszki
+
+Powtórki rozłożone w czasie (uproszczony SM-2, `src/srs.js`), ekran `public/screens/flashcards.js`, API w `src/modules/flashcards.js`. Fiszki ćwiczy się: „Pokaż odpowiedź” (spacja) → ocena „Nie umiem / Trudne / Dobrze / Łatwe” (klawisze 1-4). „Nie umiem” wraca w tej samej sesji po 4 innych kartach. Dziennie wchodzi max 10 nowych kart. Ease mieści się w 1,3-3,0, a odstęp ma sufit 365 dni. Odsłuch to głos przeglądarki (bez zewnętrznych usług); bez obsługi mowy przyciski odsłuchu są ukryte.
+
+### Format treści
+
+Plik `content/flashcards/<kategoria>.json` na kategorię (docelowe: `standup`, `code-review`, `meetings`, `interview`, `technical`):
+
+```json
+{ "category": "standup", "title_pl": "Standup", "description_pl": "krótki opis po polsku",
+  "cards": [ { "id": "standup-001", "term": "blocker", "meaning_pl": "przeszkoda blokująca pracę",
+               "example": "I have no blockers today.", "example_pl": "Dziś nie mam żadnych blokerów.",
+               "note_pl": "opcjonalna uwaga, np. typowy błąd Polaków" } ] }
+```
+
+- Obowiązkowe: `id` (unikalne w całym zbiorze, format `<kategoria>-<numer>`, a `category` = nazwa pliku), `term`, `meaning_pl`, `example` (max 200 znaków, kończy się `.`, `!` lub `?`). Opcjonalne: `example_pl`, `note_pl` (jeśli są, nie mogą być puste).
+- `term` nie może się powtórzyć w całym zbiorze (bez rozróżniania wielkości liter). Nie zmieniaj `id` istniejących kart - pod nim zapisany jest postęp.
+- `test/flashcards-content.test.js` sprawdza wszystkie pliki w `content/flashcards/`. Brak katalogu lub plików nie jest błędem (ekran pokazuje „Brak fiszek”); kategoria z pustą listą `cards` pokazuje się jako „Wkrótce”.
+
+### API w skrócie
+
+- `GET /api/flashcards/categories` → `[{id, title_pl, description_pl, total, new, due, learned}]` (learned = odstęp ≥ 21 dni)
+- `GET /api/flashcards/session?category=<id|all>&limit=20` → `{cards: [...]}`: najpierw zaległe powtórki (najstarsze pierwsze), potem nowe (łącznie max 10 nowych dziennie). Karta ma pełną treść, `isNew` i `previews` (za ile dni wróci przy każdej ocenie).
+- `POST /api/flashcards/review` `{cardId, grade}` (`again|hard|good|easy`) → `{ok, interval_days, due_day, previews}`; zła ocena 400, nieznana karta 404.
+- `GET /api/flashcards/stats` → `{total, seen, learned, dueToday, reviewedToday}`
+- Stan kart: tabela `card_state` (tworzona przez moduł, nie przez `migrations`). Dzień liczony w strefie `TZ` (domyślnie `Europe/Warsaw`).
+- Po każdej ocenie ekran wysyła `POST /api/activity {kind:'flashcard', units:1}` (błąd ignoruje).
+
 ## Układ plików
 
 - `src/server.js` - serwer HTTP: pliki z `public/` i API pod `/api/*`; `createServer({dataDir})`
 - `src/db.js` - baza SQLite i migracje
+- `src/srs.js` - algorytm powtórek (czyste funkcje)
 - `src/content.js` - `loadContent('nazwa')` czyta `content/nazwa.json` (z cache)
 - `src/modules/` - moduły API
 - `content/` - treści nauki jako JSON (np. `flashcards/*.json`, `interview.json`, `exercises.json`, `cv.json`)

@@ -1,0 +1,92 @@
+{
+  "category": "standup",
+  "title_pl": "Standup",
+  "description_pl": "Fiszki testowe: standup",
+  "cards": [
+    {
+      "id": "standup-001",
+      "term": "blocker",
+      "meaning_pl": "znaczenie blocker",
+      "example": "This is blocker.",
+      "example_pl": "To jest blocker.",
+      "note_pl": "uwaga testowa"
+    },
+    {
+      "id": "standup-002",
+      "term": "sync",
+      "meaning_pl": "znaczenie sync",
+      "example": "This is sync.",
+      "example_pl": "To jest sync."
+    },
+    {
+      "id": "standup-003",
+      "term": "ticket",
+      "meaning_pl": "znaczenie ticket",
+      "example": "This is ticket.",
+      "example_pl": "To jest ticket."
+    },
+    {
+      "id": "standup-004",
+      "term": "deploy",
+      "meaning_pl": "znaczenie deploy",
+      "example": "This is deploy.",
+      "example_pl": "To jest deploy."
+    },
+    {
+      "id": "standup-005",
+      "term": "rollback",
+      "meaning_pl": "znaczenie rollback",
+      "example": "This is rollback.",
+      "example_pl": "To jest rollback."
+    },
+    {
+      "id": "standup-006",
+      "term": "patch",
+      "meaning_pl": "znaczenie patch",
+      "example": "This is patch.",
+      "example_pl": "To jest patch."
+    },
+    {
+      "id": "standup-007",
+      "term": "merge",
+      "meaning_pl": "znaczenie merge",
+      "example": "This is merge.",
+      "example_pl": "To jest merge."
+    },
+    {
+      "id": "standup-008",
+      "term": "branch",
+      "meaning_pl": "znaczenie branch",
+      "example": "This is branch.",
+      "example_pl": "To jest branch."
+    },
+    {
+      "id": "standup-009",
+      "term": "commit",
+      "meaning_pl": "znaczenie commit",
+      "example": "This is commit.",
+      "example_pl": "To jest commit."
+    },
+    {
+      "id": "standup-010",
+      "term": "review",
+      "meaning_pl": "znaczenie review",
+      "example": "This is review.",
+      "example_pl": "To jest review."
+    },
+    {
+      "id": "standup-011",
+      "term": "release",
+      "meaning_pl": "znaczenie release",
+      "example": "This is release.",
+      "example_pl": "To jest release."
+    },
+    {
+      "id": "standup-012",
+      "term": "hotfix",
+      "meaning_pl": "znaczenie hotfix",
+      "example": "This is hotfix.",
+      "example_pl": "To jest hotfix."
+    }
+  ]
+}
