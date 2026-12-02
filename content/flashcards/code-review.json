@@ -1,0 +1,279 @@
+{
+  "category": "code-review",
+  "title_pl": "Code review",
+  "description_pl": "Komentarze i reakcje w pull requestach: jak prosić o poprawki, grzecznie krytykować i odpowiadać na uwagi.",
+  "cards": [
+    {
+      "id": "code-review-001",
+      "term": "LGTM",
+      "meaning_pl": "„Looks good to me” — mi się podoba, zatwierdzam",
+      "example": "LGTM! Nice cleanup, I'll approve once CI is green.",
+      "example_pl": "LGTM! Fajne porządki, zatwierdzę, gdy CI będzie zielone.",
+      "note_pl": "Skrót czytamy literami: „el-dżi-ti-em”. Zostawiasz go jako krótki komentarz przy zatwierdzaniu."
+    },
+    {
+      "id": "code-review-002",
+      "term": "nit",
+      "meaning_pl": "drobiazg, uwaga kosmetyczna, która nie blokuje scalenia",
+      "example": "Nit: this variable name could be a bit more descriptive.",
+      "example_pl": "Drobiazg: ta nazwa zmiennej mogłaby być trochę bardziej opisowa.",
+      "note_pl": "Od „nitpick” (czepianie się). Piszesz „nit:” na początku komentarza, żeby autor wiedział, że nie musi tego poprawiać."
+    },
+    {
+      "id": "code-review-003",
+      "term": "could you add a test for",
+      "meaning_pl": "czy mógłbyś dodać test dla… (grzeczna prośba)",
+      "example": "Could you add a test for the empty-list case?",
+      "example_pl": "Czy mógłbyś dodać test dla przypadku pustej listy?",
+      "note_pl": "Po „test for” podajesz to, co testujemy. „Could you” jest grzeczniejsze niż samo „Add a test”."
+    },
+    {
+      "id": "code-review-004",
+      "term": "this might break",
+      "meaning_pl": "to może coś zepsuć (ostrożne ostrzeżenie)",
+      "example": "This might break older clients that don't send the version header.",
+      "example_pl": "To może zepsuć działanie starszych klientów, które nie wysyłają nagłówka z wersją.",
+      "note_pl": "Opisujesz ryzyko, a nie oskarżasz autora. „Might” jest łagodniejsze niż „will”. Odmiana: break, broke, broken."
+    },
+    {
+      "id": "code-review-005",
+      "term": "consider extracting",
+      "meaning_pl": "rozważ wydzielenie (np. do osobnej funkcji)",
+      "example": "Consider extracting this logic into a helper function.",
+      "example_pl": "Rozważ wydzielenie tej logiki do osobnej funkcji pomocniczej.",
+      "note_pl": "Po „consider” czasownik z końcówką -ing: „consider extracting”, nie „consider to extract”."
+    },
+    {
+      "id": "code-review-006",
+      "term": "approve",
+      "meaning_pl": "zatwierdzić pull request (zielone światło na scalenie)",
+      "example": "I'll approve the PR as soon as the comments are addressed.",
+      "example_pl": "Zatwierdzę PR, gdy tylko uwagi zostaną uwzględnione.",
+      "note_pl": "Bez przyimka: „approve the PR”. „Approve of” znaczy „pochwalać”. Rzeczownik: „approval”."
+    },
+    {
+      "id": "code-review-007",
+      "term": "request changes",
+      "meaning_pl": "poprosić o poprawki (recenzja z zastrzeżeniami)",
+      "example": "I'm requesting changes because the input validation is missing.",
+      "example_pl": "Proszę o poprawki, bo brakuje walidacji danych wejściowych.",
+      "note_pl": "W GitHubie to przycisk „Request changes”: blokuje scalenie, dopóki autor nie poprawi. Zawsze podaj konkretny powód."
+    },
+    {
+      "id": "code-review-008",
+      "term": "rebase",
+      "meaning_pl": "przenieść gałąź na nowszą bazę (zmienić jej punkt wyjścia)",
+      "example": "Please rebase your branch onto main before we merge.",
+      "example_pl": "Zrób proszę rebase swojej gałęzi na main, zanim scalimy.",
+      "note_pl": "Czasownik i rzeczownik. Mówimy „rebase onto main”. Przeszłość: „rebased”. W polskim IT często „zrebase'ować”."
+    },
+    {
+      "id": "code-review-009",
+      "term": "squash",
+      "meaning_pl": "zlać kilka commitów w jeden",
+      "example": "Please squash the commits so the history stays clean.",
+      "example_pl": "Zlej proszę commity w jeden, żeby historia została czysta.",
+      "note_pl": "W GitHubie opcja „Squash and merge”. Wymowa: /skwɒʃ/ (UK) lub /skwɑːʃ/ (US)."
+    },
+    {
+      "id": "code-review-010",
+      "term": "merge conflict",
+      "meaning_pl": "konflikt scalania (te same linie zmieniono w dwóch gałęziach)",
+      "example": "I have a merge conflict in package.json after the rebase.",
+      "example_pl": "Mam konflikt scalania w package.json po rebase.",
+      "note_pl": "Konflikt się „rozwiązuje”: „resolve a merge conflict”. To brzmi naturalniej niż „solve”."
+    },
+    {
+      "id": "code-review-011",
+      "term": "refactor",
+      "meaning_pl": "przepisać kod bez zmiany jego działania",
+      "example": "Let's refactor this function; it's doing too many things at once.",
+      "example_pl": "Zrefaktoryzujmy tę funkcję, bo robi za dużo rzeczy naraz.",
+      "note_pl": "Czasownik i rzeczownik („a refactor”). Wymowa czasownika: /riːˈfæktə/. Odpowiednik polskiego „refaktoryzować”."
+    },
+    {
+      "id": "code-review-012",
+      "term": "scope creep",
+      "meaning_pl": "pełzający zakres: stopniowe dokładanie zmian poza planem",
+      "example": "This PR has some scope creep; let's move the unrelated fixes elsewhere.",
+      "example_pl": "W tym PR-ze zakres trochę się rozrósł; przenieśmy niezwiązane poprawki gdzie indziej.",
+      "note_pl": "Rzeczownik niepoliczalny, bez „a”. „Creep” czytamy /kriːp/."
+    },
+    {
+      "id": "code-review-013",
+      "term": "follow-up PR",
+      "meaning_pl": "kolejny PR z dalszymi poprawkami",
+      "example": "I'll fix the naming in a follow-up PR to keep this one small.",
+      "example_pl": "Nazwy poprawię w kolejnym PR-ze, żeby ten został mały.",
+      "note_pl": "Jako przymiotnik z łącznikiem: „a follow-up PR”. Jako czasownik bez łącznika: „follow up on this”."
+    },
+    {
+      "id": "code-review-014",
+      "term": "address a comment",
+      "meaning_pl": "uwzględnić uwagę z recenzji (poprawić kod lub odpowiedzieć)",
+      "example": "I addressed all your comments and pushed the changes.",
+      "example_pl": "Uwzględniłem wszystkie twoje uwagi i wypchnąłem zmiany.",
+      "note_pl": "Fałszywy przyjaciel: „address” nie znaczy tu „adresować”, tylko „zająć się uwagą”. Pisownia „addressed”: dwa „d”, dwa „s”."
+    },
+    {
+      "id": "code-review-015",
+      "term": "PTAL",
+      "meaning_pl": "„please take another look” — spójrz proszę jeszcze raz",
+      "example": "I've updated the error handling. PTAL when you have a moment.",
+      "example_pl": "Poprawiłem obsługę błędów. Spójrz jeszcze raz, gdy znajdziesz chwilę.",
+      "note_pl": "Autor pisze to po wprowadzeniu poprawek. Nie każdy zna ten skrót, więc w razie wątpliwości napisz pełne zdanie."
+    },
+    {
+      "id": "code-review-016",
+      "term": "could you clarify",
+      "meaning_pl": "czy mógłbyś wyjaśnić (grzeczne pytanie o szczegóły)",
+      "example": "Could you clarify why we need this extra check here?",
+      "example_pl": "Czy mógłbyś wyjaśnić, po co nam tu ta dodatkowa kontrola?",
+      "note_pl": "Grzeczniejsze niż „Why did you do this?”, które może zabrzmieć jak zarzut."
+    },
+    {
+      "id": "code-review-017",
+      "term": "I'm not sure about",
+      "meaning_pl": "nie jestem pewien co do… (łagodne wyrażenie wątpliwości)",
+      "example": "I'm not sure about this approach; could we talk it through?",
+      "example_pl": "Nie jestem pewien tego podejścia; moglibyśmy to omówić?",
+      "note_pl": "Po „sure about” rzeczownik lub forma z -ing. W recenzji brzmi łagodniej niż „This is wrong”."
+    },
+    {
+      "id": "code-review-018",
+      "term": "have you considered",
+      "meaning_pl": "czy rozważałeś… (grzeczna sugestia alternatywy)",
+      "example": "Have you considered splitting this PR into two smaller ones?",
+      "example_pl": "Czy rozważałeś podzielenie tego PR-a na dwa mniejsze?",
+      "note_pl": "Present Perfect, bo pytasz o to, co autor już mógł przemyśleć. Po „considered” forma z -ing, nie „to”."
+    },
+    {
+      "id": "code-review-019",
+      "term": "what do you think about",
+      "meaning_pl": "co sądzisz o… (sugestia w formie pytania)",
+      "example": "What do you think about moving this into a separate module?",
+      "example_pl": "Co sądzisz o przeniesieniu tego do osobnego modułu?",
+      "note_pl": "Po „about” forma z -ing. Pytanie zmiękcza sugestię, bo autor nie czuje się zmuszony."
+    },
+    {
+      "id": "code-review-020",
+      "term": "good catch",
+      "meaning_pl": "dobrze zauważone (reakcja na wytknięty błąd)",
+      "example": "Good catch! I forgot to handle the null case.",
+      "example_pl": "Dobrze zauważone! Zapomniałem obsłużyć przypadek null.",
+      "note_pl": "Mówisz to, gdy ktoś wychwyci twój błąd, i przyznajesz mu rację bez wstydu. Możesz też pochwalić kogoś: „Good catch, Anna!”."
+    },
+    {
+      "id": "code-review-021",
+      "term": "it would be great if",
+      "meaning_pl": "byłoby świetnie, gdyby… (grzeczna prośba)",
+      "example": "It would be great if we could add a short comment here.",
+      "example_pl": "Byłoby świetnie, gdybyśmy mogli dodać tu krótki komentarz.",
+      "note_pl": "Po „if” czas przeszły („could”, „added”), nie „will”. Brzmi łagodniej niż „Add a comment”."
+    },
+    {
+      "id": "code-review-022",
+      "term": "non-blocking",
+      "meaning_pl": "nieblokujące (uwaga, której nie trzeba poprawiać przed scaleniem)",
+      "example": "Non-blocking: we could rename this method in a later PR.",
+      "example_pl": "Nieblokujące: moglibyśmy zmienić nazwę tej metody w późniejszym PR-ze.",
+      "note_pl": "Przeciwieństwo: „blocking”. Piszesz to na początku komentarza, żeby autor wiedział, czy musi go poprawić przed scaleniem."
+    },
+    {
+      "id": "code-review-023",
+      "term": "cherry-pick",
+      "meaning_pl": "przenieść jeden wybrany commit do innej gałęzi",
+      "example": "I'll cherry-pick this fix onto the release branch.",
+      "example_pl": "Przeniosę tę poprawkę na gałąź wydania.",
+      "note_pl": "Dosłownie „zrywać wiśnie”: wybierasz tylko niektóre commity. Mówimy „cherry-pick onto a branch”."
+    },
+    {
+      "id": "code-review-024",
+      "term": "force push",
+      "meaning_pl": "wymusić wypchnięcie zmian i nadpisać historię na serwerze",
+      "example": "I force-pushed after the rebase, so please pull the branch again.",
+      "example_pl": "Zrobiłem force push po rebase, więc pobierz gałąź jeszcze raz.",
+      "note_pl": "Czasownik z łącznikiem: „force-push” (przeszłość „force-pushed”), rzeczownik: „a force push”. Uważaj na wspólnych gałęziach."
+    },
+    {
+      "id": "code-review-025",
+      "term": "draft PR",
+      "meaning_pl": "wstępny PR, jeszcze niegotowy do recenzji",
+      "example": "I opened a draft PR so you can see the direction early.",
+      "example_pl": "Otworzyłem wstępny PR, żebyś wcześnie zobaczył kierunek zmian.",
+      "note_pl": "PR się „otwiera”: „open a PR” (nie „make” ani „do”). „Draft” znaczy tu „szkic”."
+    },
+    {
+      "id": "code-review-026",
+      "term": "resolve a conversation",
+      "meaning_pl": "oznaczyć wątek komentarzy jako rozwiązany",
+      "example": "I'll resolve the conversation once you've checked my fix.",
+      "example_pl": "Oznaczę wątek jako rozwiązany, gdy sprawdzisz moją poprawkę.",
+      "note_pl": "W GitHubie przycisk „Resolve conversation”. Wątek komentarzy nazywamy „conversation” lub „thread”."
+    },
+    {
+      "id": "code-review-027",
+      "term": "edge case",
+      "meaning_pl": "przypadek brzegowy, nietypowa sytuacja na granicy działania",
+      "example": "Have you tested the edge case where the list is empty?",
+      "example_pl": "Czy przetestowałeś przypadek brzegowy, gdy lista jest pusta?",
+      "note_pl": "Wymowa: „edge” = /edʒ/ („edż”). To dosłownie „przypadek na krawędzi”."
+    },
+    {
+      "id": "code-review-028",
+      "term": "breaking change",
+      "meaning_pl": "zmiana niekompatybilna wstecz (psuje istniejący kod)",
+      "example": "This is a breaking change, so we need to bump the major version.",
+      "example_pl": "To zmiana niekompatybilna wstecz, więc musimy podnieść wersję główną.",
+      "note_pl": "Oznaczasz ją wyraźnie w opisie PR-a. W wersjonowaniu semantycznym oznacza zmianę numeru MAJOR."
+    },
+    {
+      "id": "code-review-029",
+      "term": "dead code",
+      "meaning_pl": "martwy kod (nieużywany, do usunięcia)",
+      "example": "You can remove this dead code; nothing calls it anymore.",
+      "example_pl": "Możesz usunąć ten martwy kod; nic go już nie wywołuje.",
+      "note_pl": "Rzeczownik niepoliczalny: „dead code”, bez „a” i bez „s”."
+    },
+    {
+      "id": "code-review-030",
+      "term": "magic number",
+      "meaning_pl": "magiczna liczba (liczba bez nazwy, niezrozumiała bez kontekstu)",
+      "example": "Please replace this magic number with a named constant.",
+      "example_pl": "Zamień proszę tę magiczną liczbę na nazwaną stałą.",
+      "note_pl": "Po polsku też mówi się „magiczna liczba”, więc kalka jest tu poprawna. Typowa uwaga w recenzji kodu."
+    },
+    {
+      "id": "code-review-031",
+      "term": "I'm not a big fan of",
+      "meaning_pl": "nie przepadam za… (łagodna krytyka)",
+      "example": "I'm not a big fan of these names, but they're consistent with the rest of the code.",
+      "example_pl": "Nie przepadam za tymi nazwami, ale są spójne z resztą kodu.",
+      "note_pl": "Brzmi łagodniej niż „I don't like” albo „This is bad”. Po „fan of” rzeczownik lub forma z -ing."
+    },
+    {
+      "id": "code-review-032",
+      "term": "out of scope",
+      "meaning_pl": "poza zakresem (tego zadania lub PR-a)",
+      "example": "That's out of scope for this PR, so let's open a separate ticket.",
+      "example_pl": "To wykracza poza zakres tego PR-a, więc założymy osobne zgłoszenie.",
+      "note_pl": "Przeciwieństwo: „in scope”. To grzeczny sposób, by nie dokładać zmian do PR-a."
+    },
+    {
+      "id": "code-review-033",
+      "term": "revert",
+      "meaning_pl": "cofnąć zmianę (zwykle commit lub PR)",
+      "example": "We had to revert the PR because it broke the build.",
+      "example_pl": "Musieliśmy cofnąć ten PR, bo zepsuł build.",
+      "note_pl": "Czasownik i rzeczownik: „to revert”, „a revert”. Nie mylić z „return” (wrócić, zwrócić)."
+    },
+    {
+      "id": "code-review-034",
+      "term": "typo",
+      "meaning_pl": "literówka",
+      "example": "I found a typo in the error message and fixed it in the next commit.",
+      "example_pl": "Znalazłem literówkę w komunikacie błędu i poprawiłem ją w następnym commicie.",
+      "note_pl": "Wymowa: /ˈtaɪpəʊ/ („tajpoł”). Mówimy „a typo in something” (przyimek „in”)."
+    }
+  ]
+}
