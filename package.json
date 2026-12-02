@@ -1,0 +1,13 @@
+{
+  "name": "english-for-devs",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Nauka angielskiego dla programisty (B1-B2) szukającego pracy w IT",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning src/server.js",
+    "test": "node --disable-warning=ExperimentalWarning --test",
+    "icons": "node scripts/make-icons.js"
+  }
+}

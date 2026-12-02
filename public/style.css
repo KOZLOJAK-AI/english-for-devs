@@ -1,0 +1,58 @@
+:root {
+  --bg: #f8fafc; --surface: #ffffff; --text: #0f172a; --muted: #64748b;
+  --border: #e2e8f0; --accent: #2563eb; --accent-text: #ffffff;
+  --nav-h: 4rem; --side-w: 14rem;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1220; --surface: #111a2e; --text: #e2e8f0; --muted: #94a3b8;
+    --border: #22304a; --accent: #60a5fa; --accent-text: #0b1220;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--text);
+  font: 1.0625rem/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+main {
+  max-width: 48rem; margin: 0 auto; outline: none;
+  padding: 1rem calc(1rem + env(safe-area-inset-right)) calc(var(--nav-h) + 1.5rem + env(safe-area-inset-bottom)) calc(1rem + env(safe-area-inset-left));
+}
+h1 { font-size: 1.6rem; margin: .5rem 0 1rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: .9rem; padding: 1rem; }
+.muted { color: var(--muted); }
+button, .btn {
+  min-height: 3rem; padding: .6rem 1.2rem; font: inherit; font-weight: 600; cursor: pointer;
+  border: 0; border-radius: .8rem; background: var(--accent); color: var(--accent-text);
+}
+button.secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Telefon: dolny pasek */
+#nav {
+  position: fixed; z-index: 10; left: 0; right: 0; bottom: 0;
+  display: flex; background: var(--surface); border-top: 1px solid var(--border);
+  padding-bottom: env(safe-area-inset-bottom);
+}
+#nav .brand { display: none; }
+#nav a {
+  flex: 1; min-height: var(--nav-h); display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: .1rem; font-size: .8rem; color: var(--muted); text-decoration: none;
+}
+#nav a span { font-size: 1.4rem; line-height: 1; }
+#nav a[aria-current="page"] { color: var(--accent); font-weight: 700; }
+
+/* Komputer: pasek boczny */
+@media (min-width: 48rem) {
+  body { padding-left: var(--side-w); }
+  main { padding: 2rem; }
+  #nav {
+    top: 0; right: auto; bottom: 0; width: var(--side-w); flex-direction: column; gap: .25rem;
+    border-top: 0; border-right: 1px solid var(--border); padding: 1rem .75rem;
+  }
+  #nav .brand { display: block; font-weight: 800; font-size: 1.15rem; padding: .25rem .75rem 1rem; }
+  #nav a { flex: 0 0 auto; min-height: 3rem; flex-direction: row; justify-content: flex-start; gap: .75rem; padding: 0 .75rem; font-size: 1rem; border-radius: .7rem; }
+  #nav a[aria-current="page"] { background: color-mix(in srgb, var(--accent) 14%, transparent); }
+}
