@@ -89,7 +89,9 @@ Plik `content/exercises.json` (ścieżka z `CONTENT_DIR`; brak pliku = brak ćwi
 ```
 
 - Typy: `standup`, `code-review`, `pr-description`, `email`, `slack`. `id` ma format `<typ>-<3 cyfry>` i jest unikalne; nie zmieniaj istniejących `id` (pod nimi zapisane są odpowiedzi). `difficulty` to 1-3.
-- `key_phrases` (3-6) muszą występować w `model_answer` (bez rozróżniania wielkości liter; `...` w zwrocie to wieloznacznik). `mistakes_pl` (2-4): `pattern` jest używany z flagą `i`, musi pasować do `wrong`, a nie pasować do `right` ani do `model_answer`.
+- `key_phrases` (3-6) muszą występować w `model_answer` (bez rozróżniania wielkości liter; `...` w zwrocie to wieloznacznik). Na ekranie zwrot jest „użyty”, gdy jego fragmenty (między `...`) występują w tekście użytkownika jako kolejne słowa, z tolerancją odmiany (-s/-ed/-ing) i skrótów (`I'm` = `I am`); kod w `public/screens/work-match.js`.
+- `mistakes_pl` (2-4): `pattern` jest opcjonalny i ma dawać **zero fałszywych alarmów** na poprawnej angielszczyźnie. Jeśli nie ma pewności, że jest precyzyjny, usuń go (objaśnienie zostaje). Używany z flagą `i`. Wymaga pola `ok` (1-3 poprawne zdania, których wzorzec nie może złapać). Musi pasować do `wrong` i nie pasować do `right`, do `ok` ani do żadnego wzorca z całego zbioru.
+- `kind` w błędzie: `"error"` (domyślnie, ekran pisze „Możliwy błąd”, „Lepiej:”) albo `"style"` (wskazówka o tonie lub naturalności, ekran pisze „Uwaga”, „Naturalniej:”).
 - `test/work-content.test.js` sprawdza wszystkie te reguły.
 
 ### API w skrócie

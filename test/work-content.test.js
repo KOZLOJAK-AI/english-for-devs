@@ -61,16 +61,38 @@ test('3-6 key_phrases, każdy występuje w model_answer (reguła: fragmenty bez 
   }
 });
 
-test('2-4 mistakes_pl; pattern pasuje do wrong, nie pasuje do right ani do model_answer (flaga i, jak na ekranie)', () => {
+test('2-4 mistakes_pl; kind to error|style (brak = error)', () => {
   for (const x of exercises) {
     assert.ok(x.mistakes_pl.length >= 2 && x.mistakes_pl.length <= 4, `${x.id}: liczba mistakes_pl`);
     for (const m of x.mistakes_pl) {
       assert.ok(filled(m.wrong) && filled(m.right) && filled(m.why_pl), `${x.id}: puste pole błędu`);
+      assert.ok(m.kind === undefined || ['error', 'style'].includes(m.kind), `${x.id}: zły kind`);
+    }
+  }
+});
+
+// Wzorzec ma dawać ZERO fałszywych alarmów: każdy pattern wymaga 1-3 poprawnych zdań `ok`, których nie wolno mu złapać.
+// Flaga i jak na ekranie. Pasuje do wrong; nie pasuje do right, do ok ani do wzorca (model_answer).
+test('pattern: pasuje do wrong; nie pasuje do right, ok ani model_answer; ok to 1-3 zdań', () => {
+  for (const x of exercises) {
+    for (const m of x.mistakes_pl) {
       if (m.pattern === undefined) continue;
       const re = new RegExp(m.pattern, 'i'); // kompiluje się
+      assert.ok(Array.isArray(m.ok) && m.ok.length >= 1 && m.ok.length <= 3 && m.ok.every(filled), `${x.id}: pattern ${m.pattern} wymaga ok (1-3 zdania)`);
       assert.ok(re.test(m.wrong), `${x.id}: pattern ${m.pattern} nie pasuje do wrong „${m.wrong}”`);
       assert.ok(!re.test(m.right), `${x.id}: pattern ${m.pattern} pasuje do right „${m.right}”`);
       assert.ok(!re.test(x.model_answer), `${x.id}: pattern ${m.pattern} pasuje do wzorca`);
+      for (const ok of m.ok) assert.ok(!re.test(ok), `${x.id}: pattern ${m.pattern} łapie poprawne zdanie „${ok}”`);
+    }
+  }
+});
+
+test('żaden pattern nie łapie poprawnych zdań z całego zbioru (ok, right, model_answer)', () => {
+  const good = exercises.flatMap((x) => [x.model_answer, ...x.mistakes_pl.flatMap((m) => [m.right, ...(m.ok || [])])]);
+  for (const x of exercises) {
+    for (const m of x.mistakes_pl.filter((y) => y.pattern)) {
+      const re = new RegExp(m.pattern, 'i');
+      for (const g of good) assert.ok(!re.test(g), `${x.id}: pattern ${m.pattern} łapie „${g.slice(0, 60)}”`);
     }
   }
 });

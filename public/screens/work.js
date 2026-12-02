@@ -1,5 +1,7 @@
 // Ekran „Codzienna praca”: ćwiczenia pisania (standup, code review, opis PR, mail, Slack).
 // Stan (wybrany typ, otwarte ćwiczenie) trzymamy tutaj, bo router nie obsługuje podścieżek.
+import { usedPhrase } from './work-match.js';
+
 const store = {
   get: (k) => { try { return localStorage.getItem(k); } catch { return null; } },
   set: (k, v) => { try { localStorage.setItem(k, v); } catch { /* tryb prywatny */ } },
@@ -39,30 +41,19 @@ export function findMistakes(text, mistakes) {
   return out;
 }
 
+// kind: "style" = wskazówka o tonie/naturalności (nie błąd gramatyczny); brak pola = błąd
+const isStyle = (m) => m.kind === 'style';
+
 function highlighted(text, ranges) {
   const nodes = [];
   let pos = 0;
   for (const r of ranges) {
     if (r.start > pos) nodes.push(text.slice(pos, r.start));
-    nodes.push(el('mark', { class: 'wk-mark', title: `Możliwy błąd: ${r.m.why_pl}` }, text.slice(r.start, r.end)));
+    nodes.push(el('mark', { class: 'wk-mark', title: `${isStyle(r.m) ? 'Uwaga' : 'Możliwy błąd'}: ${r.m.why_pl}` }, text.slice(r.start, r.end)));
     pos = r.end;
   }
   if (pos < text.length) nodes.push(text.slice(pos));
   return nodes;
-}
-
-// --- Przybliżone dopasowanie zwrotu: słowa kluczowe (bez krótkich i pospolitych) sprowadzone do rdzenia ---
-const STOP = new Set(['the', 'and', 'for', 'you', 'your', 'with', 'that', 'this', 'are', 'was', 'but', 'not', 'can', 'has', 'had', 'its', 'our', 'any', 'all', 'out', 'one', 'about', 'into', 'from', 'would', 'could']);
-const stem = (w) => {
-  const s = w.replace(/(ing|ers|er|ed|es|s)$/, '');
-  return s.length >= 3 ? s : w;
-};
-const words = (t) => (t.toLowerCase().replaceAll('’', "'").match(/[a-z0-9]+(?:'[a-z]+)?/g) || []).map((w) => w.replace(/'.*$/, ''));
-export function usedPhrase(phrase, userText) {
-  const keys = [...new Set(words(phrase.replace(/\.\.\.|…/g, ' ')).filter((w) => w.length >= 3 && !STOP.has(w)).map(stem))];
-  if (!keys.length) return userText.toLowerCase().includes(phrase.toLowerCase().replace(/\.\.\.|…/g, '').trim());
-  const have = new Set(words(userText).map(stem));
-  return keys.filter((k) => have.has(k)).length >= Math.ceil(keys.length * 0.6);
 }
 
 async function copyText(text) {
@@ -214,7 +205,7 @@ export default async function render(container, { api }) {
           el('h3', { id: 'wk-mine-h' }, 'Twoja wersja'),
           el('div', { class: 'wk-text', lang: 'en' }, highlighted(text, ranges)),
           hits.length
-            ? el('ul', { class: 'wk-hits' }, hits.map((m) => el('li', {}, el('b', {}, 'Możliwy błąd: '), `${m.why_pl} Lepiej: `, el('i', { lang: 'en' }, m.right))))
+            ? el('ul', { class: 'wk-hits' }, hits.map((m) => el('li', {}, el('b', {}, isStyle(m) ? 'Uwaga: ' : 'Możliwy błąd: '), `${m.why_pl} ${isStyle(m) ? 'Naturalniej' : 'Lepiej'}: `, el('i', { lang: 'en' }, m.right))))
             : el('p', { class: 'muted' }, 'Nie znalazłem typowych błędów z tego ćwiczenia. Sprawdź jeszcze wzorzec i zwroty poniżej.')),
         el('section', { class: 'card', 'aria-labelledby': 'wk-model-h' },
           el('h3', { id: 'wk-model-h' }, 'Wzorzec'),
@@ -231,8 +222,8 @@ export default async function render(container, { api }) {
       el('section', { 'aria-labelledby': 'wk-mist-h' },
         el('h3', { id: 'wk-mist-h' }, 'Typowe błędy Polaków'),
         el('ul', { class: 'wk-mistakes' }, (x.mistakes_pl || []).map((m) => el('li', { class: 'card' },
-          el('p', { lang: 'en' }, el('span', { class: 'wk-bad' }, '✗ '), m.wrong),
-          el('p', { lang: 'en' }, el('span', { class: 'wk-good' }, '✓ '), m.right),
+          el('p', { lang: 'en' }, el('span', { class: 'wk-bad' }, isStyle(m) ? '△ mniej naturalnie: ' : '✗ źle: '), m.wrong),
+          el('p', { lang: 'en' }, el('span', { class: 'wk-good' }, isStyle(m) ? '✓ naturalniej: ' : '✓ dobrze: '), m.right),
           el('p', { class: 'muted' }, m.why_pl))))),
       el('div', { class: 'wk-actions' },
         copyBtn,

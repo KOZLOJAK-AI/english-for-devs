@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { findMistakes, usedPhrase } from '../public/screens/work.js'; // czyste funkcje ekranu (bez DOM)
+import { findMistakes } from '../public/screens/work.js'; // czyste funkcje ekranu (bez DOM)
+import { usedPhrase } from '../public/screens/work-match.js';
 
 const { exercises } = JSON.parse(readFileSync(path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'content', 'exercises.json'), 'utf8'));
 
@@ -31,9 +32,27 @@ test('zły wzorzec regex jest pomijany, nakładające się zakresy nie dublują 
   assert.equal(r.length, 1);
 });
 
-test('zwroty: odmiana słów i wieloznacznik „...”, brak zwrotu = nie użyty', () => {
-  assert.ok(usedPhrase("I'm blocked on...", 'I am blocked on the deploy'));
-  assert.ok(usedPhrase("I'm still waiting for...", 'Still waiting for review'));
-  assert.ok(!usedPhrase("I'm blocked on...", 'Everything is fine today'));
-  assert.ok(!usedPhrase('Could we discuss', ''));
+test('zwroty: kolejne słowa, odmiana i skróty tolerowane, „...” to wieloznacznik', () => {
+  assert.ok(usedPhrase("I'm blocked on...", 'I am blocked on the deploy.'));
+  assert.ok(usedPhrase("I'm still waiting for...", "I'm still waiting for DevOps"));
+  assert.ok(usedPhrase('Reviewed Tom\'s PR', 'Yesterday I reviewed Tom PR and merged it'));
+  assert.ok(usedPhrase('Fixed the flaky', 'I FIXED the flaky tests'));
+  assert.ok(usedPhrase('have been getting', 'accounts have been getting errors'));
+  assert.ok(usedPhrase('Would... work for you?', 'Would 3 pm work for you'));
+  assert.ok(usedPhrase('it\'s going to slip by...', 'It is going to slip by two days'));
+});
+
+test('zwroty: pojedyncze słowo z frazy nie wystarcza (no luck / as well / or do we need)', () => {
+  assert.ok(!usedPhrase('no luck', 'I had luck with the cache'));
+  assert.ok(usedPhrase('no luck', 'No luck so far.'));
+  assert.ok(!usedPhrase('as well', 'It works well in production'));
+  assert.ok(usedPhrase('as well', 'It works in production as well.'));
+  assert.ok(!usedPhrase('or do we need', 'We need the header'));
+  assert.ok(!usedPhrase('could someone help me with', 'someone could help'));
+});
+
+test('zwroty: fragmenty w kolejności; brak lub pusty tekst = nie użyty', () => {
+  assert.ok(!usedPhrase('Would... work for you?', 'work for you, would 3 pm'));
+  assert.ok(!usedPhrase("I'm blocked on...", ''));
+  assert.ok(!usedPhrase('', 'anything'));
 });
