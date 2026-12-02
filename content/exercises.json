@@ -24,7 +24,7 @@
       ],
       "mistakes_pl": [
         { "wrong": "Yesterday I have finished the endpoint.", "right": "Yesterday I finished the endpoint.", "why_pl": "Przy „yesterday” (konkretny moment w przeszłości) używamy Past Simple, nie Present Perfect. Po polsku nie mamy tej różnicy, więc łatwo ją pomylić.", "pattern": "\\byesterday,? i have\\b" },
-        { "wrong": "I'm waiting for DevOps since two days.", "right": "I've been waiting for DevOps for two days.", "why_pl": "Czynność trwa do teraz, więc potrzebny jest Present Perfect Continuous. „Since” podaje punkt startu („since Monday”), a okres to „for two days”.", "pattern": "\\bwaiting\\b[^.]*\\bsince\\b" },
+        { "wrong": "I'm waiting for DevOps since two days.", "right": "I've been waiting for DevOps for two days.", "why_pl": "Czynność trwa do teraz, więc potrzebny jest Present Perfect Continuous. „Since” podaje punkt startu („since Monday”), a okres to „for two days”.", "pattern": "\\b(?:'m|am|is|are) (?:still )?waiting\\b[^.]*\\bsince\\b" },
         { "wrong": "I need an access to staging.", "right": "I need access to staging.", "why_pl": "„Access” jest niepoliczalne, więc nie ma przed nim „a/an” ani liczby mnogiej.", "pattern": "\\ban access\\b" }
       ]
     },
@@ -63,7 +63,7 @@
         { "phrase": "in the meantime", "meaning_pl": "w międzyczasie" },
         { "phrase": "My current estimate is...", "meaning_pl": "mój aktualny szacunek to..." },
         { "phrase": "I'll know more once...", "meaning_pl": "będę wiedział więcej, gdy..." },
-        { "phrase": "I've opened a ticket with...", "meaning_pl": "zgłosiłem zgłoszenie (ticket) do..." },
+        { "phrase": "I've opened a ticket with...", "meaning_pl": "założyłem zgłoszenie (ticket) u..." },
         { "phrase": "confirm that Thursday works", "meaning_pl": "potwierdzić, że czwartek pasuje" }
       ],
       "mistakes_pl": [
@@ -79,7 +79,7 @@
       "difficulty": 2,
       "scenario_pl": "Zespół pracuje w kilku strefach czasowych, więc standup piszesz w wątku na Slacku w trzech punktach: Yesterday, Today, Blockers. Wczoraj naprawiłeś niestabilny test (zależał od zegara systemowego) i zrobiłeś review PR-a Toma. Dziś zaczynasz migrację tabeli orders i chcesz poprosić Annę o pair programming przy skrypcie wdrożeniowym. Bloker: brak, ale od 14:00 do 16:00 będziesz offline z powodu wizyty u lekarza.",
       "context": "",
-      "model_answer": "*Yesterday*\n- Fixed the flaky `OrderServiceTest` (it depended on the system clock).\n- Reviewed Tom's PR for the new search filter.\n\n*Today*\n- Start the database migration for the `orders` table.\n- Pair with Anna on the deployment script, if she has time.\n\n*Blockers*\n- None. FYI, I'll be offline from 2 to 4 pm for a doctor's appointment.",
+      "model_answer": "*Yesterday*\n- Fixed the flaky `OrderServiceTest` (it depended on the system clock).\n- Reviewed Tom's PR for the new search filter.\n\n*Today*\n- Start the database migration for the `orders` table.\n- Pair with Anna on the deployment script, if she has time.\n\n*Blockers*\n- None. FYI, I'll be offline from 2 to 4 pm CET for a doctor's appointment.",
       "key_phrases": [
         { "phrase": "Fixed the flaky", "meaning_pl": "naprawiłem niestabilny (raz przechodzący, raz nie) test" },
         { "phrase": "Reviewed Tom's PR", "meaning_pl": "zrobiłem review PR-a Toma (w standupie często pomija się „I”)" },
@@ -90,7 +90,7 @@
       ],
       "mistakes_pl": [
         { "wrong": "Yesterday I made a review of Tom's PR.", "right": "Yesterday I reviewed Tom's PR.", "why_pl": "Po polsku „zrobić review”, ale po angielsku „review” to czasownik: „I reviewed”. Konstrukcja „make a review” brzmi nienaturalnie.", "pattern": "\\b(made|make|making|did|do|doing) (a|the) (code )?review\\b" },
-        { "wrong": "I will have a visit at the doctor from 2 to 4 pm.", "right": "I have a doctor's appointment from 2 to 4 pm.", "why_pl": "Wizyta u lekarza to „a doctor's appointment”. „Visit” używamy raczej dla odwiedzin u kogoś lub miejsca.", "pattern": "\\bvisit (at|to|with) (the|a) doctor\\b" },
+        { "wrong": "I will have a visit at the doctor from 2 to 4 pm.", "right": "I have a doctor's appointment from 2 to 4 pm CET.", "why_pl": "Wizyta u lekarza to „a doctor's appointment”. „Visit” używamy raczej dla odwiedzin u kogoś lub miejsca.", "pattern": "\\bvisit (at|to|with) (the|a) doctor\\b" },
         { "wrong": "I fixed flaky test.", "right": "I fixed the flaky test.", "why_pl": "Przed policzalnym rzeczownikiem w liczbie pojedynczej potrzebny jest przedimek („the” przy konkretnym teście). W skrótowych statusach można pominąć „I”, ale nie przedimek, gdy piszemy pełne zdanie.", "pattern": "\\bfixed flaky\\b" }
       ]
     },
@@ -166,7 +166,7 @@
       "title_pl": "Odpowiedź na krytykę własnego kodu",
       "difficulty": 3,
       "scenario_pl": "Tom skomentował Twoją pętlę ponawiania żądań (retry) i pyta, dlaczego nie użyłeś gotowej biblioteki. Masz częściowo rację (nie chciałeś dokładać zależności dla kilkunastu linii), ale zauważasz, że Tom ma rację co do braku limitu prób. Odpisz uprzejmie: podziękuj, wyjaśnij swoją decyzję, przyznaj rację w jednym punkcie (dodasz limit prób i test), zaproponuj kompromis i zapytaj, czy to mu odpowiada.",
-      "context": "Tom's comment on `retry()`:\n\"This retry loop looks a bit hand-rolled to me. Any reason we're not using `p-retry`? I'd rather not maintain our own backoff logic.\"",
+      "context": "Tom's comment on `retry()`:\n\"This retry loop looks a bit hand-rolled to me. Any reason we're not using `p-retry`? I'd rather not maintain our own backoff logic. Also, it looks like it never stops retrying.\"",
       "model_answer": "Thanks for the feedback, Tom. I considered `p-retry`, but I didn't want to add a new dependency for about 15 lines of code, and we only retry in one place. That said, you're right that the loop has no maximum number of attempts, which is a real problem. I'll add a limit and a unit test for the backoff in this PR. If we end up needing retries in more places, I'm happy to switch to a library then. Does that sound reasonable?",
       "key_phrases": [
         { "phrase": "Thanks for the feedback", "meaning_pl": "dzięki za uwagi (feedback jest niepoliczalne)" },
@@ -245,7 +245,7 @@
       "mistakes_pl": [
         { "wrong": "Title: Refactoring of order validation", "right": "Title: Extract order validation into OrderValidator", "why_pl": "Tytuł PR zaczynamy od czasownika w trybie rozkazującym („Extract”, „Move”, „Simplify”) i mówimy, co konkretnie zrobiono, a nie tylko „refactoring”.", "pattern": "\\btitle:\\s*(refactored|refactoring)\\b" },
         { "wrong": "I tested the coupon path by hands.", "right": "I tested the coupon path manually.", "why_pl": "Po polsku „ręcznie”, po angielsku „manually” albo „by hand” (liczba pojedyncza).", "pattern": "\\bby hands\\b" },
-        { "wrong": "Users can see other error message.", "right": "Users may see a different error message.", "why_pl": "Polskie „inny” to „a different”. „Other” wymaga zwykle „the other” albo liczby mnogiej („other messages”).", "pattern": "\\b(see|get|receive|show) (an? )?other\\b" }
+        { "wrong": "Users can see other error message.", "right": "Users may see a different error message.", "why_pl": "Polskie „inny” to „a different”. „Other” wymaga zwykle „the other” albo liczby mnogiej („other messages”).", "pattern": "\\bother (error )?message\\b" }
       ]
     },
     {
@@ -266,7 +266,7 @@
       ],
       "mistakes_pl": [
         { "wrong": "Accounts with more than 50k rows are getting 504 since the last release.", "right": "Accounts with more than 50k rows have been getting a 504 error since the last release.", "why_pl": "Z „since” (od momentu) potrzebny jest Present Perfect („have been getting”), a nie Present Simple/Continuous. Po polsku mówimy „dostają od wydania”, więc czas się nie zmienia.", "pattern": "\\b(is|are|am) (getting|failing|having|receiving)\\b[^.]*\\bsince\\b" },
-        { "wrong": "This is a temporally solution.", "right": "This is a temporary workaround.", "why_pl": "„Temporary” (tymczasowy) jest przymiotnikiem i przysłówkiem „temporarily”. „Temporally” znaczy „czasowo, w odniesieniu do czasu” i jest rzadkie.", "pattern": "\\btemporally\\b" },
+        { "wrong": "This is a temporally solution.", "right": "This is a temporary workaround.", "why_pl": "„Temporary” to przymiotnik (tymczasowy), a przysłówek to „temporarily”. „Temporally” znaczy „w odniesieniu do czasu” i jest rzadkie.", "pattern": "\\btemporally\\b" },
         { "wrong": "The real fix will be in other ticket.", "right": "The real fix will be in a separate ticket.", "why_pl": "Polskie „w osobnym zadaniu” to „in a separate ticket”. „Other ticket” bez przedimka jest błędne, a „separate” lepiej oddaje sens.", "pattern": "\\b(in|by) other (ticket|pr)\\b" }
       ]
     },
@@ -277,7 +277,7 @@
       "difficulty": 2,
       "scenario_pl": "Pracujesz jako kontraktor. Moduł raportowy miał być gotowy w piątek, ale klient dostarczył dane testowe z kilkudniowym opóźnieniem. Napisz formalny mail do Ms Carter (project manager po stronie klienta): poproś o przesunięcie terminu na środę, wyjaśnij powód, zaznacz, że samo programowanie jest skończone, zaproponuj plan (w piątek krótki raport postępu) i podziękuj za zrozumienie.",
       "context": "From: Helen Carter\nSubject: Reporting module - delivery on Friday?\n\nHi, just checking that the reporting module is still on track for Friday. We have a demo for the board on Thursday of next week.",
-      "model_answer": "Subject: Request to move the delivery date of the reporting module\n\nDear Ms Carter,\n\nThank you for checking in. I'm writing to ask for a short extension on the reporting module, from this Friday to next Wednesday.\n\nThe reason is that we received the test data from your team on Tuesday instead of last Friday, so the integration tests could only start this week. The development itself is finished and on track.\n\nIf we deliver on Wednesday, you will still have a full day before the board demo on Thursday to review the module. In the meantime, I will send you a short progress update on Friday so that you can see the current state.\n\nThank you for your understanding. Please let me know if this plan works for you, or if you would prefer to discuss it on a call.\n\nKind regards,\n[Your name]",
+      "model_answer": "Subject: Request to move the delivery date of the reporting module\n\nDear Ms Carter,\n\nThank you for checking in. I'm writing to ask for a short extension on the reporting module, from this Friday to next Wednesday.\n\nThe reason is that we received the test data from your team on Tuesday instead of last Friday, so the integration tests could only start this week. The development itself is finished.\n\nIf we deliver on Wednesday, you will still have a full day before the board demo on Thursday to review the module. In the meantime, I will send you a short progress update on Friday so that you can see the current state.\n\nThank you for your understanding. Please let me know if this plan works for you, or if you would prefer to discuss it on a call.\n\nKind regards,\n[Your name]",
       "key_phrases": [
         { "phrase": "Thank you for checking in", "meaning_pl": "dziękuję za zapytanie / za sprawdzenie, jak idzie" },
         { "phrase": "I'm writing to ask for", "meaning_pl": "piszę z prośbą o... (formalne otwarcie)" },
@@ -299,7 +299,7 @@
       "difficulty": 2,
       "scenario_pl": "Dwa tygodnie temu miałeś drugą rozmowę na stanowisko Backend Developer. Rekruterka Sarah obiecała odpowiedź w ciągu tygodnia, ale nic nie dostałeś. Napisz uprzejmy, krótki mail z prośbą o informację o statusie: nawiąż do rozmowy, nie naciskaj, podkreśl zainteresowanie i delikatnie wspomnij, że bierzesz udział w innym procesie rekrutacyjnym, więc przydałaby się orientacyjna data decyzji.",
       "context": "Sarah's last email (two weeks ago):\n\"Thanks again for your time today, it was great talking to you. We'll get back to you within a week with next steps. Best, Sarah (Talent Acquisition)\"",
-      "model_answer": "Subject: Following up: Backend Developer interview\n\nHi Sarah,\n\nI hope you're doing well. I wanted to follow up on my second interview for the Backend Developer position, which took place two weeks ago. You mentioned that I would hear back within a week, so I wanted to check whether there is any update on the process.\n\nI'm still very interested in the role and would be happy to provide any additional information if needed. I should also mention that I'm interviewing with another company as well, so it would be helpful to know roughly when to expect a decision.\n\nThank you for your time, and I look forward to hearing from you.\n\nBest regards,\n[Your name]",
+      "model_answer": "Subject: Following up: Backend Developer interview\n\nHi Sarah,\n\nI hope you're doing well. I wanted to follow up on my second interview for the Backend Developer position, which took place two weeks ago. You mentioned that I would hear back within a week, so I wanted to check whether there is any update on the process.\n\nI'm still very interested in the role and would be happy to provide any additional information if needed. I should mention that I'm also interviewing with another company, so it would be helpful to know roughly when to expect a decision.\n\nThank you for your time, and I look forward to hearing from you.\n\nBest regards,\n[Your name]",
       "key_phrases": [
         { "phrase": "I wanted to follow up on", "meaning_pl": "chciałem nawiązać do... / dopytać w sprawie..." },
         { "phrase": "hear back", "meaning_pl": "dostać odpowiedź (zwrotną)" },
@@ -332,7 +332,7 @@
       ],
       "mistakes_pl": [
         { "wrong": "Today in the morning the payments did not work.", "right": "This morning payments did not work.", "why_pl": "Polskie „dzisiaj rano” to po angielsku „this morning”. Konstrukcja „today in the morning” to kalka.", "pattern": "\\btoday in the morning\\b|\\bin the morning today\\b" },
-        { "wrong": "The reason of the outage was a wrong setting.", "right": "The cause of the outage was an incorrect setting.", "why_pl": "Po „reason” stawiamy „for” („the reason for the outage”). Polskie „przyczyna czego” to po angielsku „the cause of”. „Wrong” opisuje coś niezgodnego z prawdą, a ustawienie jest „incorrect”.", "pattern": "\\breason of\\b" },
+        { "wrong": "The reason of the outage was a wrong setting.", "right": "The cause of the outage was an incorrect setting.", "why_pl": "Po „reason” stawiamy „for” („the reason for the outage”). Polskie „przyczyna czego” to po angielsku „the cause of”.", "pattern": "\\breason of\\b" },
         { "wrong": "We are sorry for inconvenience.", "right": "We apologize for the inconvenience.", "why_pl": "Przed „inconvenience” potrzebny jest przedimek („the inconvenience”) albo „any”. Polskie „przepraszamy za niedogodności” nie ma przedimka.", "pattern": "\\b(sorry|apologi[sz]e|apologies) for inconvenience\\b" },
         { "wrong": "Actually the service works normally.", "right": "The service is working normally again.", "why_pl": "„Actually” to „właściwie, tak naprawdę”, a nie „aktualnie”. Polskie „aktualnie” to „currently” albo „at the moment”.", "pattern": "\\bactually (the|all|everything|it)\\b" }
       ]
@@ -344,7 +344,7 @@
       "difficulty": 2,
       "scenario_pl": "Twój manager Mark prosi, żebyś w tym sprincie przejął jeszcze integrację z systemem raportowym, bo produkt twierdzi, że to pilne. Masz pełny sprint, a Twoje zadania (praca nad koszykiem) są potrzebne na wydanie 14. dnia miesiąca. Napisz mail: odmów grzecznie, wyjaśnij powód (ryzyko dla wydania), zaproponuj dwie opcje (przesunąć jedno z Twoich zadań na następny sprint albo zająć się integracją od początku następnego) i zaproponuj krótką rozmowę.",
       "context": "Mark's message:\n\"Hi, could you also take the reporting integration this sprint? Product says it's urgent. Thanks!\"",
-      "model_answer": "Subject: Re: Reporting integration\n\nHi Mark,\n\nThanks for thinking of me for this. Unfortunately, I won't be able to take it on this sprint. I'm fully committed to the checkout work that is due for the release on the 14th, and adding another task would put that release at risk.\n\nI'd be happy to help in one of two ways. If the reporting integration is more urgent, we could move one of my current tasks to the next sprint, and I would start on the integration right away. Otherwise, I can pick it up at the beginning of the next sprint.\n\nCould we discuss which option works better for the team? I'm free for a quick call this afternoon.\n\nBest,\n[Your name]",
+      "model_answer": "Subject: Re: Reporting integration\n\nHi Mark,\n\nThanks for thinking of me for this. Unfortunately, I won't be able to take it on in this sprint. I'm fully committed to the checkout work that is due for the release on the 14th, and adding another task would put that release at risk.\n\nI'd be happy to help in one of two ways. If the reporting integration is more urgent, we could move one of my current tasks to the next sprint, and I would start on the integration right away. Otherwise, I can pick it up at the beginning of the next sprint.\n\nCould we discuss which option works better for the team? I'm free for a quick call this afternoon.\n\nBest,\n[Your name]",
       "key_phrases": [
         { "phrase": "Thanks for thinking of me", "meaning_pl": "dzięki, że o mnie pomyślałeś (miłe otwarcie przed odmową)" },
         { "phrase": "I won't be able to take it on", "meaning_pl": "nie będę w stanie się tego podjąć" },
@@ -367,7 +367,7 @@
       "difficulty": 1,
       "scenario_pl": "Piszesz na kanale #backend-help. Test integracyjny `creates an order` przechodzi u Ciebie lokalnie, ale na CI kończy się timeoutem. Siedzisz nad tym od godziny, próbowałeś ponownie uruchomić job i wyczyścić cache, bez skutku. Napisz krótką, nieformalną wiadomość z prośbą o pomoc: co widzisz, co już sprawdziłeś, jaka jest Twoja hipoteza.",
       "context": "FAIL  tests/orders.test.js\n  ✕ creates an order (5012 ms)\n  thrown: \"Exceeded timeout of 5000 ms for a test.\"",
-      "model_answer": "Hey all, could someone help me with a failing test? `creates an order` passes on my machine but times out on CI (`Exceeded timeout of 5000 ms`). I've been stuck on this for about an hour. I've already tried re-running the job and clearing the CI cache, but no luck. I think it might be something with the database container, but I'm not sure. Has anyone seen this before? Thanks! 🙏",
+      "model_answer": "Hey all, could someone help me with a failing test? `creates an order` passes on my machine but times out on CI (`Exceeded timeout of 5000 ms`). I've been stuck on this for about an hour. I've already tried re-running the job and clearing the CI cache, but no luck. I think it might be something to do with the database container, but I'm not sure. Has anyone seen this before? Thanks! 🙏",
       "key_phrases": [
         { "phrase": "could someone help me with", "meaning_pl": "czy ktoś mógłby mi pomóc z..." },
         { "phrase": "passes on my machine", "meaning_pl": "przechodzi u mnie (lokalnie)" },
@@ -423,7 +423,7 @@
       "mistakes_pl": [
         { "wrong": "10 doesn't fit me, I have a meeting.", "right": "10 doesn't work for me, I have a meeting.", "why_pl": "Polskie „nie pasuje mi” nie tłumaczy się przez „fit me”. Terminy „work for me”, ubrania „fit me”.", "pattern": "\\b(doesn'?t|does not|not) fit me\\b" },
         { "wrong": "Let's make a meeting at 3 pm.", "right": "Let's schedule a quick call at 3 pm.", "why_pl": "Polskie „zrobić spotkanie” to po angielsku „schedule / set up a meeting” (albo „have a meeting”), nie „make”.", "pattern": "\\bmake (a |the )?meeting\\b" },
-        { "wrong": "OK, I'm agree with 11:30.", "right": "OK, I agree with 11:30.", "why_pl": "„Agree” jest czasownikiem, więc nie używamy przed nim „am/is/are”. Po polsku „jestem zgodny” brzmi dziwnie, a po angielsku to błąd.", "pattern": "\\bi(?:'m| am) agree\\b" }
+        { "wrong": "OK, I'm agree with 11:30.", "right": "OK, 11:30 works for me.", "why_pl": "„Agree” to czasownik (jak „zgadzam się”), więc nie dodajemy przed nim „am/is/are”. Poprawnie: „I agree”. Przy ustalaniu godziny najnaturalniej brzmi „11:30 works for me”.", "pattern": "\\bi(?:'m| am) agree\\b" }
       ]
     },
     {
@@ -433,7 +433,7 @@
       "difficulty": 2,
       "scenario_pl": "Tom pomógł Ci rozwiązać problem z CORS (ustawienie nagłówka w proxy deweloperskim). Podziękuj nieformalnie i zadaj krótkie pytanie uzupełniające: czy proxy jest tylko lokalne, czy ten sam nagłówek trzeba ustawić też na stagingu i produkcji, i gdzie to się tam konfiguruje (może w Terraformie).",
       "context": "Tom: \"Try setting `Access-Control-Allow-Origin` in the dev proxy config, not in the app. That should fix it locally.\"",
-      "model_answer": "Thanks a lot, Tom, that fixed it! Quick follow-up: is the dev proxy only for local development, or do we need the same header on staging and production as well? And if so, where do we configure it there? I'm not sure whether that's in our Terraform setup.",
+      "model_answer": "Thanks a lot, Tom, that fixed it! Quick follow-up: is the dev proxy only for local development, or do we need the same header in staging and production as well? And if so, where do we configure it there? I'm not sure whether that's in our Terraform setup.",
       "key_phrases": [
         { "phrase": "Thanks a lot", "meaning_pl": "wielkie dzięki" },
         { "phrase": "that fixed it", "meaning_pl": "to naprawiło problem" },
@@ -444,8 +444,8 @@
       ],
       "mistakes_pl": [
         { "wrong": "Thanks for help!", "right": "Thanks for the help!", "why_pl": "Po „thanks for” potrzebny jest przedimek: „the help” (konkretna pomoc, którą ktoś Ci dał) albo „your help”.", "pattern": "\\bthanks for help\\b" },
-        { "wrong": "I'm not sure if it works also on production.", "right": "I'm not sure whether it works on production as well.", "why_pl": "Polskie „działa też” po angielsku zwykle trafia na koniec zdania jako „as well” albo „too”. „Also” stawiamy przed czasownikiem lub orzeczeniem, a nie po „works”.", "pattern": "\\bworks? also\\b" },
-        { "wrong": "I'm not sure, whether it works on production.", "right": "I'm not sure whether it works on production.", "why_pl": "Po polsku przed „czy/że/jak” stawiamy przecinek, po angielsku zwykle nie. Przecinka przed „whether/if/how” w takim zdaniu nie ma.", "pattern": "\\b(sure|know|wonder), (if|whether|how|what|where|why)\\b" }
+        { "wrong": "I'm not sure if it works also in production.", "right": "I'm not sure whether it works in production as well.", "why_pl": "Polskie „działa też” po angielsku zwykle trafia na koniec zdania jako „as well” albo „too”. „Also” stawiamy przed czasownikiem lub orzeczeniem, a nie po „works”.", "pattern": "\\bworks? also\\b" },
+        { "wrong": "I'm not sure, whether it works in production.", "right": "I'm not sure whether it works in production.", "why_pl": "Po polsku przed „czy/że/jak” stawiamy przecinek, po angielsku zwykle nie. Przecinka przed „whether/if/how” w takim zdaniu nie ma.", "pattern": "\\b(sure|know|wonder), (if|whether|how|what|where|why)\\b" }
       ]
     }
   ]

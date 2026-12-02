@@ -154,6 +154,7 @@ export default async function render(container, { api }) {
       api('GET', `/api/work/attempts/${encodeURIComponent(x.id)}`).then((a) => { if (!ta.value) { ta.value = a.answer; upd(); } }).catch(() => {});
     }
 
+    const revealBtn = el('button', { type: 'button', onclick: reveal }, 'Pokaż wzorzec');
     const heading = el('h2', { tabindex: '-1', class: 'wk-step' }, 'Krok 1 z 2: Zadanie');
     const back = el('button', { type: 'button', class: 'secondary', onclick: showList, 'aria-label': 'Wróć do listy ćwiczeń' }, '← Lista');
     container.replaceChildren(el('div', { class: 'wk-view' },
@@ -168,11 +169,12 @@ export default async function render(container, { api }) {
       ta,
       el('div', { class: 'wk-row' }, wc, el('span', { class: 'muted' }, 'Szkic zapisuje się sam.')),
       err,
-      el('div', { class: 'wk-actions' }, el('button', { type: 'button', onclick: reveal }, 'Pokaż wzorzec')),
+      el('div', { class: 'wk-actions' }, revealBtn),
       status));
     heading.focus();
 
     async function reveal() {
+      if (revealBtn.disabled) return; // podwójne kliknięcie nie może zapisać dwa razy
       const text = ta.value;
       if (!text.trim()) {
         err.textContent = 'Najpierw wpisz własną wersję, potem pokażę wzorzec.';
@@ -180,6 +182,7 @@ export default async function render(container, { api }) {
         return;
       }
       err.textContent = '';
+      revealBtn.disabled = true;
       let saveError = '';
       try { await api('PUT', `/api/work/attempts/${encodeURIComponent(x.id)}`, { answer: text }); store.del(draftKey(x.id)); } catch (e) { saveError = e.message; }
       api('POST', '/api/activity', { kind: 'work', units: 1 }).catch(() => {}); // błąd ignorujemy
