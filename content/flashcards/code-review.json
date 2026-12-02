@@ -7,8 +7,8 @@
       "id": "code-review-001",
       "term": "LGTM",
       "meaning_pl": "„Looks good to me” — mi się podoba, zatwierdzam",
-      "example": "LGTM! Nice cleanup. I'll approve once CI is green.",
-      "example_pl": "LGTM! Fajne porządki, zatwierdzę, gdy CI będzie zielone.",
+      "example": "LGTM! Nice cleanup. Feel free to merge once CI is green.",
+      "example_pl": "LGTM! Fajne porządki. Możesz scalić, gdy CI będzie zielone.",
       "note_pl": "Skrót czytamy literami: „el-dżi-ti-em”. Zostawiasz go jako krótki komentarz przy zatwierdzaniu."
     },
     {
@@ -17,7 +17,7 @@
       "meaning_pl": "drobiazg, uwaga kosmetyczna, która nie blokuje scalenia",
       "example": "Nit: this variable name could be a bit more descriptive.",
       "example_pl": "Drobiazg: ta nazwa zmiennej mogłaby być trochę bardziej opisowa.",
-      "note_pl": "Od „nitpick” (czepianie się). Piszesz „nit:” na początku komentarza, żeby autor wiedział, że nie musi tego poprawiać."
+      "note_pl": "Od „nitpick” (czepianie się). Piszesz „nit:” na początku komentarza przy kosmetyce; „non-blocking” używasz przy ważniejszej uwadze, którą można zrobić później."
     },
     {
       "id": "code-review-003",
@@ -57,7 +57,7 @@
       "meaning_pl": "poprosić o poprawki (recenzja z zastrzeżeniami)",
       "example": "I'm requesting changes because the input validation is missing.",
       "example_pl": "Proszę o poprawki, bo brakuje walidacji danych wejściowych.",
-      "note_pl": "W GitHubie to przycisk „Request changes”: blokuje scalenie, dopóki autor nie poprawi. Zawsze podaj konkretny powód."
+      "note_pl": "W GitHubie przycisk „Request changes”; przy ochronie gałęzi blokuje scalenie, dopóki recenzent nie zatwierdzi ponownie. Zawsze podaj konkretny powód."
     },
     {
       "id": "code-review-008",
@@ -70,9 +70,9 @@
     {
       "id": "code-review-009",
       "term": "squash",
-      "meaning_pl": "zlać kilka commitów w jeden",
+      "meaning_pl": "połączyć kilka commitów w jeden (często: „zsquashować”)",
       "example": "Please squash the commits so the history stays clean.",
-      "example_pl": "Zlej proszę commity w jeden, żeby historia została czysta.",
+      "example_pl": "Połącz proszę commity w jeden, żeby historia została czysta.",
       "note_pl": "W GitHubie opcja „Squash and merge”. Wymowa: /skwɒʃ/ (UK) lub /skwɑːʃ/ (US)."
     },
     {
@@ -86,7 +86,7 @@
     {
       "id": "code-review-011",
       "term": "refactor",
-      "meaning_pl": "przepisać kod bez zmiany jego działania",
+      "meaning_pl": "uporządkować, przebudować kod bez zmiany jego działania",
       "example": "Let's refactor this function; it's doing too many things at once.",
       "example_pl": "Zrefaktoryzujmy tę funkcję, bo robi za dużo rzeczy naraz.",
       "note_pl": "Czasownik i rzeczownik („a refactor”). Wymowa czasownika: /riːˈfæktə/. Odpowiednik polskiego „refaktoryzować”."
@@ -169,15 +169,15 @@
       "meaning_pl": "byłoby świetnie, gdyby… (grzeczna prośba)",
       "example": "It would be great if we could add a short comment here.",
       "example_pl": "Byłoby świetnie, gdybyśmy mogli dodać tu krótki komentarz.",
-      "note_pl": "Po „if” czas przeszły („could”, „added”), nie „will”. Brzmi łagodniej niż „Add a comment”."
+      "note_pl": "Po „it would be great if” używamy „could” + czasownik, nie „will”. Brzmi łagodniej niż „Add a comment”."
     },
     {
       "id": "code-review-022",
       "term": "non-blocking",
-      "meaning_pl": "nieblokujące (uwaga, której nie trzeba poprawiać przed scaleniem)",
+      "meaning_pl": "nieblokujące (uwaga, którą można zrobić później)",
       "example": "Non-blocking: we could rename this method in a later PR.",
       "example_pl": "Nieblokujące: moglibyśmy zmienić nazwę tej metody w późniejszym PR-ze.",
-      "note_pl": "Przeciwieństwo: „blocking”. Piszesz to na początku komentarza, żeby autor wiedział, czy musi go poprawić przed scaleniem."
+      "note_pl": "Przeciwieństwo: „blocking”. Używasz tego przy ważniejszej uwadze, którą można zrobić później; „nit” to drobna kosmetyka."
     },
     {
       "id": "code-review-023",
@@ -191,9 +191,9 @@
       "id": "code-review-024",
       "term": "force push",
       "meaning_pl": "wymusić wypchnięcie zmian i nadpisać historię na serwerze",
-      "example": "I force-pushed after the rebase, so please pull the branch again.",
-      "example_pl": "Zrobiłem force push po rebase, więc pobierz gałąź jeszcze raz.",
-      "note_pl": "Czasownik z łącznikiem: „force-push” (przeszłość „force-pushed”), rzeczownik: „a force push”. Uważaj na wspólnych gałęziach."
+      "example": "I force-pushed after the rebase, so please fetch the branch again and reset your local copy.",
+      "example_pl": "Zrobiłem force push po rebase, więc pobierz gałąź jeszcze raz i zresetuj swoją lokalną kopię.",
+      "note_pl": "Czasownik z łącznikiem: „force-push”, rzeczownik: „a force push”. Po cudzym force push zwykły „pull” robi bałagan w historii. Uważaj na wspólnych gałęziach."
     },
     {
       "id": "code-review-025",
@@ -215,8 +215,8 @@
       "id": "code-review-027",
       "term": "edge case",
       "meaning_pl": "przypadek brzegowy, nietypowa sytuacja na granicy działania",
-      "example": "Have you tested the edge case where the list is empty?",
-      "example_pl": "Czy przetestowałeś przypadek brzegowy, gdy lista jest pusta?",
+      "example": "Have you tested the edge case where the user has no permissions?",
+      "example_pl": "Czy przetestowałeś przypadek brzegowy, gdy użytkownik nie ma uprawnień?",
       "note_pl": "Wymowa: „edge” = /edʒ/ („edż”). To dosłownie „przypadek na krawędzi”."
     },
     {
@@ -274,6 +274,46 @@
       "example": "I found a typo in the error message and fixed it in the next commit.",
       "example_pl": "Znalazłem literówkę w komunikacie błędu i poprawiłem ją w następnym commicie.",
       "note_pl": "Wymowa: /ˈtaɪpəʊ/ („tajpoł”). Mówimy „a typo in something” (przyimek „in”)."
+    },
+    {
+      "id": "code-review-035",
+      "term": "ship it",
+      "meaning_pl": "wdrażaj to, pora wypuścić (nieformalne zatwierdzenie)",
+      "example": "Ship it! The tests pass and the change looks safe.",
+      "example_pl": "Wypuszczamy! Testy przechodzą, a zmiana wygląda bezpiecznie.",
+      "note_pl": "Bardzo nieformalne, mocniejsze niż „LGTM”. Używaj w zespole, który tak mówi."
+    },
+    {
+      "id": "code-review-036",
+      "term": "thanks for catching that",
+      "meaning_pl": "dzięki, że to zauważyłeś",
+      "example": "Thanks for catching that; I'll fix it right away.",
+      "example_pl": "Dzięki, że to zauważyłeś; zaraz to poprawię.",
+      "note_pl": "Autor dziękuje recenzentowi za wychwycony błąd. „Catch” = zauważyć. Podobne: „Good catch!”."
+    },
+    {
+      "id": "code-review-037",
+      "term": "approved with comments",
+      "meaning_pl": "zatwierdzone z uwagami (można scalić po drobnych poprawkach)",
+      "example": "I approved it with comments, so please fix the nits before merging.",
+      "example_pl": "Zatwierdziłem z uwagami, więc popraw drobiazgi przed scaleniem.",
+      "note_pl": "Recenzent ufa, że autor poprawi uwagi bez kolejnej rundy. Używaj, gdy uwagi są małe."
+    },
+    {
+      "id": "code-review-038",
+      "term": "I'll take another look",
+      "meaning_pl": "przyjrzę się temu jeszcze raz",
+      "example": "Thanks for the changes. I'll take another look this afternoon.",
+      "example_pl": "Dzięki za poprawki. Przyjrzę się temu jeszcze raz po południu.",
+      "note_pl": "„Take a look” = rzucić okiem. Po „take another look” zwykle „at” + rzecz: „take another look at the tests”."
+    },
+    {
+      "id": "code-review-039",
+      "term": "could you add more context",
+      "meaning_pl": "czy mógłbyś dodać więcej kontekstu (do opisu zmiany)",
+      "example": "Could you add more context to the PR description?",
+      "example_pl": "Czy mógłbyś dodać więcej kontekstu do opisu PR-a?",
+      "note_pl": "„Context” nie ma liczby mnogiej. Pytasz grzecznie, bo autor sam wie najlepiej, po co zrobił zmianę."
     }
   ]
 }
