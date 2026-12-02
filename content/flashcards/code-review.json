@@ -7,7 +7,7 @@
       "id": "code-review-001",
       "term": "LGTM",
       "meaning_pl": "„Looks good to me” — mi się podoba, zatwierdzam",
-      "example": "LGTM! Nice cleanup, I'll approve once CI is green.",
+      "example": "LGTM! Nice cleanup. I'll approve once CI is green.",
       "example_pl": "LGTM! Fajne porządki, zatwierdzę, gdy CI będzie zielone.",
       "note_pl": "Skrót czytamy literami: „el-dżi-ti-em”. Zostawiasz go jako krótki komentarz przy zatwierdzaniu."
     },
@@ -32,7 +32,7 @@
       "term": "this might break",
       "meaning_pl": "to może coś zepsuć (ostrożne ostrzeżenie)",
       "example": "This might break older clients that don't send the version header.",
-      "example_pl": "To może zepsuć działanie starszych klientów, które nie wysyłają nagłówka z wersją.",
+      "example_pl": "To może zepsuć działanie starszych wersji klienta, które nie wysyłają nagłówka z wersją.",
       "note_pl": "Opisujesz ryzyko, a nie oskarżasz autora. „Might” jest łagodniejsze niż „will”. Odmiana: break, broke, broken."
     },
     {
@@ -201,7 +201,7 @@
       "meaning_pl": "wstępny PR, jeszcze niegotowy do recenzji",
       "example": "I opened a draft PR so you can see the direction early.",
       "example_pl": "Otworzyłem wstępny PR, żebyś wcześnie zobaczył kierunek zmian.",
-      "note_pl": "PR się „otwiera”: „open a PR” (nie „make” ani „do”). „Draft” znaczy tu „szkic”."
+      "note_pl": "PR najczęściej „otwieramy”: „open a PR” (też „create” lub „raise a PR”). „Draft” znaczy tu „szkic”."
     },
     {
       "id": "code-review-026",

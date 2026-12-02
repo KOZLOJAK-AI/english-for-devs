@@ -17,7 +17,7 @@
       "meaning_pl": "skończyłem, domknąłem (zadanie)",
       "example": "I wrapped up the login bug yesterday and merged the fix.",
       "example_pl": "Wczoraj domknąłem błąd z logowaniem i scaliłem poprawkę.",
-      "note_pl": "Czasownik złożony „wrap up” (nie „wrap off”). W przeszłości: „wrapped up”."
+      "note_pl": "Czasownik złożony „wrap up” = dokończyć. Zwykle mówimy „wrap up something” albo „wrap something up”."
     },
     {
       "id": "standup-003",
@@ -56,7 +56,7 @@
       "term": "on track",
       "meaning_pl": "zgodnie z planem, bez opóźnień",
       "example": "The release is on track for Friday.",
-      "example_pl": "Wydanie idzie zgodnie z planem na piątek.",
+      "example_pl": "Piątkowe wydanie idzie zgodnie z planem.",
       "note_pl": "Przyimek „on”, nie „in”: „on track”. Przeciwieństwo: „off track”."
     },
     {
@@ -143,7 +143,7 @@
       "term": "work in progress",
       "meaning_pl": "praca w toku, coś jeszcze niegotowego (WIP)",
       "example": "The dashboard is still a work in progress, so don't judge the styling yet.",
-      "example_pl": "Dashboard jest jeszcze w toku, więc nie oceniajcie jeszcze wyglądu.",
+      "example_pl": "Dashboard jest jeszcze w toku, więc nie oceniajcie na razie wyglądu.",
       "note_pl": "Skrót „WIP” (np. „WIP: add search”). Poprawnie „work in progress”, nie „work in process”."
     },
     {
@@ -168,7 +168,7 @@
       "meaning_pl": "przed terminem, szybciej niż planowano",
       "example": "We're ahead of schedule on the API work, so we can start testing early.",
       "example_pl": "Z pracą nad API jesteśmy przed czasem, więc możemy zacząć testy wcześniej.",
-      "note_pl": "Przyimek „ahead of”, nie „before of”. Przeciwieństwo: „behind schedule”."
+      "note_pl": "Przeciwieństwo: „behind schedule”. Podobnie: „ahead of time” = wcześniej, z wyprzedzeniem."
     },
     {
       "id": "standup-022",
