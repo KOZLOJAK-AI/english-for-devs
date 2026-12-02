@@ -7,3 +7,8 @@
 - Wybór: bez logowania i bez AI w wersji 1; dostęp tylko przez Tailscale; GitHub Actions uruchamia wyłącznie testy, bez sekretów i publikacji.
 - Dlaczego: tak zdecydował właściciel w prośbie; repo jest publiczne, więc w repo nie mogą się znaleźć żadne dane osobiste ani klucze.
 - Kto: właściciel. Da się cofnąć: tak
+
+## 2026-12-02 Zasady licznika dni z rzędu
+- Wybór: cel dzienny liczony w „jednostkach" (jedna powtórzona fiszka lub jedno ćwiczenie), domyślnie 10; dzień liczony w strefie Europe/Warsaw; seria nie ginie, dopóki trwa dzień, w którym cel jeszcze można zaliczyć; zmiana celu nie zmienia historii.
+- Dlaczego: prosta zasada, którą łatwo zrozumieć i która nie karze za późną porę dnia.
+- Kto: kierownik. Da się cofnąć: tak

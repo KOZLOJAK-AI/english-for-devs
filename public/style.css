@@ -56,3 +56,36 @@ button.secondary { background: var(--surface); color: var(--text); border: 1px s
   #nav a { flex: 0 0 auto; min-height: 3rem; flex-direction: row; justify-content: flex-start; gap: .75rem; padding: 0 .75rem; font-size: 1rem; border-radius: .7rem; }
   #nav a[aria-current="page"] { background: color-mix(in srgb, var(--accent) 14%, transparent); }
 }
+
+/* Ekran Start */
+h2 { font-size: 1.15rem; margin: 1.25rem 0 .5rem; }
+.card h2 { margin-top: 0; }
+.card + .card, .card + form, form + h2 { margin-top: 1rem; }
+.today { display: flex; align-items: center; gap: 1.25rem; flex-wrap: wrap; }
+.today h2 { margin-bottom: .25rem; }
+.today p { margin: .25rem 0; }
+.ring {
+  --pct: 0; flex: none; width: 8.5rem; height: 8.5rem; border-radius: 50%; display: grid; place-items: center;
+  background: conic-gradient(var(--accent) calc(var(--pct) * 1%), var(--border) 0);
+}
+.ring > div { width: 6.7rem; height: 6.7rem; border-radius: 50%; background: var(--surface); display: grid; place-items: center; text-align: center; font-size: 1rem; }
+.ring strong { font-size: 2rem; line-height: 1; }
+.today.done { border-color: var(--accent); }
+.today .msg { font-weight: 600; }
+.streak { font-size: 1.1rem; }
+.chart { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(7, 1fr); gap: .4rem; height: 8rem; }
+.chart li { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; min-width: 0; }
+.chart .bar { width: 100%; max-width: 2.2rem; min-height: 3px; background: var(--border); border-radius: .3rem .3rem 0 0; }
+.chart .bar.ok { background: var(--accent); }
+.chart .val { font-size: .8rem; font-weight: 600; }
+.chart .day { font-size: .75rem; color: var(--muted); }
+.goal { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+.goal label { flex: 1 1 100%; font-weight: 600; }
+.goal input { width: 6rem; min-height: 3rem; padding: 0 .75rem; font: inherit; color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .8rem; }
+.goal .err { flex: 1 1 100%; margin: 0; color: #dc2626; }
+.goal .err:empty { display: none; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr)); gap: .75rem; }
+.tile { display: flex; flex-direction: column; gap: .15rem; text-decoration: none; color: inherit; }
+.tile > span:first-child { font-size: 1.8rem; line-height: 1.2; }
+.tile .muted { font-size: .92rem; }
+.tile:hover { border-color: var(--accent); }
