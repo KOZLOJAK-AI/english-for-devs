@@ -7,3 +7,8 @@
 - Wybór: bez logowania i bez AI w wersji 1; dostęp tylko przez Tailscale; GitHub Actions uruchamia wyłącznie testy, bez sekretów i publikacji.
 - Dlaczego: tak zdecydował właściciel w prośbie; repo jest publiczne, więc w repo nie mogą się znaleźć żadne dane osobiste ani klucze.
 - Kto: właściciel. Da się cofnąć: tak
+
+## 2026-12-02 Algorytm powtórek fiszek
+- Wybór: własna, uproszczona wersja SM-2 (cztery oceny, odstępy w dniach, max 10 nowych kart dziennie), odsłuch przez głos przeglądarki.
+- Dlaczego: sprawdzona metoda powtórek rozłożonych w czasie, bez zewnętrznych usług i bibliotek; limit nowych kart chroni przed zalewem powtórek.
+- Kto: kierownik. Da się cofnąć: tak (stan kart w jednej tabeli)
