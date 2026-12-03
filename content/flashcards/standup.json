@@ -280,7 +280,7 @@
       "meaning_pl": "dziś zamierzam… (plan na dzień)",
       "example": "Today I'm going to write tests for the new endpoint.",
       "example_pl": "Dziś napiszę testy do nowego endpointu.",
-      "note_pl": "„Be going to” = zaplanowałem to już wcześniej; „will” pasuje do decyzji podjętej w tej chwili."
+      "note_pl": "„Be going to” = zaplanowałem to już wcześniej; „will” pasuje do decyzji podjętej w tej chwili. W standupie oba warianty są naturalne."
     },
     {
       "id": "standup-036",

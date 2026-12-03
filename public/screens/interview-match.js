@@ -14,6 +14,7 @@ const IRREGULAR = {
   went: 'go', gone: 'go', goes: 'go', does: 'do', built: 'build', became: 'become', made: 'make', took: 'take', taken: 'take', wrote: 'write', written: 'write',
   found: 'find', told: 'tell', chose: 'choose', chosen: 'choose', gave: 'give', given: 'give', saw: 'see', seen: 'see', thought: 'think',
   led: 'lead', ran: 'run', got: 'get', knew: 'know', known: 'know', felt: 'feel', kept: 'keep', held: 'hold', met: 'meet', sat: 'sit',
+  using: 'use', used: 'use', tried: 'try', doing: 'do', going: 'go', // krótkie czasowniki: reguły -ing/-ed działają dopiero dla dłuższych słów
   spent: 'spend', taught: 'teach', caught: 'catch', said: 'say', brought: 'bring', began: 'begin', begun: 'begin', lost: 'lose', won: 'win',
 };
 const AUX = { am: 'be', is: 'be', are: 'be', was: 'be', were: 'be', been: 'be', being: 'be', has: 'have', had: 'have', having: 'have' };

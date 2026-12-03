@@ -4,7 +4,8 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { createServer } from '../src/server.js';
-import { computeStreak, dayKey } from '../src/modules/progress.js';
+import { computeStreak } from '../src/modules/progress.js';
+import { dayKey, addDays } from '../src/day.js';
 
 const d = (day, units = 10, goal = 10) => ({ day, units, goal });
 
@@ -87,8 +88,7 @@ describe('API postępu', () => {
   });
 
   test('historia: wczorajsze dni z migawką celu liczą się do serii', async () => {
-    const yesterday = new Date(Date.now() - 864e5);
-    const day = dayKey(yesterday);
+    const day = addDays(dayKey(), -1); // na datach, nie na milisekundach (zmiana czasu ma 23 i 25 godzin)
     server.db.prepare('INSERT INTO activity_log (day, kind, units) VALUES (?, ?, ?)').run(day, 'work', 5);
     server.db.prepare('INSERT INTO day_goal (day, goal) VALUES (?, ?)').run(day, 5);
     const { data } = await call('GET', '/api/progress');
@@ -96,16 +96,41 @@ describe('API postępu', () => {
     assert.equal(data.last7[5].reached, true);
   });
 
-  test('zmiana celu: dziś się przelicza, historia zostaje', async () => {
-    let r = await call('PUT', '/api/settings/goal', { goal: 20 });
+  test('zmiana celu po zaliczeniu dnia: dzisiejsze zaliczenie zostaje, nowy cel działa od jutra', async () => {
+    const r = await call('PUT', '/api/settings/goal', { goal: 20 });
     assert.deepEqual(r, { status: 200, data: { goal: 20 } });
     let { data } = await call('GET', '/api/progress');
-    assert.deepEqual(data.today, { day: dayKey(), units: 10, goal: 20, reached: false });
-    assert.equal(data.streak, 1); // dziś niezaliczony -> liczymy od wczoraj (cel wczoraj = 5, zaliczony)
-    assert.equal(data.last7[5].reached, true);
-    await call('PUT', '/api/settings/goal', { goal: 10 });
-    ({ data } = await call('GET', '/api/progress'));
+    assert.deepEqual(data.today, { day: dayKey(), units: 10, goal: 10, reached: true });
+    assert.equal(data.goal, 20);
     assert.equal(data.streak, 2);
+    assert.equal(data.last7[5].reached, true);
+    // dalsza aktywność dziś też nie zmienia migawki
+    ({ data } = await call('POST', '/api/activity', { kind: 'work', units: 1 }));
+    assert.deepEqual(data.today, { day: dayKey(), units: 11, goal: 10, reached: true });
+    await call('PUT', '/api/settings/goal', { goal: 10 });
+  });
+
+  test('zmiana celu przed zaliczeniem dnia: dziś się przelicza, historia zostaje', async () => {
+    server.db.prepare('DELETE FROM activity_log WHERE day = ?').run(dayKey());
+    server.db.prepare('DELETE FROM day_goal WHERE day = ?').run(dayKey());
+    await call('PUT', '/api/settings/goal', { goal: 20 });
+    await call('POST', '/api/activity', { kind: 'flashcard', units: 3 });
+    let { data } = await call('GET', '/api/progress');
+    assert.deepEqual(data.today, { day: dayKey(), units: 3, goal: 20, reached: false });
+    assert.equal(data.streak, 1); // dziś niezaliczony -> liczymy od wczoraj (cel wczoraj = 5, zaliczony)
+    await call('PUT', '/api/settings/goal', { goal: 5 });
+    ({ data } = await call('GET', '/api/progress'));
+    assert.deepEqual(data.today, { day: dayKey(), units: 3, goal: 5, reached: false });
+    ({ data } = await call('POST', '/api/activity', { kind: 'flashcard', units: 2 }));
+    assert.equal(data.today.reached, true);
+    assert.equal(data.streak, 2);
+    await call('PUT', '/api/settings/goal', { goal: 50 }); // zaliczone, więc zostaje cel 5
+    ({ data } = await call('GET', '/api/progress'));
+    assert.deepEqual(data.today, { day: dayKey(), units: 5, goal: 5, reached: true });
+    assert.equal(data.goal, 50);
+    await call('PUT', '/api/settings/goal', { goal: 10 });
+    server.db.prepare('UPDATE activity_log SET units = 10 WHERE day = ?').run(dayKey());
+    server.db.prepare('UPDATE day_goal SET goal = 10 WHERE day = ?').run(dayKey());
   });
 
   test('błędne dane -> 400 z komunikatem po polsku', async () => {

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { review, previewIntervals, newState, addDays, todayStr, MIN_EASE, MAX_EASE, MAX_INTERVAL } from '../src/srs.js';
+import { review, previewIntervals, newState, MIN_EASE, MAX_EASE, MAX_INTERVAL } from '../src/srs.js';
 
 const D = '2026-12-02';
 const run = (grades, state = newState()) => grades.reduce((s, g) => review(s, g, D), state);
@@ -60,16 +60,8 @@ test('previewIntervals: podgląd dla 4 ocen zgodny z review', () => {
 });
 
 test('termin przechodzi przez koniec miesiąca, roku i rok przestępny', () => {
-  assert.equal(addDays('2026-01-31', 1), '2026-02-01');
-  assert.equal(addDays('2026-12-30', 3), '2027-01-02');
-  assert.equal(addDays('2028-02-28', 2), '2028-03-01');
   assert.equal(review({ ...newState(), reps: 2, interval_days: 3 }, 'good', '2026-01-30').due_day, '2026-02-07'); // 3*2.5=8 dni
-});
-
-test('todayStr: format YYYY-MM-DD w strefie czasowej, nie w UTC', () => {
-  const d = new Date('2026-12-01T23:30:00Z'); // w Warszawie już 2 grudnia
-  assert.equal(todayStr(d, 'Europe/Warsaw'), '2026-12-02');
-  assert.equal(todayStr(d, 'UTC'), '2026-12-01');
+  assert.equal(review({ ...newState(), reps: 2, interval_days: 3 }, 'good', '2026-12-30').due_day, '2027-01-07');
 });
 
 test('zła ocena rzuca błąd', () => {

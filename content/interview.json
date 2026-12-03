@@ -353,7 +353,7 @@
           "meaning_pl": "od czasu do czasu"
         },
         {
-          "phrase": "Recently I've started ...",
+          "phrase": "Recently ... started ...",
           "meaning_pl": "Niedawno zacząłem ..."
         },
         {
@@ -433,7 +433,7 @@
           "meaning_pl": "Mój ostatni projekt to był ..."
         },
         {
-          "phrase": "I was part of a team of ...",
+          "phrase": "part of a team of ...",
           "meaning_pl": "Byłem częścią zespołu liczącego ..."
         },
         {
@@ -475,7 +475,7 @@
       "model_answer": "I was one of the backend developers, and over time I became the person responsible for the fraud checking service. That meant I designed the service together with a senior colleague, wrote most of the code, and made sure it was well tested before every release. I worked closely with the product manager to understand what the business really needed, and with the frontend team to agree on how our APIs should look. Later on, I helped onboard two new developers. So it was a mix of hands-on coding, design discussions and a bit of mentoring.",
       "useful_phrases": [
         {
-          "phrase": "I was one of the ...",
+          "phrase": "I was one of ...",
           "meaning_pl": "Byłem jednym z ..."
         },
         {
@@ -873,11 +873,11 @@
           "meaning_pl": "to była moja odpowiedzialność, żeby ..."
         },
         {
-          "phrase": "As soon as I noticed it",
+          "phrase": "As soon as I noticed ...",
           "meaning_pl": "Gdy tylko to zauważyłem"
         },
         {
-          "phrase": "I rolled the change back",
+          "phrase": "I rolled ... back",
           "meaning_pl": "Wycofałem zmianę"
         },
         {
@@ -1501,7 +1501,7 @@
           "meaning_pl": "waliduję i escape'uję (zabezpieczam znaki specjalne)"
         },
         {
-          "phrase": "only gets the access it really needs",
+          "phrase": "... the access it really needs",
           "meaning_pl": "dostaje tylko dostęp, którego naprawdę potrzebuje"
         },
         {
@@ -1509,7 +1509,7 @@
           "meaning_pl": "aktualne"
         },
         {
-          "phrase": "I prefer to use well-tested libraries",
+          "phrase": "I prefer ... use well-tested libraries",
           "meaning_pl": "wolę używać dobrze przetestowanych bibliotek"
         }
       ],

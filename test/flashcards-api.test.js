@@ -1,10 +1,10 @@
 import { test, before, after } from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync } from 'node:fs';
+import { mkdtempSync, rmSync, mkdirSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { todayStr, addDays } from '../src/srs.js';
+import { dayKey as todayStr, addDays } from '../src/day.js';
 
 // CONTENT_DIR ustawiamy przed startem serwera; każdy plik testowy działa w osobnym procesie.
 process.env.CONTENT_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), 'fixtures', 'content');
@@ -31,7 +31,7 @@ test('kategorie: liczby na starcie, pusta kategoria ma total 0', async () => {
   const cats = await get('/api/flashcards/categories');
   const by = Object.fromEntries(cats.map((c) => [c.id, c]));
   assert.deepEqual(Object.keys(by).sort(), ['interview', 'meetings', 'standup']);
-  assert.deepEqual([by.standup.total, by.standup.new, by.standup.due, by.standup.learned], [12, 12, 0, 0]);
+  assert.deepEqual([by.standup.total, by.standup.new, by.standup.due, by.standup.learned], [12, 10, 0, 0]);
   assert.equal(by.interview.total, 0);
   assert.equal(by.standup.title_pl, 'Standup');
 });
@@ -55,7 +55,10 @@ test('limit 10 nowych dziennie liczy karty wprowadzone dziś', async () => {
   }
   assert.equal((await get('/api/flashcards/session?category=all')).cards.length, 0); // 10 nowych już było, reszta jutro
   const cats = await get('/api/flashcards/categories');
-  assert.equal(cats.find((c) => c.id === 'standup').new, 2);
+  const standup = cats.find((c) => c.id === 'standup');
+  assert.equal(standup.new, 0); // 2 karty czekają, ale dzisiejszy limit jest wyczerpany
+  assert.equal(standup.total - 10, 2);
+  assert.ok(cats.every((c) => c.new === 0 && c.new_left === 0));
 });
 
 test('review zapisuje stan, zwraca interwał i dzień; zaległe idą przed nowymi, najstarsze pierwsze', async () => {
@@ -96,11 +99,11 @@ test('stats i kategorie: widziane, opanowane (>= 21 dni), do powtórki, dziś', 
   const ins = server.db.prepare('INSERT INTO card_state (card_id, reps, interval_days, ease, due_day, lapses, last_reviewed, first_seen) VALUES (?, 5, ?, 2.5, ?, 0, ?, ?)');
   ins.run('standup-001', 30, addDays(today, 10), addDays(today, -20), addDays(today, -90));
   ins.run('standup-002', 3, today, addDays(today, -3), addDays(today, -9));
-  ins.run('removed-999', 3, today, today, today); // karta, której nie ma już w treściach - ignorowana
+  ins.run('removed-999', 3, today, today, addDays(today, -1)); // karta, której nie ma już w treściach - ignorowana
   await post('/api/flashcards/review', { cardId: 'meetings-001', grade: 'easy' });
   assert.deepEqual(await get('/api/flashcards/stats'), { total: 15, seen: 3, learned: 1, dueToday: 1, reviewedToday: 1 });
   const st = (await get('/api/flashcards/categories')).find((c) => c.id === 'standup');
-  assert.deepEqual([st.new, st.due, st.learned], [10, 1, 1]);
+  assert.deepEqual([st.new, st.due, st.learned], [9, 1, 1]); // 10 nowych, ale dziś wprowadzono już 1 (limit 10)
 });
 
 test('walidacja: zła ocena 400, nieznana karta 404, brak body 400, nieznana kategoria 404 - po polsku', async () => {
@@ -124,6 +127,30 @@ test('brak katalogu z fiszkami: puste listy, bez błędu', async () => {
     assert.equal((await get('/api/flashcards/stats')).total, 0);
     assert.deepEqual((await get('/api/flashcards/session?category=all')).cards, []);
   } finally {
+    process.env.CONTENT_DIR = saved;
+  }
+});
+
+test('karty bez "example" lub "meaning_pl" są pomijane (z ostrzeżeniem), reszta działa', async () => {
+  const dir = path.join(dataDir, 'tresc');
+  mkdirSync(path.join(dir, 'flashcards'), { recursive: true });
+  const card = (id, o = {}) => ({ id, term: id, meaning_pl: 'x', example: 'Ok.', ...o });
+  writeFileSync(path.join(dir, 'flashcards', 'standup.json'), JSON.stringify({
+    category: 'standup', title_pl: 'S', description_pl: 'd',
+    cards: [card('standup-001'), card('standup-002', { example: '' }), card('standup-003', { meaning_pl: undefined }), card('standup-004', { example: undefined })],
+  }));
+  const saved = process.env.CONTENT_DIR;
+  process.env.CONTENT_DIR = dir;
+  const warn = console.warn;
+  const warnings = [];
+  console.warn = (m) => warnings.push(m);
+  try {
+    const [c] = await get('/api/flashcards/categories');
+    assert.equal(c.total, 1);
+    assert.deepEqual((await get('/api/flashcards/session?category=all')).cards.map((x) => x.id), ['standup-001']);
+    assert.equal(warnings.filter((w) => /standup-00[234]/.test(w)).length, 3); // raz na kartę, nie przy każdym zapytaniu
+  } finally {
+    console.warn = warn;
     process.env.CONTENT_DIR = saved;
   }
 });
