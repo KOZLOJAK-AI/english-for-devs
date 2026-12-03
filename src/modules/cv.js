@@ -17,8 +17,14 @@ function loadCv() {
   }
   const list = (v) => (Array.isArray(v) ? v : []);
   const byId = new Map();
+  const str = (v) => (typeof v === 'string' ? v : '');
   for (const t of list(j.templates)) {
-    if (t && typeof t.id === 'string' && typeof t.text === 'string' && !byId.has(t.id)) byId.set(t.id, { ...t, fields: list(t.fields) });
+    if (!t || typeof t.id !== 'string' || typeof t.text !== 'string' || byId.has(t.id)) continue;
+    byId.set(t.id, {
+      ...t,
+      fields: list(t.fields).filter((f) => f && typeof f.key === 'string').map((f) => ({ ...f, label_pl: str(f.label_pl) || f.key, example: str(f.example) })),
+      phrases: list(t.phrases).filter((p) => p && typeof p.phrase === 'string').map((p) => ({ ...p, meaning_pl: str(p.meaning_pl) })),
+    });
   }
   return {
     sections: list(j.sections).filter((s) => s && typeof s.id === 'string'),
@@ -62,6 +68,7 @@ export default function register({ route, db }) {
     const values = body?.values;
     if (!values || typeof values !== 'object' || Array.isArray(values)) throw fail(400, 'Pole „values” musi być obiektem z tekstami');
     const entries = Object.entries(values);
+    if (!entries.length) throw fail(400, 'Szkic musi mieć przynajmniej jedną wartość (pusty szkic usuwa się przez DELETE)');
     if (entries.length > MAX_KEYS) throw fail(400, `Za dużo pól (max ${MAX_KEYS})`);
     const known = new Set(t.fields.map((f) => f.key));
     for (const [k, v] of entries) {

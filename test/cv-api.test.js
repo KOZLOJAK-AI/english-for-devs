@@ -72,11 +72,27 @@ test('walidacja: nieznane id (404), obce klucze, zły typ, za długa wartość, 
   await bad(await put(t.id, { values: { [key]: 'x'.repeat(501) } }), 400, /za długa/);
   await bad(await put(t.id, { values: [key] }), 400, /obiektem/);
   await bad(await put(t.id, { values: null }), 400, /obiektem/);
+  await bad(await put(t.id, { values: {} }), 400, /przynajmniej jedną/);
   await bad(await put(t.id, {}), 400, /obiektem/);
   assert.equal((await put(t.id, { values: { [key]: 'x'.repeat(500) } })).status, 200);
   assert.deepEqual((await content()).drafts[t.id], { [key]: 'x'.repeat(500) });
   const many = Object.fromEntries(Array.from({ length: 21 }, (_, i) => [`k${i}`, 'x']));
   await bad(await put(t.id, { values: many }), 400, /Za dużo/);
+});
+
+test('content normalizuje szablon bez phrases i bez example', async () => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'efd-cv-norm-'));
+  const old = process.env.CONTENT_DIR;
+  writeFileSync(path.join(dir, 'cv.json'), JSON.stringify({ sections: [{ id: 's', title_pl: 'S' }], templates: [{ id: 's-001', section: 's', text: 'Hi {{a}}', fields: [{ key: 'a' }] }] }));
+  process.env.CONTENT_DIR = dir;
+  try {
+    const t = (await content()).templates[0];
+    assert.deepEqual(t.phrases, []);
+    assert.deepEqual(t.fields, [{ key: 'a', label_pl: 'a', example: '' }]);
+  } finally {
+    if (old === undefined) delete process.env.CONTENT_DIR; else process.env.CONTENT_DIR = old;
+    rmSync(dir, { recursive: true, force: true });
+  }
 });
 
 test('szkice nieznanych (usuniętych z treści) szablonów nie wracają w content', async () => {

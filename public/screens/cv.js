@@ -74,8 +74,20 @@ export default async function render(container, { api }) {
   const { sections, templates, action_verbs, bullet_upgrades, cv_mistakes_pl, drafts } = await api('GET', '/api/cv/content');
   let sectionId = sections[0]?.id;
   const counted = new Set(); // jednostka do celu dziennego najwyżej raz na szablon na wejście w ekran
+  const unsaved = new Set(); // szablony, których szkic nie dotarł jeszcze do serwera (w trakcie zapisu albo błąd sieci)
+  let chain = Promise.resolve(); // zapisy idą jednym łańcuchem, więc starszy zapis nie nadpisze nowszego
   let flush = () => {}; // zapisuje niezapisany szkic otwartego szablonu przy wyjściu z widoku
-  addEventListener('hashchange', () => { flush(); if (canSpeak) speechSynthesis.cancel(); }, { once: true });
+  // Zamknięcie karty lub schowanie aplikacji też zapisuje szkic (fetch przy zamykaniu karty może nie zdążyć - wtedy został autozapis).
+  const onHide = () => flush();
+  const onVisibility = () => { if (document.visibilityState === 'hidden') flush(); };
+  addEventListener('pagehide', onHide);
+  document.addEventListener('visibilitychange', onVisibility);
+  addEventListener('hashchange', () => {
+    flush();
+    if (canSpeak) speechSynthesis.cancel();
+    removeEventListener('pagehide', onHide);
+    document.removeEventListener('visibilitychange', onVisibility);
+  }, { once: true });
 
   const speakBtn = (what, text) => canSpeak && el('button', {
     type: 'button', class: 'secondary cv-speak', 'aria-label': `Odsłuchaj: ${what}`, onclick: () => speak(typeof text === 'function' ? text() : text),
@@ -107,7 +119,7 @@ export default async function render(container, { api }) {
       list.replaceChildren(...templates.filter((t) => t.section === sectionId).map((t) => el('li', {},
         el('button', { type: 'button', class: 'secondary cv-item', onclick: () => showTemplate(t) },
           el('span', { class: 'cv-item-title' }, t.title_pl),
-          drafts[t.id] && el('span', { class: 'cv-badge' }, 'szkic'),
+          drafts[t.id] && (unsaved.has(t.id) ? el('span', { class: 'cv-badge cv-badge-warn' }, 'niezapisany') : el('span', { class: 'cv-badge' }, 'szkic')),
           el('span', { class: 'cv-item-use muted' }, t.use_pl)))));
     };
     const tool = (label, n, fn) => el('li', {}, el('button', { type: 'button', class: 'secondary cv-tool', onclick: fn }, el('b', {}, label), el('span', { class: 'muted' }, `${n} pozycji`)));
@@ -120,6 +132,7 @@ export default async function render(container, { api }) {
         tool('Słabo → mocno', bullet_upgrades.length, showUpgrades),
         tool('Typowe błędy w CV', cv_mistakes_pl.length, showMistakes)));
     draw();
+    chain.then(draw); // po zakończeniu zapisów odśwież znaczki („niezapisany" -> „szkic")
   }
 
   // ---------- Szablon ----------
@@ -127,8 +140,7 @@ export default async function render(container, { api }) {
     const values = Object.fromEntries(t.fields.filter((f) => typeof drafts[t.id]?.[f.key] === 'string').map((f) => [f.key, drafts[t.id][f.key]]));
     const filled = () => t.fields.filter((f) => values[f.key]?.trim());
     let timer = null;
-    let dirty = false;
-    let chain = Promise.resolve();
+    let dirty = unsaved.has(t.id); // po nieudanym zapisie kolejne wyjście z szablonu próbuje jeszcze raz
 
     const status = el('p', { class: 'cv-status', role: 'status' });
     const preview = el('div', { class: 'cv-preview', lang: 'en', id: `cv-preview-${t.id}` });
@@ -141,7 +153,6 @@ export default async function render(container, { api }) {
       api('POST', '/api/activity', { kind: 'cv', units: 1 }).catch(() => {});
     };
 
-    // Zapisy idą jednym łańcuchem, więc starszy zapis nie nadpisze nowszego.
     function persist() {
       clearTimeout(timer);
       timer = null;
@@ -149,9 +160,10 @@ export default async function render(container, { api }) {
       const snapshot = Object.fromEntries(filled().map((f) => [f.key, values[f.key]]));
       const empty = !Object.keys(snapshot).length;
       if (empty) delete drafts[t.id]; else drafts[t.id] = snapshot;
+      unsaved.add(t.id);
       chain = chain.then(() => (empty ? api('DELETE', `/api/cv/drafts/${encodeURIComponent(t.id)}`) : api('PUT', `/api/cv/drafts/${encodeURIComponent(t.id)}`, { values: snapshot })))
-        .then(() => { status.textContent = empty ? 'Szkic usunięty.' : 'Szkic zapisany ✓'; if (!empty) unit(); return true; },
-          (e) => { status.textContent = `Nie udało się zapisać szkicu: ${e.message}`; return false; });
+        .then(() => { unsaved.delete(t.id); status.textContent = empty ? 'Szkic usunięty.' : 'Szkic zapisany ✓'; if (!empty) unit(); return true; },
+          (e) => { dirty = true; status.textContent = `Szkic niezapisany: ${e.message}. Spróbuję ponownie przy kolejnej zmianie, zapisie lub wyjściu.`; return false; });
       return chain;
     }
     const draw = () => {

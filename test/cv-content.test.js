@@ -69,6 +69,13 @@ test('limity znaków (max_chars): nagłówki LinkedIn 220, zaproszenie 300 - po 
   for (const t of limited) assert.ok(fillText(t.text, examples(t)).length <= t.max_chars, `${t.id}: za długi po wypełnieniu`);
 });
 
+test('liczby: jednostka jest w wartości pola, a nie w tekście szablonu (1 year / 5 years)', () => {
+  for (const t of cv.templates) {
+    assert.doesNotMatch(t.text, /\{\{[a-z0-9_]+\}\}\s+(years?|hours?|months?|weeks?|days?|pull requests?|developers?|engineers?)\b/i, `${t.id}: jednostka po {{klucz}}`);
+    for (const f of t.fields.filter((x) => x.key === 'years')) assert.match(f.example, /^\d+ years?$/, `${t.id}: years bez jednostki`);
+  }
+});
+
 test('jakość angielskiego: bez „I/my” w CV, bez kwot, poprawna pisownia technologii', () => {
   for (const t of [...inSection('summary'), ...inSection('experience'), ...inSection('skills')]) {
     assert.doesNotMatch(t.text, /\b(I|my|I'm|I've)\b/, `${t.id}: zaimek w tekście CV`);
