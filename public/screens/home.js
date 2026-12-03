@@ -22,7 +22,7 @@ function chart(last7, goal) {
     const name = new Date(`${d.day}T12:00:00Z`).toLocaleDateString('pl-PL', { weekday: 'short', timeZone: 'UTC' });
     const desc = `${name}: ${d.units} ${d.reached ? '(cel zaliczony)' : '(cel niezaliczony)'}`;
     return `<li aria-label="${desc}">
-      <span class="bar${d.reached ? ' ok' : ''}" style="height:${Math.round((d.units / max) * 100)}%" aria-hidden="true"></span>
+      <span class="track" aria-hidden="true"><span class="bar${d.reached ? ' ok' : ''}" style="height:${Math.round((d.units / max) * 100)}%"></span></span>
       <span class="val" aria-hidden="true">${d.units}</span><span class="day" aria-hidden="true">${name}</span></li>`;
   });
   return `<ol class="chart" aria-label="Ostatnie 7 dni - liczba powtórzeń na dzień">${items.join('')}</ol>`;
@@ -30,7 +30,7 @@ function chart(last7, goal) {
 
 export default async function render(container, { api }) {
   async function draw(focusGoal) {
-    const { today, streak, best, last7 } = await api('GET', '/api/progress');
+    const { today, goal, streak, best, last7 } = await api('GET', '/api/progress');
     const pct = Math.min(100, Math.round((today.units / today.goal) * 100));
     container.innerHTML = `
       <h1>Start</h1>
@@ -47,8 +47,9 @@ export default async function render(container, { api }) {
       <section class="card" aria-labelledby="week-h"><h2 id="week-h">Ostatnie 7 dni</h2>${chart(last7, today.goal)}</section>
       <form class="card goal" id="goal-form">
         <label for="goal-input">Cel dzienny (powtórzeń)</label>
-        <input id="goal-input" type="number" inputmode="numeric" min="1" max="200" step="1" required value="${today.goal}">
+        <input id="goal-input" type="number" inputmode="numeric" min="1" max="200" step="1" required value="${goal}">
         <button type="submit">Zapisz cel</button>
+        ${goal !== today.goal && today.reached ? `<p class="note muted">Dzisiejszy cel (${today.goal}) jest już zaliczony i zostaje, nowy cel ${goal} zacznie działać od jutra.</p>` : ''}
         <p class="err" role="alert"></p>
       </form>
       <h2>Co dziś ćwiczysz?</h2>

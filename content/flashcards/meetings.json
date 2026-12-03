@@ -80,7 +80,7 @@
       "term": "agenda",
       "meaning_pl": "plan spotkania, lista tematów",
       "example": "Could you send the agenda ahead of the meeting?",
-      "example_pl": "Czy możesz wysłać plan spotkania przed spotkaniem?",
+      "example_pl": "Czy możesz wysłać plan spotkania z wyprzedzeniem?",
       "note_pl": "Wymowa: /əˈdʒendə/ („adżenda”). Po angielsku to po prostu lista punktów spotkania."
     },
     {
@@ -329,7 +329,7 @@
       "meaning_pl": "odłóżmy ten temat (w USA)",
       "example": "Let's table this until we have the numbers from the client.",
       "example_pl": "Odłóżmy ten temat, aż dostaniemy liczby od klienta.",
-      "note_pl": "Uwaga: w USA „table” = odłożyć, a w Wielkiej Brytanii bywa odwrotnie (wnieść pod obrady). Gdy nie wiesz, kto słucha, powiedz „let's postpone this”."
+      "note_pl": "Uwaga: w USA „table” = odłożyć, a w Wielkiej Brytanii bywa odwrotnie (wnieść pod obrady). Gdy nie wiesz, kto słucha, powiedz „let's postpone this”. Różnica: „table” odkłada temat do czasu, aż coś się wyjaśni (np. dojdą dane), „circle back” obiecuje powrót do niego, a „take offline” przenosi rozmowę do mniejszego grona."
     },
     {
       "id": "meetings-042",
@@ -345,7 +345,7 @@
       "meaning_pl": "czy możemy przejść dalej?",
       "example": "Could we move on? We still have two topics left.",
       "example_pl": "Czy możemy przejść dalej? Zostały nam jeszcze dwa tematy.",
-      "note_pl": "Grzeczne popędzenie rozmowy. Łagodniej: „Could we move on to the next topic?”."
+      "note_pl": "Grzeczne popędzenie rozmowy. Dokładniej: „Could we move on to the next topic?”."
     }
   ]
 }

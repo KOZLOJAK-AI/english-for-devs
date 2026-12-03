@@ -57,3 +57,17 @@ test('nie wychodzi poza katalog public/', async () => {
   });
   assert.equal(status, 404);
 });
+
+test('zły znak % w parametrze adresu daje 400 JSON po polsku, nie 500', async () => {
+  const { port } = server.address();
+  const res = await new Promise((resolve, reject) => {
+    http.get({ host: '127.0.0.1', port, path: '/api/interview/answers/%E0%A4%A' }, (r) => {
+      let body = '';
+      r.on('data', (c) => (body += c));
+      r.on('end', () => resolve({ status: r.statusCode, type: r.headers['content-type'], body }));
+    }).on('error', reject);
+  });
+  assert.equal(res.status, 400);
+  assert.match(res.type, /application\/json/);
+  assert.match(JSON.parse(res.body).error, /adres/);
+});

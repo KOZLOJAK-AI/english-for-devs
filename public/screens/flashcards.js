@@ -28,9 +28,14 @@ const fmtDays = (d) => (d === 0 ? 'teraz' : d < 30 ? `${d} d` : d < 365 ? `${Mat
 // --- Odsłuch: głos przeglądarki, bez zewnętrznych usług ---
 const canSpeak = 'speechSynthesis' in window && 'SpeechSynthesisUtterance' in window;
 let voice = null;
+let voiceMissing = false; // lista głosów już jest, ale żaden nie jest angielski (polskim głosem nie czytamy)
+const voiceListeners = new Set();
 function pickVoice() {
-  const vs = speechSynthesis.getVoices().map((v) => [v, (v.lang || '').replace('_', '-').toLowerCase()]);
+  const all = speechSynthesis.getVoices();
+  const vs = all.map((v) => [v, (v.lang || '').replace('_', '-').toLowerCase()]);
   voice = (vs.find(([, l]) => l === 'en-us') || vs.find(([, l]) => l.startsWith('en')) || [])[0] ?? null;
+  voiceMissing = all.length > 0 && !voice;
+  voiceListeners.forEach((f) => f());
 }
 if (canSpeak) {
   pickVoice();
@@ -57,7 +62,7 @@ export default async function render(container, { api }) {
       desc && el('p', { class: 'muted' }, desc),
       el('p', { class: 'fc-counts' },
         el('span', {}, 'do powtórki ', el('b', {}, c.due)),
-        el('span', {}, 'nowe ', el('b', {}, c.new)),
+        el('span', {}, 'nowe dziś ', el('b', {}, c.new)),
         el('span', {}, 'opanowane ', el('b', {}, c.learned))),
       c.total > 0
         ? el('button', { type: 'button', 'aria-label': `${btnLabel}: ${title}`, onclick: () => start(id) }, btnLabel)
@@ -75,7 +80,7 @@ export default async function render(container, { api }) {
     container.replaceChildren(
       el('h1', {}, 'Fiszki'),
       total === 0 ? el('p', { class: 'muted' }, 'Brak fiszek') : el('div', { class: 'fc-grid' },
-        tile('all', 'Wszystkie kategorie', '', { due: sum('due'), new: sum('new'), learned: sum('learned'), total }, 'Ucz się'),
+        tile('all', 'Wszystkie kategorie', '', { due: sum('due'), new: Math.min(sum('new'), cats[0]?.new_left ?? 0), learned: sum('learned'), total }, 'Ucz się'),
         cats.map((c) => tile(c.id, c.title_pl, c.description_pl, c, 'Ucz się'))),
       status,
     );
@@ -89,6 +94,7 @@ export default async function render(container, { api }) {
     const struggled = new Set();
     let revealed = false;
     let busy = false;
+    let revealedAt = 0;
     let slow = store.get('efd-slow') === '1';
 
     if (!total) {
@@ -113,8 +119,14 @@ export default async function render(container, { api }) {
       type: 'button', class: 'secondary fc-slow', 'aria-pressed': String(slow), 'aria-label': 'Wolne tempo odsłuchu',
       onclick: () => { slow = !slow; store.set('efd-slow', slow ? '1' : '0'); slowBtn.setAttribute('aria-pressed', String(slow)); },
     }, '🐢 wolno');
-    const hint = !canSpeak && !store.get('efd-tts-note') && el('p', { class: 'muted fc-hint' }, 'Ta przeglądarka nie umie czytać na głos, więc przycisków odsłuchu nie ma.');
-    if (hint) store.set('efd-tts-note', '1');
+    const hint = el('p', { class: 'muted fc-hint', role: 'status' });
+    const note = (key, text) => { if (!store.get(key)) { hint.textContent = text; store.set(key, '1'); } }; // każda informacja tylko raz
+    if (!canSpeak) note('efd-tts-note', 'Ta przeglądarka nie umie czytać na głos, więc przycisków odsłuchu nie ma.');
+    // Bez angielskiego głosu chowamy odsłuch; lista głosów może przyjść po starcie (voiceschanged).
+    const applyVoice = () => {
+      root.querySelectorAll('.fc-speak, .fc-slow').forEach((b) => { b.hidden = voiceMissing; });
+      if (voiceMissing) note('efd-tts-noen-note', 'Ta przeglądarka nie ma angielskiego głosu, więc przycisków odsłuchu nie ma. Angielski głos można doinstalować w ustawieniach systemu.');
+    };
 
     const cardEl = el('div', { class: 'card fc-card', onclick: (e) => { if (!e.target.closest('button')) reveal(); } },
       el('div', { class: 'fc-body' }, term, speakBtn('termin', () => queue[0].term), answer));
@@ -124,9 +136,12 @@ export default async function render(container, { api }) {
         slowBtn, counter),
       bar, hint, cardEl, errBox, actions);
     container.replaceChildren(root);
+    voiceListeners.add(applyVoice);
+    applyVoice();
 
     function show() {
       revealed = false;
+      if (canSpeak) speechSynthesis.cancel(); // nowa karta nie dogrywa odsłuchu poprzedniej
       const c = queue[0];
       counter.textContent = `${finished.size + 1} / ${total}`;
       fill.style.width = `${(finished.size / total) * 100}%`;
@@ -135,11 +150,13 @@ export default async function render(container, { api }) {
       answer.replaceChildren();
       errBox.textContent = '';
       actions.replaceChildren(el('button', { type: 'button', class: 'fc-reveal', 'aria-label': 'Pokaż odpowiedź (spacja)', onclick: reveal }, 'Pokaż odpowiedź'));
+      actions.firstElementChild.focus({ preventScroll: true });
     }
 
     function reveal() {
       if (revealed || busy) return;
       revealed = true;
+      revealedAt = Date.now();
       const c = queue[0];
       answer.replaceChildren(...[
         el('p', { class: 'fc-meaning' }, c.meaning_pl),
@@ -154,10 +171,12 @@ export default async function render(container, { api }) {
           'aria-label': `${g.label}, wróci: ${when === 'teraz' ? 'jeszcze w tej sesji' : `za ${when}`}. Skrót: ${i + 1}`,
         }, el('span', {}, g.label), el('small', {}, when));
       }));
+      applyVoice();
+      actions.children[2].focus({ preventScroll: true }); // "Dobrze": najczęstsza ocena
     }
 
     async function grade(id) {
-      if (!revealed || busy) return;
+      if (!revealed || busy || Date.now() - revealedAt < 250) return; // 250 ms: ta sama spacja nie ocenia karty od razu
       busy = true;
       actions.setAttribute('aria-busy', 'true');
       const c = queue[0];
@@ -199,12 +218,14 @@ export default async function render(container, { api }) {
       if (!root.isConnected) return stopKeys(); // użytkownik przeszedł do innego ekranu
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       const onControl = e.target instanceof Element && e.target.closest('button, a, input, select, textarea');
+      if (e.repeat) { if (e.key === ' ' && !onControl) e.preventDefault(); return; } // przytrzymany klawisz nie przewija ani nie ocenia kolejnych kart
       if (e.key === ' ' && !onControl) { e.preventDefault(); reveal(); }
       else if (/^[1-4]$/.test(e.key)) grade(GRADES[Number(e.key) - 1].id);
     }
     document.addEventListener('keydown', onKey);
     stopKeys = () => {
       document.removeEventListener('keydown', onKey);
+      voiceListeners.delete(applyVoice);
       if (canSpeak) speechSynthesis.cancel();
       stopKeys = () => {};
     };

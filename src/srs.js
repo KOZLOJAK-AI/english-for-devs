@@ -1,4 +1,6 @@
 // Uproszczony SM-2: czyste funkcje, bez bazy i bez zegara (dzień podaje wołający).
+import { addDays } from './day.js';
+
 export const GRADES = ['again', 'hard', 'good', 'easy'];
 export const MIN_EASE = 1.3;
 export const MAX_EASE = 3.0; // górna granica, żeby "Łatwe" nie wystrzeliło odstępów w kosmos
@@ -6,16 +8,6 @@ export const DEFAULT_EASE = 2.5;
 export const MAX_INTERVAL = 365; // dni; chroni też przed wyjściem poza zakres dat
 
 export const newState = () => ({ reps: 0, interval_days: 0, ease: DEFAULT_EASE, due_day: null, lapses: 0 });
-
-// Dzień jako 'YYYY-MM-DD' w strefie TZ (domyślnie Europe/Warsaw).
-export function todayStr(date = new Date(), timeZone = process.env.TZ || 'Europe/Warsaw') {
-  return new Intl.DateTimeFormat('sv-SE', { timeZone }).format(date);
-}
-
-// Dodaje dni do 'YYYY-MM-DD' (arytmetyka w UTC, więc bez kłopotów ze zmianą czasu i końcem miesiąca).
-export function addDays(day, n) {
-  return new Date(Date.parse(`${day}T00:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
-}
 
 const up = (x) => Math.min(MAX_INTERVAL, Math.ceil(Math.round(x * 1e6) / 1e6)); // w górę do pełnych dni, bez błędów zmiennoprzecinkowych
 const ease2 = (e) => Math.round(Math.min(MAX_EASE, Math.max(MIN_EASE, e)) * 100) / 100;
