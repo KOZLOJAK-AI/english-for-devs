@@ -154,8 +154,6 @@ export default async function render(container, { api }) {
           (e) => { status.textContent = `Nie udało się zapisać szkicu: ${e.message}`; return false; });
       return chain;
     }
-    flush = () => { if (dirty) persist(); };
-
     const draw = () => {
       preview.replaceChildren(...fillParts(t.text, values).map((p) => (p.empty ? el('mark', { class: 'cv-empty' }, p.text) : p.text)));
       const n = fillText(t.text, values).length;
@@ -235,6 +233,7 @@ export default async function render(container, { api }) {
         el('ul', { class: 'cv-phrases' }, t.phrases.map((p) => el('li', {}, el('b', { lang: 'en' }, p.phrase), el('div', { class: 'muted' }, p.meaning_pl))))),
       el('section', { class: 'cv-card' }, el('h2', { class: 'cv-h2' }, 'Wskazówka'), el('p', {}, t.tips_pl)));
     draw();
+    flush = () => { if (dirty) persist(); }; // po view(), bo view() zeruje flush poprzedniego widoku
   }
 
   // ---------- Czasowniki akcji ----------
