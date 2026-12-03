@@ -68,6 +68,40 @@ Plik `content/flashcards/<kategoria>.json` na kategorię (docelowe: `standup`, `
 - Stan kart: tabela `card_state` (tworzona przez moduł, nie przez `migrations`). Dzień liczony w strefie `TZ` (domyślnie `Europe/Warsaw`).
 - Po każdej ocenie ekran wysyła `POST /api/activity {kind:'flashcard', units:1}` (błąd ignoruje).
 
+## Codzienna praca
+
+Ćwiczenia pisania po angielsku: standup, komentarz w code review, opis PR, mail, wiadomość na Slacku. Użytkownik dostaje scenariusz po polsku (czasem z angielskim materiałem, np. diffem lub logiem), pisze własną wersję i porównuje ją ze wzorcem. Ekran `public/screens/work.js` (własny styl w `public/screens/work.css`, doczytywany przez ekran), API w `src/modules/work.js`.
+
+- Krok 1 „Zadanie”: scenariusz, materiał, pole „Twoja wersja” (szkic zapisuje się sam w przeglądarce, licznik słów). „Pokaż wzorzec” wymaga niepustej wersji, zapisuje ją na serwerze i wysyła `POST /api/activity {kind:'work', units:1}` (błąd ignoruje). Każde kliknięcie liczy się jako jedna jednostka, także przy „Spróbuj jeszcze raz”.
+- Krok 2 „Porównanie”: Twoja wersja obok wzorca (na telefonie jedna pod drugą). Fragmenty pasujące do `mistakes_pl[].pattern` są podświetlone z komunikatem „Możliwy błąd”, zwroty mają odznakę „użyłeś / nie użyłeś” (przybliżone dopasowanie słów kluczowych, więc to tylko podpowiedź), poniżej lista typowych błędów Polaków oraz kopiowanie wzorca do schowka.
+
+### Format treści
+
+Plik `content/exercises.json` (ścieżka z `CONTENT_DIR`; brak pliku = brak ćwiczeń, ekran pokazuje „Brak ćwiczeń”):
+
+```json
+{ "types": [ { "id": "standup", "title_pl": "Standup" } ],
+  "exercises": [ { "id": "standup-001", "type": "standup", "title_pl": "Status z blokerem", "difficulty": 1,
+    "scenario_pl": "sytuacja i zadanie po polsku", "context": "opcjonalny angielski materiał (może być pusty)",
+    "model_answer": "wzorcowa wersja po angielsku",
+    "key_phrases": [ { "phrase": "I'm blocked on...", "meaning_pl": "..." } ],
+    "mistakes_pl": [ { "wrong": "...", "right": "...", "why_pl": "...", "pattern": "opcjonalny regex bez flag" } ] } ] }
+```
+
+- Typy: `standup`, `code-review`, `pr-description`, `email`, `slack`. `id` ma format `<typ>-<3 cyfry>` i jest unikalne; nie zmieniaj istniejących `id` (pod nimi zapisane są odpowiedzi). `difficulty` to 1-3.
+- `key_phrases` (3-6) muszą występować w `model_answer` (bez rozróżniania wielkości liter; `...` w zwrocie to wieloznacznik). Na ekranie zwrot jest „użyty”, gdy jego fragmenty (między `...`) występują w tekście użytkownika jako kolejne słowa, z tolerancją odmiany (-s/-ed/-ing) i skrótów (`I'm` = `I am`); kod w `public/screens/work-match.js`.
+- `mistakes_pl` (2-4): `pattern` jest opcjonalny i ma dawać **zero fałszywych alarmów** na poprawnej angielszczyźnie. Jeśli nie ma pewności, że jest precyzyjny, usuń go (objaśnienie zostaje). Używany z flagą `i`. Wymaga pola `ok` (1-3 poprawne zdania, których wzorzec nie może złapać). Musi pasować do `wrong` i nie pasować do `right`, do `ok` ani do żadnego wzorca z całego zbioru.
+- `kind` w błędzie: `"error"` (domyślnie, ekran pisze „Możliwy błąd”, „Lepiej:”) albo `"style"` (wskazówka o tonie lub naturalności, ekran pisze „Uwaga”, „Naturalniej:”).
+- `test/work-content.test.js` sprawdza wszystkie te reguły.
+
+### API w skrócie
+
+- `GET /api/work/exercises[?type=<id>]` → `{types:[{id,title_pl,total,done}], exercises:[pełna treść + done]}` (liczniki typów dotyczą wszystkich ćwiczeń, filtr zawęża tylko listę)
+- `GET /api/work/attempts/:id` → `{answer, updated_at, attempts}` albo 404
+- `PUT /api/work/attempts/:id` `{answer}` (1-8000 znaków) → `{ok, attempts}`; puste/za długie 400, nieznane id 404. Każdy zapis zwiększa `attempts`.
+- `GET /api/work/stats` → `{total, done}` (zrobione = jest zapisana odpowiedź)
+- Tabela `exercise_attempt` jest tworzona przez moduł (nie przez `migrations`).
+
 ## Rozmowy rekrutacyjne
 
 Ćwiczenie odpowiedzi na typowe pytania z rozmów (33 pytania: o sobie, projekty, behawioralne STAR, techniczne ogólne). Ekran `public/screens/interview.js` (własny CSS: `public/screens/interview.css`, doklejany przez ekran), API w `src/modules/interview.js`. Przebieg: wybierasz pytanie (lista z kategoriami albo „Losowe pytanie”, które najpierw wybiera te jeszcze niećwiczone) → piszesz odpowiedź po angielsku (szkic zapisuje się sam w przeglądarce) → „Porównaj ze wzorcem” pokazuje Twoją odpowiedź obok wzorca (dla pytań behawioralnych podzielonego na S/T/A/R), listę przydatnych zwrotów z oznaczeniem, które z nich użyłeś, typowe błędy Polaków i wskazówkę. „Spróbuj jeszcze raz” zostawia Twoją odpowiedź do poprawy.
