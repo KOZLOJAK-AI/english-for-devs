@@ -1,0 +1,8 @@
+{
+  "types": [ { "id": "standup", "title_pl": "Standup" }, { "id": "slack", "title_pl": "Wiadomość na Slacku" }, { "id": "email", "title_pl": "Mail" } ],
+  "exercises": [
+    { "id": "standup-001", "type": "standup", "title_pl": "A", "difficulty": 1, "scenario_pl": "s", "context": "", "model_answer": "m", "key_phrases": [], "mistakes_pl": [] },
+    { "id": "standup-002", "type": "standup", "title_pl": "B", "difficulty": 2, "scenario_pl": "s", "context": "", "model_answer": "m", "key_phrases": [], "mistakes_pl": [] },
+    { "id": "slack-001", "type": "slack", "title_pl": "C", "difficulty": 1, "scenario_pl": "s", "context": "", "model_answer": "m", "key_phrases": [], "mistakes_pl": [] }
+  ]
+}
