@@ -70,8 +70,9 @@ test('countWords liczy słowa i ignoruje nadmiar spacji', () => {
 });
 
 test('krótkie czasowniki: use/using/used, try/tried, do/doing, go/going to ta sama forma', () => {
-  assert.ok(phraseUsed('I prefer ... use well-tested libraries', 'I prefer using well-tested libraries.'));
-  assert.ok(phraseUsed('I prefer ... use well-tested libraries', 'I prefer to use well-tested libraries.'));
+  assert.ok(phraseUsed('I prefer to use well-tested libraries', 'I prefer to use well-tested libraries.'));
+  assert.ok(!phraseUsed('I prefer to use well-tested libraries', 'I prefer use well-tested libraries.')); // brak „to” to błąd, nie parafraza
+  assert.ok(phraseUsed('use well-tested libraries', 'We are using well-tested libraries.'));
   assert.ok(phraseUsed('we use ...', 'We used a queue.'));
   assert.ok(phraseUsed('I try to keep a good balance', 'I tried to keep a good balance.'));
   assert.ok(phraseUsed('do code reviews', 'We are doing code reviews'));
