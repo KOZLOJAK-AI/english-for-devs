@@ -1,0 +1,88 @@
+/* Ekran „Rozmowy rekrutacyjne". Wszystkie klasy mają prefiks iv-, zmienne kolorów pochodzą ze style.css. */
+/* tylko w tym ekranie: plik zostaje podpięty także po wyjściu z niego */
+.iv-view [hidden] { display: none !important; }
+
+.iv-counter { margin: 0 0 .25rem; font-size: 1.1rem; }
+.iv-chips { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0; }
+.iv-chip { min-height: 2.75rem; padding: .4rem .9rem; border-radius: 99px; font-size: .95rem; }
+.iv-chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+.iv-random { width: 100%; margin-bottom: 1rem; }
+
+.iv-list { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.iv-q {
+  width: 100%; min-height: 3.5rem; text-align: left; font-weight: 500;
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .15rem .75rem;
+}
+.iv-q-text { font-weight: 600; overflow-wrap: anywhere; }
+.iv-q-cat { grid-column: 1 / -1; font-size: .85rem; font-weight: 400; }
+
+.iv-badge {
+  display: inline-block; white-space: nowrap; padding: .15rem .6rem; border-radius: 99px;
+  font-size: .85rem; font-weight: 600; color: var(--muted); border: 1px solid var(--border); background: var(--surface);
+}
+.iv-badge.iv-ok { color: #166534; border-color: #86efac; background: #dcfce7; }
+@media (prefers-color-scheme: dark) {
+  .iv-badge.iv-ok { color: #86efac; border-color: #166534; background: #052e16; }
+}
+
+.iv-view { display: flex; flex-direction: column; gap: .75rem; }
+.iv-head { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+.iv-head button { min-height: 2.75rem; padding: .4rem .9rem; }
+.iv-qrow { display: flex; align-items: flex-start; gap: .75rem; }
+.iv-title { margin: 0; flex: 1; font-size: 1.45rem; overflow-wrap: anywhere; }
+.iv-speak { min-width: 3rem; flex: none; padding: .4rem .7rem; }
+.iv-speak-label { display: none; }
+.iv-hint { margin: 0; padding: .6rem .8rem; border-radius: .6rem; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+
+.iv-form { display: flex; flex-direction: column; gap: .5rem; }
+.iv-label { font-weight: 700; }
+.iv-note { margin: 0; font-size: .92rem; }
+.iv-textarea {
+  width: 100%; min-height: 12rem; padding: .8rem; resize: vertical;
+  font: inherit; font-size: 1rem; line-height: 1.5; color: var(--text); background: var(--surface);
+  border: 1px solid var(--border); border-radius: .8rem;
+}
+.iv-wordcount { margin: 0; font-size: .9rem; }
+.iv-error { margin: 0; color: #dc2626; font-weight: 600; }
+.iv-error:empty, .iv-status:empty { display: none; }
+.iv-status { margin: 0; font-weight: 600; }
+.iv-compare { min-height: 3.5rem; }
+
+.iv-result { display: flex; flex-direction: column; gap: .9rem; }
+.iv-result h2 { margin: 0; }
+.iv-result-title:focus { outline: none; }
+.iv-cols { display: grid; gap: .9rem; }
+.iv-card { background: var(--surface); border: 1px solid var(--border); border-radius: .9rem; padding: 1rem; min-width: 0; }
+.iv-card h2, .iv-card h3 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.iv-card p { margin: 0 0 .5rem; }
+.iv-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.iv-star h3 { margin: .5rem 0 .15rem; font-size: .95rem; color: var(--accent); }
+.iv-star > div:first-child h3 { margin-top: 0; }
+
+.iv-score { font-weight: 700; font-size: 1.1rem; }
+.iv-phrases { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.iv-phrases li { display: flex; align-items: flex-start; gap: .6rem; }
+.iv-phrases .iv-badge { flex: none; margin-top: .1rem; min-width: 5.6rem; text-align: center; }
+.iv-phrases b { overflow-wrap: anywhere; }
+
+.iv-mistake { padding: .5rem 0; border-top: 1px solid var(--border); }
+.iv-mistake:first-of-type { border-top: 0; }
+.iv-tag { font-weight: 700; }
+.iv-wrong { color: #b91c1c; text-decoration: line-through; text-decoration-color: color-mix(in srgb, #b91c1c 50%, transparent); }
+.iv-wrong .iv-tag { text-decoration: none; display: inline-block; }
+.iv-right { color: #15803d; }
+@media (prefers-color-scheme: dark) {
+  .iv-wrong { color: #fca5a5; }
+  .iv-right { color: #86efac; }
+}
+
+.iv-actions { display: grid; gap: .6rem; }
+.iv-actions button { min-height: 3.5rem; }
+
+/* Komputer: pasek boczny zabiera 14rem, więc dwie kolumny dopiero od szerszego okna */
+@media (min-width: 60rem) {
+  .iv-cols { grid-template-columns: 1fr 1fr; align-items: start; }
+  .iv-actions { grid-template-columns: 1fr 1fr; }
+  .iv-speak-label { display: inline; }
+  .iv-random { width: auto; }
+}

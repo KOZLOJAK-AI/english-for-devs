@@ -102,6 +102,16 @@ Plik `content/exercises.json` (ścieżka z `CONTENT_DIR`; brak pliku = brak ćwi
 - `GET /api/work/stats` → `{total, done}` (zrobione = jest zapisana odpowiedź)
 - Tabela `exercise_attempt` jest tworzona przez moduł (nie przez `migrations`).
 
+## Rozmowy rekrutacyjne
+
+Ćwiczenie odpowiedzi na typowe pytania z rozmów (33 pytania: o sobie, projekty, behawioralne STAR, techniczne ogólne). Ekran `public/screens/interview.js` (własny CSS: `public/screens/interview.css`, doklejany przez ekran), API w `src/modules/interview.js`. Przebieg: wybierasz pytanie (lista z kategoriami albo „Losowe pytanie”, które najpierw wybiera te jeszcze niećwiczone) → piszesz odpowiedź po angielsku (szkic zapisuje się sam w przeglądarce) → „Porównaj ze wzorcem” pokazuje Twoją odpowiedź obok wzorca (dla pytań behawioralnych podzielonego na S/T/A/R), listę przydatnych zwrotów z oznaczeniem, które z nich użyłeś, typowe błędy Polaków i wskazówkę. „Spróbuj jeszcze raz” zostawia Twoją odpowiedź do poprawy.
+
+- Po „Porównaj” ekran wysyła `POST /api/activity {kind:'interview', units:1}` (błąd ignoruje). Jednostka liczy się **raz na wejście w pytanie** - kolejne „Porównaj” po „Spróbuj jeszcze raz” nie nabijają celu dziennego (odpowiedź i licznik prób zapisują się za każdym razem).
+- Które zwroty „użyłeś”: zwrot dzielimy na fragmenty w miejscach `...`, a każdy fragment musi wystąpić w Twoim tekście jako **kolejne słowa**, w tej samej kolejności co w zwrocie. Wielkość liter i interpunkcja nie grają roli; proste odmiany są wyrównywane (`work/works/worked/working`, `I'm = I am`, `am/is/was = be`, kilka czasowników nieregularnych, np. `went = go`). Jedno słowo ze zwrotu („time” z „on time”) nie zalicza zwrotu, parafraza też nie. To pomoc w nauce, nie sprawdzanie gramatyki. Kod: `public/screens/interview-match.js` (używa go ekran i testy).
+- Wzorcowe odpowiedzi to **przykłady, a nie jedna biografia** (różne wzorce zakładają różne firmy i role) - podstaw własne doświadczenia. Mówi o tym też tekst na ekranie z listą pytań.
+- API: `GET /api/interview/questions[?category=<id>]` → `{categories:[{id,title_pl,total,answered}], questions:[pełna treść + answered]}`; `GET /api/interview/answers/:id` → `{answer, updated_at, attempts}` (404, gdy jeszcze brak odpowiedzi); `PUT /api/interview/answers/:id` `{answer}` (1-5000 znaków po przycięciu spacji) → `{ok, attempts}`; `GET /api/interview/stats` → `{total, answered}`. Odpowiedzi trzyma tabela `interview_answer` (tworzona przez moduł).
+- Treść: `<CONTENT_DIR>/interview.json` (czytany przy każdym zapytaniu, brak pliku = pusta lista). Format: `categories:[{id,title_pl}]` i `questions:[{id, category, question, hint_pl, model_answer, star (tylko behawioralne: situation/task/action/result, a model_answer to te cztery części złożone w całość), useful_phrases:[{phrase,meaning_pl}] (4-7, muszą występować w model_answer), tips_pl, mistakes_pl:[{wrong,right,why_pl}] (0-3)}]`. Id: `<kategoria>-<3 cyfry>`; nie zmieniaj istniejących id, bo pod nimi są zapisane odpowiedzi. Testy: `test/interview-content.test.js`, `test/interview-match.test.js`, `test/interview-api.test.js`.
+
 ## Układ plików
 
 - `src/server.js` - serwer HTTP: pliki z `public/` i API pod `/api/*`; `createServer({dataDir})`
