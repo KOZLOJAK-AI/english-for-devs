@@ -1,0 +1,29 @@
+{
+  "category": "meetings",
+  "title_pl": "Meetings",
+  "description_pl": "Fiszki testowe: meetings",
+  "cards": [
+    {
+      "id": "meetings-001",
+      "term": "agenda",
+      "meaning_pl": "znaczenie agenda",
+      "example": "This is agenda.",
+      "example_pl": "To jest agenda.",
+      "note_pl": "uwaga testowa"
+    },
+    {
+      "id": "meetings-002",
+      "term": "minutes",
+      "meaning_pl": "znaczenie minutes",
+      "example": "This is minutes.",
+      "example_pl": "To jest minutes."
+    },
+    {
+      "id": "meetings-003",
+      "term": "follow-up",
+      "meaning_pl": "znaczenie follow-up",
+      "example": "This is follow-up.",
+      "example_pl": "To jest follow-up."
+    }
+  ]
+}

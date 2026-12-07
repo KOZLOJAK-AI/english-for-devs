@@ -1,0 +1,351 @@
+{
+  "category": "meetings",
+  "title_pl": "Spotkania",
+  "description_pl": "Zwroty na spotkaniach: planning, retro, 1:1, rozmowy zdalne, small talk i organizacja pracy zespołu.",
+  "cards": [
+    {
+      "id": "meetings-001",
+      "term": "sprint planning",
+      "meaning_pl": "planowanie sprintu (spotkanie, na którym wybieramy zadania)",
+      "example": "We'll pick the tickets for the next two weeks during sprint planning.",
+      "example_pl": "Zadania na najbliższe dwa tygodnie wybierzemy podczas planowania sprintu.",
+      "note_pl": "Mówimy „in sprint planning” lub „at sprint planning”, zwykle bez „the”. Spotkanie prowadzi zwykle product owner lub scrum master."
+    },
+    {
+      "id": "meetings-002",
+      "term": "capacity",
+      "meaning_pl": "ile pracy zespół realnie może zrobić w sprincie",
+      "example": "What's our capacity this sprint, with two people on vacation?",
+      "example_pl": "Ile realnie damy radę zrobić w tym sprincie, skoro dwie osoby są na urlopie?",
+      "note_pl": "Nie mylić z „ability” (umiejętność). „Capacity” to dostępny czas zespołu, nie poziom umiejętności."
+    },
+    {
+      "id": "meetings-003",
+      "term": "let's circle back",
+      "meaning_pl": "wróćmy do tego później (odłożenie tematu)",
+      "example": "Let's circle back to this after the demo.",
+      "example_pl": "Wróćmy do tego po demo.",
+      "note_pl": "Nieformalne, bardzo popularne w firmach. „Circle back to” + temat. Bywa używane też po to, by uniknąć odpowiedzi od razu."
+    },
+    {
+      "id": "meetings-004",
+      "term": "take this offline",
+      "meaning_pl": "omówić to poza spotkaniem (osobno, w mniejszym gronie)",
+      "example": "Let's take this offline; it's too detailed for the whole group.",
+      "example_pl": "Omówmy to osobno; to zbyt szczegółowe dla całej grupy.",
+      "note_pl": "„Offline” znaczy tu „poza tym spotkaniem”, a nie „bez internetu”. To uprzejmy sposób na zakończenie dygresji."
+    },
+    {
+      "id": "meetings-005",
+      "term": "action item",
+      "meaning_pl": "zadanie do wykonania ustalone na spotkaniu",
+      "example": "My action item is to update the documentation by Friday.",
+      "example_pl": "Moje zadanie ze spotkania to zaktualizowanie dokumentacji do piątku.",
+      "note_pl": "Akcent na pierwszą część: „AK-szyn”. „Action items” zapisuje się w notatkach razem z osobą odpowiedzialną."
+    },
+    {
+      "id": "meetings-006",
+      "term": "I'd like to push back on that",
+      "meaning_pl": "chciałbym zgłosić zastrzeżenia (grzeczny sprzeciw)",
+      "example": "I'd like to push back on that deadline; it isn't realistic.",
+      "example_pl": "Chciałbym zgłosić zastrzeżenia do tego terminu; jest nierealny.",
+      "note_pl": "Nie jest niegrzeczne, jeśli podasz powód. Rzeczownik: „pushback”. Z innym przedmiotem: „push back on the scope”."
+    },
+    {
+      "id": "meetings-007",
+      "term": "could you repeat that",
+      "meaning_pl": "czy możesz to powtórzyć? (grzeczna prośba)",
+      "example": "Sorry, could you repeat that last part? The audio cut out.",
+      "example_pl": "Przepraszam, możesz powtórzyć tę ostatnią część? Dźwięk się urwał.",
+      "note_pl": "Grzeczniejsze niż samo „What?”. Można też powiedzieć: „Sorry, I didn't catch that”."
+    },
+    {
+      "id": "meetings-008",
+      "term": "you're on mute",
+      "meaning_pl": "masz wyłączony mikrofon",
+      "example": "Anna, you're on mute. We can't hear you.",
+      "example_pl": "Anno, masz wyłączony mikrofon. Nie słyszymy cię.",
+      "note_pl": "Mówimy „on mute”, nie „in mute”. Odwrotnie: „Please unmute yourself”."
+    },
+    {
+      "id": "meetings-009",
+      "term": "sync",
+      "meaning_pl": "krótkie spotkanie, by uzgodnić stan prac",
+      "example": "Let's have a quick sync tomorrow morning to align on the API.",
+      "example_pl": "Zróbmy jutro rano krótkie spotkanie, żeby uzgodnić sprawy dotyczące API.",
+      "note_pl": "Wymowa: /sɪŋk/, tak samo jak „sink” (zlew). Jako czasownik: „sync up”."
+    },
+    {
+      "id": "meetings-010",
+      "term": "agenda",
+      "meaning_pl": "plan spotkania, lista tematów",
+      "example": "Could you send the agenda ahead of the meeting?",
+      "example_pl": "Czy możesz wysłać plan spotkania z wyprzedzeniem?",
+      "note_pl": "Wymowa: /əˈdʒendə/ („adżenda”). Po angielsku to po prostu lista punktów spotkania."
+    },
+    {
+      "id": "meetings-011",
+      "term": "meet a deadline",
+      "meaning_pl": "dotrzymać terminu",
+      "example": "We can meet the deadline if we cut one small feature.",
+      "example_pl": "Dotrzymamy terminu, jeśli wytniemy jedną małą funkcję.",
+      "note_pl": "Mówimy „meet a deadline”, nie „keep a deadline”. Samo „deadline” to ostateczny termin; termin spotkania to „appointment”."
+    },
+    {
+      "id": "meetings-012",
+      "term": "keep stakeholders in the loop",
+      "meaning_pl": "informować interesariuszy na bieżąco",
+      "example": "Please keep stakeholders in the loop about the delay.",
+      "example_pl": "Informuj proszę interesariuszy na bieżąco o opóźnieniu.",
+      "note_pl": "„Stakeholder” = interesariusz, osoba spoza zespołu zainteresowana wynikiem (klient, dział biznesowy). Wymowa: „stejkhołder”."
+    },
+    {
+      "id": "meetings-013",
+      "term": "share my screen",
+      "meaning_pl": "udostępnić swój ekran",
+      "example": "Let me share my screen so you can see the dashboard.",
+      "example_pl": "Udostępnię swój ekran, żebyście zobaczyli dashboard.",
+      "note_pl": "Mówimy „share my screen”, nie „show my screen”. Czasem to „present”."
+    },
+    {
+      "id": "meetings-014",
+      "term": "can everyone see my screen",
+      "meaning_pl": "czy wszyscy widzą mój ekran? (po udostępnieniu)",
+      "example": "Can everyone see my screen, or is the text too small?",
+      "example_pl": "Czy wszyscy widzą mój ekran, czy tekst jest za mały?",
+      "note_pl": "Pytasz tak zaraz po udostępnieniu ekranu. Możesz dodać: „Let me know if I should zoom in”."
+    },
+    {
+      "id": "meetings-015",
+      "term": "you're breaking up",
+      "meaning_pl": "urywa ci się dźwięk, nie słychać cię wyraźnie",
+      "example": "Sorry, you're breaking up. Could you turn off your camera?",
+      "example_pl": "Przepraszam, urywa ci się dźwięk. Możesz wyłączyć kamerę?",
+      "note_pl": "Podobne: „you're cutting out” (dźwięk znika na chwilę). W tym kontekście „break up” nie znaczy „zerwać z kimś”."
+    },
+    {
+      "id": "meetings-016",
+      "term": "let me rephrase",
+      "meaning_pl": "pozwól, że powiem to inaczej",
+      "example": "Let me rephrase that, because I don't think I was clear.",
+      "example_pl": "Pozwól, że powiem to inaczej, bo chyba nie byłem jasny.",
+      "note_pl": "„Rephrase” = sformułować jeszcze raz. Wymowa: /riːˈfreɪz/."
+    },
+    {
+      "id": "meetings-017",
+      "term": "I see your point, but",
+      "meaning_pl": "rozumiem twój punkt widzenia, ale… (grzeczna niezgoda)",
+      "example": "I see your point, but I'm worried about the timeline.",
+      "example_pl": "Rozumiem twój punkt widzenia, ale martwi mnie harmonogram.",
+      "note_pl": "„See your point” znaczy tu „rozumieć”, nie „widzieć punkt”. Łagodzi niezgodę przed słowem „but”."
+    },
+    {
+      "id": "meetings-018",
+      "term": "I'm not sure I follow",
+      "meaning_pl": "nie jestem pewien, czy nadążam",
+      "example": "I'm not sure I follow. Could you give an example?",
+      "example_pl": "Nie jestem pewien, czy nadążam. Możesz podać przykład?",
+      "note_pl": "„Follow” = nadążać za tokiem wypowiedzi. Łagodniejsze niż „I don't understand”, które może brzmieć jak zarzut."
+    },
+    {
+      "id": "meetings-019",
+      "term": "parking lot",
+      "meaning_pl": "lista tematów odłożonych na później",
+      "example": "Let's put that in the parking lot and move on.",
+      "example_pl": "Odłóżmy to na później i przejdźmy dalej.",
+      "note_pl": "Dosłownie „parking”. Na spotkaniu to temat poza agendą, do omówienia później."
+    },
+    {
+      "id": "meetings-020",
+      "term": "retro",
+      "meaning_pl": "retrospektywa (spotkanie zespołu po sprincie)",
+      "example": "In the retro, we talked about flaky tests and slow reviews.",
+      "example_pl": "Na retrospektywie rozmawialiśmy o niestabilnych testach i wolnych recenzjach.",
+      "note_pl": "Skrót od „retrospective”. Mówimy „in the retro” lub „at the retro”. „Flaky” = raz przechodzi, raz nie."
+    },
+    {
+      "id": "meetings-021",
+      "term": "one-on-one",
+      "meaning_pl": "spotkanie w cztery oczy z szefem (1:1)",
+      "example": "I have a one-on-one with my manager at 3 p.m.",
+      "example_pl": "O 15:00 mam spotkanie 1:1 ze swoim szefem.",
+      "note_pl": "Pisane też „1:1”. Służy do rozmowy o rozwoju, zadaniach i problemach, nie tylko o statusie."
+    },
+    {
+      "id": "meetings-022",
+      "term": "small talk",
+      "meaning_pl": "rozmowa towarzyska na luźne tematy",
+      "example": "We made some small talk before the meeting started.",
+      "example_pl": "Pogadaliśmy trochę o niczym, zanim spotkanie się zaczęło.",
+      "note_pl": "Rzeczownik niepoliczalny: „small talk”, a nie „little talk”. Dobre tematy: weekend, pogoda, plany."
+    },
+    {
+      "id": "meetings-023",
+      "term": "how was your weekend",
+      "meaning_pl": "jak minął weekend? (otwarcie rozmowy w poniedziałek)",
+      "example": "How was your weekend? Did you do anything fun?",
+      "example_pl": "Jak minął weekend? Robiłeś coś fajnego?",
+      "note_pl": "To szybkie, bezpieczne pytanie. Typowa odpowiedź: „Pretty good, thanks. How about yours?”."
+    },
+    {
+      "id": "meetings-024",
+      "term": "run over",
+      "meaning_pl": "przeciągnąć się (o spotkaniu)",
+      "example": "The meeting ran over by ten minutes, so I'm a bit late.",
+      "example_pl": "Spotkanie przeciągnęło się o dziesięć minut, więc jestem trochę spóźniony.",
+      "note_pl": "Odmiana: run, ran, run. „Run over” znaczy też „przejechać kogoś”, ale tu chodzi o czas."
+    },
+    {
+      "id": "meetings-025",
+      "term": "reschedule",
+      "meaning_pl": "przełożyć na inny termin",
+      "example": "Can we reschedule to Thursday? I have a conflict on Wednesday.",
+      "example_pl": "Czy możemy przełożyć na czwartek? W środę mam kolizję w kalendarzu.",
+      "note_pl": "„Reschedule” = ustalić nowy termin, a „postpone” = odłożyć. Kolizję terminów nazywamy „a conflict”."
+    },
+    {
+      "id": "meetings-026",
+      "term": "jump on a call",
+      "meaning_pl": "wskoczyć na szybką rozmowę",
+      "example": "Do you have five minutes to jump on a call?",
+      "example_pl": "Masz pięć minut, żeby wskoczyć na szybką rozmowę?",
+      "note_pl": "Nieformalne. „Hop on a call” znaczy to samo. Przyimek „on”, nie „in”."
+    },
+    {
+      "id": "meetings-027",
+      "term": "loop in",
+      "meaning_pl": "dołączyć kogoś do rozmowy lub wątku",
+      "example": "Can we loop in the QA team before we decide?",
+      "example_pl": "Czy możemy włączyć do rozmowy zespół QA, zanim zdecydujemy?",
+      "note_pl": "Mówimy „loop someone in”. Być „in the loop” = być na bieżąco."
+    },
+    {
+      "id": "meetings-028",
+      "term": "touch base",
+      "meaning_pl": "krótko się skontaktować, zsynchronizować",
+      "example": "Let's touch base on Monday to see where we are.",
+      "example_pl": "Skontaktujmy się w poniedziałek i zobaczmy, jak stoimy.",
+      "note_pl": "Nieformalne, z baseballu. Mówi się „touch base with someone” lub „touch base on something”."
+    },
+    {
+      "id": "meetings-029",
+      "term": "on the same page",
+      "meaning_pl": "mieć wspólne rozumienie, zgadzać się co do planu",
+      "example": "Let's make sure we're all on the same page before we start.",
+      "example_pl": "Upewnijmy się, że wszyscy rozumiemy to tak samo, zanim zaczniemy.",
+      "note_pl": "Idiom, dosłownie „na tej samej stronie”. Pytanie: „Are we on the same page?”."
+    },
+    {
+      "id": "meetings-030",
+      "term": "next steps",
+      "meaning_pl": "kolejne kroki, plan dalszych działań",
+      "example": "Let's summarize the next steps before we leave.",
+      "example_pl": "Podsumujmy kolejne kroki, zanim wyjdziemy.",
+      "note_pl": "Zwykle w liczbie mnogiej. Często pojawia się w notatkach ze spotkania obok „action items”."
+    },
+    {
+      "id": "meetings-031",
+      "term": "to recap",
+      "meaning_pl": "podsumowując (krótkie powtórzenie ustaleń)",
+      "example": "Just to recap: Tom will fix the build and I'll update the docs.",
+      "example_pl": "Podsumowując: Tom naprawi build, a ja zaktualizuję dokumentację.",
+      "note_pl": "„Recap” to skrót od „recapitulate”. Rzeczownik: „a quick recap”. Czasownik zwykle po „to” lub „let me”: „Let me recap”."
+    },
+    {
+      "id": "meetings-032",
+      "term": "does that make sense",
+      "meaning_pl": "czy to ma sens? czy jest jasne?",
+      "example": "I'd like to move the deployment to Tuesday. Does that make sense?",
+      "example_pl": "Chciałbym przenieść wdrożenie na wtorek. Czy to ma sens?",
+      "note_pl": "Naturalne pytanie sprawdzające, czy rozmówca rozumie. „Is that clear?” brzmi jak nauczyciel do ucznia."
+    },
+    {
+      "id": "meetings-033",
+      "term": "meeting notes",
+      "meaning_pl": "notatki ze spotkania",
+      "example": "I'll send out the meeting notes right after the call.",
+      "example_pl": "Wyślę notatki ze spotkania zaraz po rozmowie.",
+      "note_pl": "„Meeting notes” są nieformalne, a „minutes” (zawsze w liczbie mnogiej) to oficjalny protokół. „Send out” = rozesłać."
+    },
+    {
+      "id": "meetings-034",
+      "term": "hard stop",
+      "meaning_pl": "sztywny koniec (muszę skończyć dokładnie o danej godzinie)",
+      "example": "I have a hard stop at 4 p.m., so we should finish by then.",
+      "example_pl": "O 16:00 muszę już kończyć, więc zmieśćmy się do tej pory.",
+      "note_pl": "Używasz tego, gdy zaraz po spotkaniu masz inny obowiązek. Zwykle: „a hard stop at” + godzina."
+    },
+    {
+      "id": "meetings-035",
+      "term": "can I jump in",
+      "meaning_pl": "czy mogę się wtrącić? (grzeczne przerwanie)",
+      "example": "Sorry to interrupt, but can I jump in for a second?",
+      "example_pl": "Przepraszam, że przerywam, ale czy mogę się na chwilę wtrącić?",
+      "note_pl": "Grzeczne wejście w słowo. Można też: „Can I add something?”. Przerwanie bez takiego zwrotu brzmi niegrzecznie."
+    },
+    {
+      "id": "meetings-036",
+      "term": "feel free to",
+      "meaning_pl": "śmiało, możesz (uprzejma zachęta)",
+      "example": "Feel free to interrupt me if you have any questions.",
+      "example_pl": "Śmiało przerywaj mi, jeśli masz jakieś pytania.",
+      "note_pl": "Po „feel free to” czasownik w formie podstawowej. To uprzejma zachęta, nie pozwolenie w stylu „You may”."
+    },
+    {
+      "id": "meetings-037",
+      "term": "can you hear me",
+      "meaning_pl": "słyszycie mnie? (sprawdzenie dźwięku)",
+      "example": "Can you hear me? I'm not sure my microphone is working.",
+      "example_pl": "Słyszycie mnie? Nie jestem pewien, czy mój mikrofon działa.",
+      "note_pl": "Typowe pytanie na początku rozmowy zdalnej. Odpowiedź: „Yes, loud and clear”."
+    },
+    {
+      "id": "meetings-038",
+      "term": "I have to drop off",
+      "meaning_pl": "muszę opuścić rozmowę (wcześniej niż reszta)",
+      "example": "Sorry, I have to drop off in five minutes for another call.",
+      "example_pl": "Przepraszam, za pięć minut muszę się rozłączyć, bo mam inne spotkanie.",
+      "note_pl": "„Drop off the call” = opuścić rozmowę. „Drop off” znaczy też podrzucić coś lub zasnąć, ale tu chodzi o spotkanie."
+    },
+    {
+      "id": "meetings-039",
+      "term": "let's get started",
+      "meaning_pl": "zaczynajmy (otwarcie spotkania)",
+      "example": "Let's get started; we have a lot to cover today.",
+      "example_pl": "Zaczynajmy; mamy dziś dużo do omówienia.",
+      "note_pl": "Neutralne otwarcie spotkania. „Let's begin” jest bardziej formalne. Kończysz słowami „Let's wrap up”."
+    },
+    {
+      "id": "meetings-040",
+      "term": "I'll follow up",
+      "meaning_pl": "wrócę do tego i dam znać (po spotkaniu)",
+      "example": "I'll follow up with the client and send you the details tomorrow.",
+      "example_pl": "Skontaktuję się z klientem jeszcze raz i jutro wyślę ci szczegóły.",
+      "note_pl": "Mówimy „follow up with someone” lub „follow up on something”. Rzeczownik „a follow-up” to dalsza wiadomość lub spotkanie."
+    },
+    {
+      "id": "meetings-041",
+      "term": "let's table this",
+      "meaning_pl": "odłóżmy ten temat (w USA)",
+      "example": "Let's table this until we have the numbers from the client.",
+      "example_pl": "Odłóżmy ten temat, aż dostaniemy liczby od klienta.",
+      "note_pl": "Uwaga: w USA „table” = odłożyć, a w Wielkiej Brytanii bywa odwrotnie (wnieść pod obrady). Gdy nie wiesz, kto słucha, powiedz „let's postpone this”. Różnica: „table” odkłada temat do czasu, aż coś się wyjaśni (np. dojdą dane), „circle back” obiecuje powrót do niego, a „take offline” przenosi rozmowę do mniejszego grona."
+    },
+    {
+      "id": "meetings-042",
+      "term": "I'm afraid I disagree",
+      "meaning_pl": "niestety się nie zgadzam (grzecznie)",
+      "example": "I'm afraid I disagree; I think the risk is too high.",
+      "example_pl": "Niestety się nie zgadzam; uważam, że ryzyko jest zbyt duże.",
+      "note_pl": "„I'm afraid” znaczy tu „niestety”, a nie „boję się”. To grzeczny wstęp do niezgody."
+    },
+    {
+      "id": "meetings-043",
+      "term": "could we move on",
+      "meaning_pl": "czy możemy przejść dalej?",
+      "example": "Could we move on? We still have two topics left.",
+      "example_pl": "Czy możemy przejść dalej? Zostały nam jeszcze dwa tematy.",
+      "note_pl": "Grzeczne popędzenie rozmowy. Dokładniej: „Could we move on to the next topic?”."
+    }
+  ]
+}
