@@ -1,0 +1,84 @@
+/* Ekran „CV i LinkedIn". Klasy mają prefiks cv-, zmienne kolorów pochodzą ze style.css. */
+/* tylko w tym ekranie: plik zostaje podpięty także po wyjściu z niego */
+.cv-view [hidden] { display: none !important; }
+.cv-view { display: flex; flex-direction: column; gap: .75rem; }
+.cv-title { margin: 0; font-size: 1.45rem; overflow-wrap: anywhere; }
+.cv-title:focus { outline: none; }
+.cv-h2 { margin: 0 0 .5rem; font-size: 1.1rem; }
+.cv-h3 { margin: 0 0 .5rem; font-size: 1rem; }
+.cv-view p { margin: 0; }
+.cv-back { align-self: flex-start; min-height: 2.75rem; padding: .4rem .9rem; }
+
+.cv-chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.cv-chip { min-height: 2.75rem; padding: .4rem .9rem; border-radius: 99px; font-size: .95rem; }
+.cv-chip[aria-pressed="true"] { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+
+.cv-list, .cv-tools, .cv-cards, .cv-phrases { list-style: none; margin: 0; padding: 0; display: grid; gap: .6rem; }
+.cv-item, .cv-tool {
+  width: 100%; min-height: 3.5rem; text-align: left; font-weight: 500;
+  display: grid; grid-template-columns: 1fr auto; align-items: center; gap: .15rem .75rem;
+}
+.cv-item-title { font-weight: 700; overflow-wrap: anywhere; }
+.cv-item-use { grid-column: 1 / -1; font-size: .9rem; font-weight: 400; }
+.cv-tool { grid-template-columns: 1fr auto; }
+.cv-badge {
+  white-space: nowrap; padding: .15rem .6rem; border-radius: 99px; font-size: .85rem; font-weight: 600;
+  color: #166534; border: 1px solid #86efac; background: #dcfce7;
+}
+@media (prefers-color-scheme: dark) { .cv-badge { color: #86efac; border-color: #166534; background: #052e16; } }
+.cv-badge.cv-badge-warn { color: #92400e; border-color: #fcd34d; background: #fef3c7; }
+@media (prefers-color-scheme: dark) { .cv-badge.cv-badge-warn { color: #fcd34d; border-color: #92400e; background: #451a03; } }
+
+.cv-use { padding: .6rem .8rem; border-radius: .6rem; background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.cv-cols { display: grid; gap: .9rem; }
+.cv-card { background: var(--surface); border: 1px solid var(--border); border-radius: .9rem; padding: 1rem; min-width: 0; }
+.cv-card > p + p { margin-top: .5rem; }
+.cv-hint { font-size: .9rem; margin-bottom: .5rem !important; }
+
+.cv-field { display: flex; flex-direction: column; gap: .25rem; margin-bottom: .75rem; }
+.cv-field label, .cv-label { font-weight: 600; }
+.cv-input {
+  width: 100%; min-height: 2.75rem; padding: .6rem .8rem; font: inherit; font-size: 1rem; line-height: 1.4;
+  color: var(--text); background: var(--bg); border: 1px solid var(--border); border-radius: .7rem; resize: vertical;
+}
+.cv-input::placeholder { color: var(--muted); opacity: .8; }
+
+.cv-preview {
+  white-space: pre-wrap; overflow-wrap: anywhere; line-height: 1.55; padding: .8rem; border-radius: .7rem;
+  background: var(--bg); border: 1px solid var(--border);
+}
+.cv-empty { padding: 0 .2rem; border-radius: .25rem; color: var(--text); background: color-mix(in srgb, var(--accent) 28%, transparent); }
+.cv-counter { margin-top: .5rem !important; font-size: .9rem; }
+.cv-counter.cv-over { color: #b91c1c; font-weight: 700; }
+@media (prefers-color-scheme: dark) { .cv-counter.cv-over { color: #fca5a5; } }
+.cv-warn { color: #b91c1c; font-weight: 600; }
+@media (prefers-color-scheme: dark) { .cv-warn { color: #fca5a5; } }
+.cv-warn:empty, .cv-status:empty { display: none; }
+.cv-status { margin-top: .5rem !important; font-weight: 600; }
+
+.cv-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .75rem; }
+.cv-actions button { min-height: 3rem; }
+.cv-copy { grid-column: 1 / -1; min-height: 3.5rem !important; }
+.cv-speak { min-width: 3rem; flex: none; padding: .4rem .7rem; }
+.cv-speak-label { display: inline; }
+
+.cv-phrases li b { overflow-wrap: anywhere; }
+.cv-row { display: flex; align-items: flex-start; justify-content: space-between; gap: .75rem; }
+.cv-row > * { min-width: 0; }
+.cv-verb { font-size: 1.1rem; }
+.cv-example { margin-top: .4rem !important; overflow-wrap: anywhere; }
+.cv-tag { font-weight: 700; }
+.cv-weak { color: #b91c1c; text-decoration: line-through; text-decoration-color: color-mix(in srgb, #b91c1c 50%, transparent); overflow-wrap: anywhere; }
+.cv-weak .cv-tag { text-decoration: none; display: inline-block; }
+.cv-strong { color: #15803d; overflow-wrap: anywhere; }
+@media (prefers-color-scheme: dark) { .cv-weak { color: #fca5a5; } .cv-strong { color: #86efac; } }
+.cv-offscreen { position: fixed; top: 0; left: 0; width: 1px; height: 1px; opacity: 0; }
+
+/* Komputer: pasek boczny zabiera 14rem, więc dwie kolumny dopiero od szerszego okna */
+@media (min-width: 60rem) {
+  .cv-cols { grid-template-columns: 1fr 1fr; align-items: start; }
+  .cv-sticky { position: sticky; top: 1rem; }
+  .cv-actions { grid-template-columns: repeat(3, 1fr); }
+  .cv-copy { grid-column: auto; min-height: 3rem !important; }
+  .cv-cards { grid-template-columns: 1fr 1fr; align-items: start; }
+}

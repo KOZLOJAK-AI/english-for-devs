@@ -4,6 +4,7 @@ const SHELL = [
   '/screens/home.js', '/screens/flashcards.js', '/screens/interview.js', '/screens/interview.css', '/screens/interview-match.js',
   '/screens/work.js', '/screens/work-match.js', '/screens/work.css', '/screens/cv.js',
   '/icons/icon-192.png',
+  '/screens/cv.css', '/screens/cv-fill.js',
 ];
 
 self.addEventListener('install', (e) => {
