@@ -278,10 +278,10 @@
     {
       "id": "code-review-035",
       "term": "ship it",
-      "meaning_pl": "wdrażaj to, pora wypuścić (nieformalne zatwierdzenie)",
+      "meaning_pl": "puszczaj to / wypuszczamy (nieformalne zatwierdzenie)",
       "example": "Ship it! The tests pass and the change looks safe.",
       "example_pl": "Wypuszczamy! Testy przechodzą, a zmiana wygląda bezpiecznie.",
-      "note_pl": "Bardzo nieformalne, mocniejsze niż „LGTM”. Używaj w zespole, który tak mówi."
+      "note_pl": "Bardzo nieformalne, zwykle gdy zmiana może iść od razu na produkcję."
     },
     {
       "id": "code-review-036",
@@ -313,7 +313,7 @@
       "meaning_pl": "czy mógłbyś dodać więcej kontekstu (do opisu zmiany)",
       "example": "Could you add more context to the PR description?",
       "example_pl": "Czy mógłbyś dodać więcej kontekstu do opisu PR-a?",
-      "note_pl": "„Context” nie ma liczby mnogiej. Pytasz grzecznie, bo autor sam wie najlepiej, po co zrobił zmianę."
+      "note_pl": "W tym znaczeniu „context” jest niepoliczalne: „more context”, nie „more contexts”. Pytasz grzecznie, bo autor sam wie najlepiej, po co zrobił zmianę."
     }
   ]
 }

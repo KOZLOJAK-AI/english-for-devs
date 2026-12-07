@@ -68,3 +68,24 @@ test('countWords liczy słowa i ignoruje nadmiar spacji', () => {
   assert.equal(countWords('  one   two\nthree '), 3);
   assert.equal(countWords('   '), 0);
 });
+
+test('krótkie czasowniki: use/using/used, try/tried, do/doing, go/going to ta sama forma', () => {
+  assert.ok(phraseUsed('I prefer to use well-tested libraries', 'I prefer to use well-tested libraries.'));
+  assert.ok(!phraseUsed('I prefer to use well-tested libraries', 'I prefer use well-tested libraries.')); // brak „to” to błąd, nie parafraza
+  assert.ok(phraseUsed('use well-tested libraries', 'We are using well-tested libraries.'));
+  assert.ok(phraseUsed('we use ...', 'We used a queue.'));
+  assert.ok(phraseUsed('I try to keep a good balance', 'I tried to keep a good balance.'));
+  assert.ok(phraseUsed('do code reviews', 'We are doing code reviews'));
+  assert.ok(phraseUsed('go on longer rides', 'We are going on longer rides'));
+  assert.ok(!phraseUsed('I use well-tested libraries', 'I choose well-tested libraries'));
+});
+
+test('zwroty z content/interview.json przyjmują poprawne parafrazy (wersja z „...”)', () => {
+  assert.ok(phraseUsed('I rolled ... back', 'I rolled back the change'));
+  assert.ok(phraseUsed('As soon as I noticed ...', 'As soon as I noticed the problem, I stopped it'));
+  assert.ok(phraseUsed('I was one of ...', 'I was one of three developers'));
+  assert.ok(phraseUsed('part of a team of ...', 'I was a part of a team of five'));
+  assert.ok(phraseUsed('... the access it really needs', 'Each service gets only the access it really needs'));
+  assert.ok(phraseUsed('Recently ... started ...', 'Recently I started cooking'));
+  assert.ok(phraseUsed('Recently ... started ...', "Recently I've started learning to cook"));
+});

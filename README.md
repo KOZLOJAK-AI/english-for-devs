@@ -13,6 +13,7 @@ npm start
 - `PORT` - port serwera (domyślnie 3000), np. `PORT=4100 npm start`
 - `DATA_DIR` - katalog na bazę `app.db` (domyślnie `./data`, tworzy się sam; jest w `.gitignore`)
 - `CONTENT_DIR` - katalog z treściami (domyślnie `./content`); fiszki czyta z `<CONTENT_DIR>/flashcards/`
+- `APP_TZ` - strefa czasowa, w której liczony jest „dzień” (postęp, serie, powtórki fiszek); domyślnie `Europe/Warsaw`. Systemowa zmienna `TZ` jest ignorowana. Błędna wartość (np. literówka) nie psuje aplikacji: przy starcie pojawia się ostrzeżenie w logu i działa `Europe/Warsaw`. Kod: `src/day.js` (jedyne miejsce, które liczy dzień).
 
 Aplikacja nasłuchuje na `0.0.0.0`, a dostęp ma być tylko przez Tailscale (brak logowania - nie wystawiaj jej publicznie).
 
@@ -42,7 +43,7 @@ export default function register({ route, db }) {
 
 ## Fiszki
 
-Powtórki rozłożone w czasie (uproszczony SM-2, `src/srs.js`), ekran `public/screens/flashcards.js`, API w `src/modules/flashcards.js`. Fiszki ćwiczy się: „Pokaż odpowiedź” (spacja) → ocena „Nie umiem / Trudne / Dobrze / Łatwe” (klawisze 1-4). „Nie umiem” wraca w tej samej sesji po 4 innych kartach. Dziennie wchodzi max 10 nowych kart. Ease mieści się w 1,3-3,0, a odstęp ma sufit 365 dni. Odsłuch to głos przeglądarki (bez zewnętrznych usług); bez obsługi mowy przyciski odsłuchu są ukryte.
+Powtórki rozłożone w czasie (uproszczony SM-2, `src/srs.js`), ekran `public/screens/flashcards.js`, API w `src/modules/flashcards.js`. Fiszki ćwiczy się: „Pokaż odpowiedź” (spacja) → ocena „Nie umiem / Trudne / Dobrze / Łatwe” (klawisze 1-4). „Nie umiem” wraca w tej samej sesji po 4 innych kartach. Dziennie wchodzi max 10 nowych kart. Ease mieści się w 1,3-3,0, a odstęp ma sufit 365 dni. Odsłuch to głos przeglądarki (bez zewnętrznych usług); bez obsługi mowy albo bez angielskiego głosu przyciski odsłuchu są ukryte (raz pokazuje się o tym informacja po polsku).
 
 ### Format treści
 
@@ -61,11 +62,11 @@ Plik `content/flashcards/<kategoria>.json` na kategorię (docelowe: `standup`, `
 
 ### API w skrócie
 
-- `GET /api/flashcards/categories` → `[{id, title_pl, description_pl, total, new, due, learned}]` (learned = odstęp ≥ 21 dni)
+- `GET /api/flashcards/categories` → `[{id, title_pl, description_pl, total, new, new_left, due, learned}]` (learned = odstęp ≥ 21 dni; `new` to nowe karty, ale nie więcej niż zostało z dziennego limitu 10, a `new_left` to ten pozostały limit - ekran używa go do sumy w kafelku „Wszystkie kategorie”)
 - `GET /api/flashcards/session?category=<id|all>&limit=20` → `{cards: [...]}`: najpierw zaległe powtórki (najstarsze pierwsze), potem nowe (łącznie max 10 nowych dziennie). Karta ma pełną treść, `isNew` i `previews` (za ile dni wróci przy każdej ocenie).
 - `POST /api/flashcards/review` `{cardId, grade}` (`again|hard|good|easy`) → `{ok, interval_days, due_day, previews}`; zła ocena 400, nieznana karta 404.
 - `GET /api/flashcards/stats` → `{total, seen, learned, dueToday, reviewedToday}`
-- Stan kart: tabela `card_state` (tworzona przez moduł, nie przez `migrations`). Dzień liczony w strefie `TZ` (domyślnie `Europe/Warsaw`).
+- Stan kart: tabela `card_state` (tworzona przez moduł, nie przez `migrations`). Dzień liczony w strefie `APP_TZ` (domyślnie `Europe/Warsaw`). Karta bez `example` lub `meaning_pl` jest pomijana (ostrzeżenie w logu).
 - Po każdej ocenie ekran wysyła `POST /api/activity {kind:'flashcard', units:1}` (błąd ignoruje).
 
 ## Codzienna praca
@@ -107,7 +108,7 @@ Plik `content/exercises.json` (ścieżka z `CONTENT_DIR`; brak pliku = brak ćwi
 Ćwiczenie odpowiedzi na typowe pytania z rozmów (33 pytania: o sobie, projekty, behawioralne STAR, techniczne ogólne). Ekran `public/screens/interview.js` (własny CSS: `public/screens/interview.css`, doklejany przez ekran), API w `src/modules/interview.js`. Przebieg: wybierasz pytanie (lista z kategoriami albo „Losowe pytanie”, które najpierw wybiera te jeszcze niećwiczone) → piszesz odpowiedź po angielsku (szkic zapisuje się sam w przeglądarce) → „Porównaj ze wzorcem” pokazuje Twoją odpowiedź obok wzorca (dla pytań behawioralnych podzielonego na S/T/A/R), listę przydatnych zwrotów z oznaczeniem, które z nich użyłeś, typowe błędy Polaków i wskazówkę. „Spróbuj jeszcze raz” zostawia Twoją odpowiedź do poprawy.
 
 - Po „Porównaj” ekran wysyła `POST /api/activity {kind:'interview', units:1}` (błąd ignoruje). Jednostka liczy się **raz na wejście w pytanie** - kolejne „Porównaj” po „Spróbuj jeszcze raz” nie nabijają celu dziennego (odpowiedź i licznik prób zapisują się za każdym razem).
-- Które zwroty „użyłeś”: zwrot dzielimy na fragmenty w miejscach `...`, a każdy fragment musi wystąpić w Twoim tekście jako **kolejne słowa**, w tej samej kolejności co w zwrocie. Wielkość liter i interpunkcja nie grają roli; proste odmiany są wyrównywane (`work/works/worked/working`, `I'm = I am`, `am/is/was = be`, kilka czasowników nieregularnych, np. `went = go`). Jedno słowo ze zwrotu („time” z „on time”) nie zalicza zwrotu, parafraza też nie. To pomoc w nauce, nie sprawdzanie gramatyki. Kod: `public/screens/interview-match.js` (używa go ekran i testy).
+- Które zwroty „użyłeś”: zwrot dzielimy na fragmenty w miejscach `...`, a każdy fragment musi wystąpić w Twoim tekście jako **kolejne słowa**, w tej samej kolejności co w zwrocie. Wielkość liter i interpunkcja nie grają roli; proste odmiany są wyrównywane (`work/works/worked/working`, `I'm = I am`, `am/is/was = be`, kilka czasowników nieregularnych, np. `went = go`, oraz krótkie `use/using/used`, `try/tried`, `do/doing`, `go/going`). Jedno słowo ze zwrotu („time” z „on time”) nie zalicza zwrotu, parafraza też nie. To pomoc w nauce, nie sprawdzanie gramatyki. Kod: `public/screens/interview-match.js` (używa go ekran i testy).
 - Wzorcowe odpowiedzi to **przykłady, a nie jedna biografia** (różne wzorce zakładają różne firmy i role) - podstaw własne doświadczenia. Mówi o tym też tekst na ekranie z listą pytań.
 - API: `GET /api/interview/questions[?category=<id>]` → `{categories:[{id,title_pl,total,answered}], questions:[pełna treść + answered]}`; `GET /api/interview/answers/:id` → `{answer, updated_at, attempts}` (404, gdy jeszcze brak odpowiedzi); `PUT /api/interview/answers/:id` `{answer}` (1-5000 znaków po przycięciu spacji) → `{ok, attempts}`; `GET /api/interview/stats` → `{total, answered}`. Odpowiedzi trzyma tabela `interview_answer` (tworzona przez moduł).
 - Treść: `<CONTENT_DIR>/interview.json` (czytany przy każdym zapytaniu, brak pliku = pusta lista). Format: `categories:[{id,title_pl}]` i `questions:[{id, category, question, hint_pl, model_answer, star (tylko behawioralne: situation/task/action/result, a model_answer to te cztery części złożone w całość), useful_phrases:[{phrase,meaning_pl}] (4-7, muszą występować w model_answer), tips_pl, mistakes_pl:[{wrong,right,why_pl}] (0-3)}]`. Id: `<kategoria>-<3 cyfry>`; nie zmieniaj istniejących id, bo pod nimi są zapisane odpowiedzi. Testy: `test/interview-content.test.js`, `test/interview-match.test.js`, `test/interview-api.test.js`.
@@ -138,10 +139,10 @@ Gotowe wzory do CV, LinkedIna i wiadomości do rekrutera (42 szablony) plus trzy
 
 ## Postęp i serie
 
-Cel dzienny liczony w „jednostkach nauki" (jedna powtórzona fiszka albo jedno ukończone ćwiczenie/pytanie), domyślnie 10. Dzień liczony w strefie `TZ` (domyślnie `Europe/Warsaw`), jako `YYYY-MM-DD`. Kod: `src/modules/progress.js`.
+Cel dzienny liczony w „jednostkach nauki" (jedna powtórzona fiszka albo jedno ukończone ćwiczenie/pytanie), domyślnie 10. Dzień liczony w strefie `APP_TZ` (domyślnie `Europe/Warsaw`), jako `YYYY-MM-DD` (`src/day.js`). Kod postępu: `src/modules/progress.js`.
 
 - `POST /api/activity` - body `{kind: 'flashcard'|'interview'|'work'|'cv', units: 1..100}` dopisuje jednostki do dzisiejszego dnia. Zwraca `{today:{day,units,goal,reached}, streak}`. Błędne dane = 400 z komunikatem po polsku.
-- `GET /api/progress` - zwraca `{today, streak, best, last7:[{day,units,reached}], byKind:{flashcard,interview,work,cv}, total}`. `last7` to 7 dni od najstarszego do dziś, `byKind` dotyczy dzisiaj, `total` to wszystkie jednostki od początku.
-- `PUT /api/settings/goal` - body `{goal: 1..200}` zapisuje cel dzienny. Zmiana celu nie zmienia historii (każdy dzień ma swoją migawkę celu).
+- `GET /api/progress` - zwraca `{today, goal, streak, best, last7:[{day,units,reached}], byKind:{flashcard,interview,work,cv}, total}`. `goal` to aktualnie ustawiony cel (obowiązuje od dziś, a gdy dziś jest już zaliczone - od jutra, patrz niżej), a `today.goal` to cel dzisiejszego dnia. `last7` to 7 dni od najstarszego do dziś, `byKind` dotyczy dzisiaj, `total` to wszystkie jednostki od początku.
+- `PUT /api/settings/goal` - body `{goal: 1..200}` zapisuje cel dzienny. Zmiana celu nie zmienia historii (każdy dzień ma swoją migawkę celu). Gdy dzisiejszy dzień jest już zaliczony (suma ≥ cel z migawki), zmiana celu nie cofa zaliczenia: dzisiejsza migawka zostaje, a nowy cel działa od jutra (ekran Start to pokazuje). Dopóki dzień nie jest zaliczony, zmiana celu przelicza też dzisiaj.
 
 Dzień jest „zaliczony", gdy suma jednostek ≥ cel z tego dnia. `streak` to liczba kolejnych zaliczonych dni do dziś (a jeśli dziś jeszcze nie zaliczony - do wczoraj), `best` to rekord.

@@ -34,13 +34,21 @@ function sendJson(res, status, data) {
   res.end(JSON.stringify(data));
 }
 
+function decodeParam(raw) {
+  try {
+    return decodeURIComponent(raw);
+  } catch {
+    throw Object.assign(new Error('Niepoprawny adres (zły znak % w ścieżce)'), { status: 400 });
+  }
+}
+
 function matchPath(pattern, pathname) {
   const p = pattern.split('/');
   const a = pathname.split('/');
   if (p.length !== a.length) return null;
   const params = {};
   for (let i = 0; i < p.length; i++) {
-    if (p[i].startsWith(':')) params[p[i].slice(1)] = decodeURIComponent(a[i]);
+    if (p[i].startsWith(':')) params[p[i].slice(1)] = decodeParam(a[i]);
     else if (p[i] !== a[i]) return null;
   }
   return params;

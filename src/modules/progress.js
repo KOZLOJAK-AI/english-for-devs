@@ -1,17 +1,11 @@
 // Postęp i serie: dzienny cel w "jednostkach nauki" (jedna fiszka / jedno ćwiczenie).
+import { dayKey, addDays } from '../day.js';
+
 const KINDS = ['flashcard', 'interview', 'work', 'cv'];
 const DEFAULT_GOAL = 10;
 
 const bad = (msg) => Object.assign(new Error(msg), { status: 400 });
 const isInt = (v, min, max) => Number.isInteger(v) && v >= min && v <= max;
-
-// Dzień jako tekst YYYY-MM-DD w strefie TZ (domyślnie Europe/Warsaw); TZ czytane przy każdym wywołaniu.
-export function dayKey(date = new Date()) {
-  return new Intl.DateTimeFormat('sv-SE', { timeZone: process.env.TZ || 'Europe/Warsaw' }).format(date);
-}
-
-// Arytmetyka na samych datach (UTC), więc bez problemów ze zmianą czasu.
-const addDays = (day, n) => new Date(Date.parse(`${day}T00:00:00Z`) + n * 864e5).toISOString().slice(0, 10);
 
 // days: [{day, units, goal}] (po jednym wpisie na dzień; goal = migawka celu z tego dnia).
 // Dzień zaliczony: units >= goal. Seria liczy się do dziś, a gdy dziś jeszcze nie zaliczony - do wczoraj.
@@ -41,8 +35,15 @@ export default function register({ route, db }) {
     const row = db.prepare("SELECT value FROM settings WHERE key = 'goal'").get();
     return isInt(Number(row?.value), 1, 200) ? Number(row.value) : DEFAULT_GOAL;
   };
-  const snapshotGoal = (day) =>
+  // Migawka celu na dziś. Jeśli dzień jest już zaliczony (suma >= migawka), zostaje bez zmian:
+  // nowy cel działa dopiero od jutra, więc zmiana celu nie cofa dzisiejszego zaliczenia.
+  const snapshotGoal = (day) => {
+    const row = db.prepare(
+      'SELECT g.goal, COALESCE((SELECT SUM(units) FROM activity_log WHERE day = g.day), 0) AS units FROM day_goal g WHERE g.day = ?',
+    ).get(day);
+    if (row && row.units >= row.goal) return;
     db.prepare('INSERT INTO day_goal (day, goal) VALUES (?, ?) ON CONFLICT(day) DO UPDATE SET goal = excluded.goal').run(day, getGoal());
+  };
 
   function progress(today) {
     const goal = getGoal();
@@ -52,6 +53,7 @@ export default function register({ route, db }) {
     const byDay = new Map(rows.map((r) => [r.day, r]));
     const { streak, best } = computeStreak(rows, today);
     const units = byDay.get(today)?.units ?? 0;
+    const todayGoal = byDay.get(today)?.goal ?? goal; // migawka z dziś (może różnić się od ustawionego celu)
     const last7 = [];
     for (let i = 6; i >= 0; i--) {
       const day = addDays(today, -i);
@@ -61,8 +63,8 @@ export default function register({ route, db }) {
     const byKind = Object.fromEntries(KINDS.map((k) => [k, 0]));
     for (const r of db.prepare('SELECT kind, units FROM activity_log WHERE day = ?').all(today)) byKind[r.kind] = r.units;
     return {
-      today: { day: today, units, goal, reached: units >= goal },
-      streak, best, last7, byKind,
+      today: { day: today, units, goal: todayGoal, reached: units >= todayGoal },
+      goal, streak, best, last7, byKind,
       total: rows.reduce((s, r) => s + r.units, 0),
     };
   }
@@ -74,10 +76,10 @@ export default function register({ route, db }) {
     const today = dayKey();
     db.exec('BEGIN');
     try {
+      snapshotGoal(today); // przed dopisaniem jednostek: ocenia stan sprzed tej aktywności
       db.prepare(
         'INSERT INTO activity_log (day, kind, units) VALUES (?, ?, ?) ON CONFLICT(day, kind) DO UPDATE SET units = units + excluded.units',
       ).run(today, body.kind, body.units);
-      snapshotGoal(today);
       db.exec('COMMIT');
     } catch (e) {
       db.exec('ROLLBACK');
